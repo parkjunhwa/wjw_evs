@@ -1,0 +1,314 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : WJW_SY0050
+    //  FORM NAME  : 사용자 관리
+    //  CREATOR    : 최동권
+    //  CREATED    : 2021.03.12
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities.SYS
+@using WJW_EVS
+
+@model WJW_SY0050
+
+@{
+	string strUserCmp = Utils.ToString(User.FindFirst("COMPANYCD").Value);
+	string strCmpDisplay = "display: none;";
+
+	if (strUserCmp == "WJS")
+	{
+		strCmpDisplay = "";
+	}
+
+	string strResponseCode = Model.ResponseCode ?? string.Empty;
+	string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+<div id="divWJW_SY0050">
+	<!-- Content Header (Page header) -->
+	 
+
+	<section class="content">
+		<div class="container-fluid">
+			<div class="searchWrap">
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00058">
+								사용자ID/사용자명
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.conUSERID)
+									.ID("WJW_SY0050_txtConUSERID")
+									.ShowClearButton(true)
+									.OnEnterKey("function(e) { btn_Search_OnClick_WJW_SY0050(); }")
+									.Value("")
+									.MaxLength(100)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4" style="@strCmpDisplay">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00004">
+								고객사
+							</div>
+							<div class="flex-fill" style="@strCmpDisplay">
+								@(Html.DevExtreme().SelectBoxFor(m => m.conCMPID)
+									.ID("WJW_SY0050_cboConCMPID")
+									.DataSource(d => d
+										.Mvc()
+										.Controller("ControlBase")
+										.LoadAction("GetSelectBoxBase")
+										.LoadParams(new { _QRYTP = "COMPANY_LIST", _LANG = new JS("gLangCode") })
+										.Key("CODE")
+										.LoadMode(DataSourceLoadMode.Processed)
+									)
+									.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+									.DeferRendering(false)
+									.DisplayExpr("NAME")
+									.ValueExpr("CODE")
+									.OnValueChanged("function(e) { WJW_SY0050_cboConCMPID_OnValueChanged(e); }")
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>			
+			<div class="row">
+				<div class="col-12">
+					@(Html.DevExtreme().DataGrid<WJW_EVS_SYSUSER>()
+						.ID("WJW_SY0050_grd1")
+						.DataSource(Model.WJW_EVS_SYSUSER, "USERID")
+						.KeyExpr("USERID")
+
+						.ShowBorders(true)
+						.RepaintChangesOnly(true)
+						.FocusedRowEnabled(true)
+						.RowAlternationEnabled(true)
+						.HoverStateEnabled(true)
+						.AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget)
+						.ColumnAutoWidth(true)
+
+						.Scrolling(s =>
+						{
+							s.Mode(GridScrollingMode.Standard);
+							s.ShowScrollbar(ShowScrollbarMode.Always);
+						})
+						.Paging(paging => paging.PageSize(20))
+						.Pager(pager =>
+						{
+							pager.Visible(true);
+							pager.DisplayMode(GridPagerDisplayMode.Full);
+							pager.ShowPageSizeSelector(true);
+							pager.AllowedPageSizes(new JS("[20, 40, 'all']"));
+							pager.ShowInfo(true);
+							pager.ShowNavigationButtons(true);
+						})
+
+						.Columns(columns =>
+						{
+						columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+						{
+							btn.Add().Name(GridColumnButtonName.Edit).Visible(true).Icon("edit").OnClick("function(e) { WJW_SY0050_ShowDetail(e.row.data.CMPID, e.row.data.USERID); }");
+						});
+						columns.AddFor(m => m.ROWNB).Caption("#").Width(80);
+						columns.AddFor(m => m.USERID).Caption(new JS("setDxCaption('LBL_00059')")).Width(200).MinWidth(120)
+						.CellTemplate(@<text><a href="#" onclick="WJW_SY0050_ShowDetail('<%- data.CMPID %>', '<%- data.USERID %>');"><%= data.USERID %></a></text>);   // 사용자ID
+								columns.AddFor(m => m.USERNM).Caption(new JS("setDxCaption('LBL_00060')")).Width(100).MinWidth(80)
+							.CellTemplate(@<text><a href="#" onclick="WJW_SY0050_ShowDetail('<%- data.CMPID %>', '<%- data.USERID %>');"><%= data.USERNM %></a></text>);   // 사용자명
+								columns.AddFor(m => m.USEYN).Caption(new JS("setDxCaption('LBL_00014')")).Width(60);    // 사용여부
+								columns.AddFor(m => m.FRDATE).Caption(new JS("setDxCaption('LBL_00065')")).Format(CFL.DateFormat);      // 사용시작일
+								columns.AddFor(m => m.TODATE).Caption(new JS("setDxCaption('LBL_00066')")).Format(CFL.DateFormat);      // 사용종료일
+								columns.AddFor(m => m.EMPCD).Caption(new JS("setDxCaption('LBL_00081')"));              // 사원번호
+								columns.AddFor(m => m.EMPNM).Caption(new JS("setDxCaption('LBL_00082')"));              // 성명
+								columns.AddFor(m => m.PUCARDNM).Caption(new JS("setDxCaption('LBL_00068')"));           // 구매처
+								columns.AddFor(m => m.SDCARDNM).Caption(new JS("setDxCaption('LBL_00069')"));           // 판매처
+								//columns.AddFor(m => m.CMPID).Visible(true);
+							})
+						.OnInitialized("function(e) { WJW_SY0050_grd1_Init(e); }")
+						.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+						.OnRowDblClick("function(e) { WJW_SY0050_grd1_RowDblClick(e); }")
+						)
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<!-- 팝업 상세화면 -->
+<div class="modal fade" id="WJW_SY0051_Modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-full" role="document">
+		<div class="modal-content modal-content-full">
+			<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel">
+					<!--
+					<img src="~/Content/Images/MessageBox/info.png" />
+					-->
+				</h5>
+				<button class="close" type="button" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">×</span>
+				</button>
+			</div>
+			<div id="divWJW_SY0051Modal" class="modal-body">
+				@{
+					await Html.RenderPartialAsync("~/Views/SYS/WJW_SY0051.cshtml", new WJW_SY0051());
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+
+	// 그리드 인스턴스
+	var WJW_SY0050_grd1;
+
+	window.onload = function () {
+		WJW_SY0050_OnLoad();
+        WJW_SY0050_AdjustSize();
+	}
+
+	var WJW_SY0050_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+	}
+
+    var WJW_SY0050_AdjustSize = function () {
+        var reHeight = getPageHeight("pageBody", "0", "");
+
+        if (reHeight > 0) {
+            WJW_SY0050_grd1.option("height", reHeight);
+        }
+
+    }
+
+	// 신규버튼 클릭
+	var btn_New_OnClick_WJW_SY0050 = function () {
+		var vCMPID = getEditorValue("WJW_SY0050_cboConCMPID");
+		//alert(vCMPID);
+		// 상세화면 Open
+		WJW_SY0050_ShowDetail(vCMPID, "");
+	}
+
+	// 조회버튼 클릭
+	var btn_Search_OnClick_WJW_SY0050 = function () {
+		//삭제할 헤더 Model 객체 생성
+		var frmData = CreateHeaderElement("divWJW_SY0050");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0050/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(WJW_SY0050_grd1, result.WJW_EVS_SYSUSER);
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//Grid Init
+	var WJW_SY0050_grd1_Init = function (e) {
+		WJW_SY0050_grd1 = e.component;
+	}
+
+	//그리드 Row 더블클릭
+	var WJW_SY0050_grd1_RowDblClick = function (e) {
+		//상세화면 Open
+		WJW_SY0050_ShowDetail(e.data.CMPID, e.data.USERID);
+	}
+
+	//상세화면 Open
+	var WJW_SY0050_ShowDetail = function (strCMPID, strUSERID) {
+		if (isEmpty(strCMPID)) {
+			ErrorMsg("-1", "strCMPID is null");
+			return;
+		}
+		if (isEmpty(strUSERID)) strUSERID = "";
+		
+
+		var vCMPID = getEditorValue("WJW_SY0050_cboConCMPID");
+
+        
+		var objData = new Object();
+		objData.LANG = gLangCode;
+        objData.conCMPID = vCMPID;
+		objData.conUSERID = strUSERID;
+
+		$.ajax({
+			url: '/WJW_SY0051/Get',
+			cache: false,
+			async: true,
+			type: "POST",
+			contentType: "application/json; charset=utf-8",
+			data: JSON.stringify(objData),
+			error: function (html) {
+				alert(html);
+			},
+			success: function (data) {
+				$("#WJW_SY0051_Modal").modal("show");
+
+				$("#divWJW_SY0051Modal").html(data); //replace our form content
+
+				if (typeof (WJW_SY0051_OnLoad) == 'function') {
+					WJW_SY0051_OnLoad();
+				}
+			}
+		});
+	}
+
+	//모달창 Hide
+	$("#WJW_SY0051_Modal").on('hide.bs.modal', function () {
+		btn_Search_OnClick_WJW_SY0050();
+	});
+
+	//SelectBox WJW_SY0050_cboConCMPID_OnValueChanged
+	var WJW_SY0050_cboConCMPID_OnValueChanged = function (e) {
+		//조회버튼 클릭
+		btn_Search_OnClick_WJW_SY0050();
+	}
+
+		// 내보내기
+	var btn_Export_OnClick_WJW_SY0050 = function () {
+		var vExcelTitle = $("#mnuWJW_SY0050").val();
+
+		var workbook = new ExcelJS.Workbook();
+		var sheet1 = workbook.addWorksheet(vExcelTitle);
+
+		DevExpress.excelExporter.exportDataGrid({
+			keepColumnWidths: true,
+			worksheet: sheet1,
+			component: WJW_SY0050_grd1,
+			topLeftCell: { row: 1, column: 1 },
+			customizeCell: function (options) {
+				var gridCell = options.gridCell;
+				var excelCell = options.excelCell;
+			}
+		}).then(function () {
+			workbook.xlsx.writeBuffer().then(function (buffer) {
+				saveAs(new Blob([buffer], { type: "application/octet-stream" }), vExcelTitle + ".xlsx");
+			});
+		});
+	}
+</script>

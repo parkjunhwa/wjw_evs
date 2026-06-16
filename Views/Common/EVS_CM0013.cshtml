@@ -1,0 +1,145 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : EVS_CM0013
+    //  FORM NAME  : 결재/반려의견 팝업
+    //  CREATOR    : 김규하
+    //  CREATED    : 2022.06.30
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_DTO.Entities.Common
+@using WJW_EVS.DTO.Common
+@using WJW_EVS.Entities
+@using WJW_EVS.DTO.AD
+
+@model EVS_AD0020
+
+@{
+    OADM oOADM = new OADM();
+
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.OADM != null) oOADM = Model.AUTH.OADM;
+    }
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div class="modal-body" id="divEVS_CM0013">
+    <div class="dashboard-card p-0 m-0">
+        <div class="row gy-2 gx-4 align-items-end">
+            <div class="col-12 col-md-12 mt-2">
+                <div class="row g-1 g-md-2 align-items-center">
+                    @(Html.DevExtreme().TextArea()
+						.ID("EVS_CM0013_txtAUTHRMK")
+						.MaxLength(5000)
+						.Height(60)
+					)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" id="EVS_CM0013_btnPost" class="btn btn-primary p-ok" onclick="EVS_CM0013_btnPost();">
+        <span class="confirm"></span>
+    </button> &nbsp;&nbsp;
+    <button type="button" id="EVS_CM0013_btnClose" class="btn btn-secondary p-cancel" data-bs-dismiss="modal">
+        <span data-lang="BTN_00007">닫기</span>
+    </button>
+</div>
+
+<script type="text/javascript">
+
+	window.onload = function () {
+		EVS_CM0013_OnLoad(btnTYPE);
+	}
+
+	var EVS_CM0013_OnLoad = function () {
+
+		var bTYPE = getEditorValue("EVS_AD0020_hidbtnTYPE");
+
+		if (bTYPE == "OK") {
+            setEditorValue("EVS_CM0013_txtAUTHRMK", getMessage("승인합니다."));
+            $("#EVS_CM0013title").html(setDxCaption('LBL_00384')); //승인 의견
+            $("#EVS_CM0013_btnPost span").text(setDxCaption('LBL_00214')); //승인
+
+		} else {
+            setEditorValue("EVS_CM0013_txtAUTHRMK", "");
+            $("#EVS_CM0013title").html(setDxCaption('LBL_00385')); //반려 의견
+            $("#EVS_CM0013_btnPost span").text(setDxCaption('LBL_00215')); // 반려
+		}
+
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+
+	}
+
+	var EVS_CM0013_btnPost = function (e) {
+
+		var bTYPE = getEditorValue("EVS_AD0020_hidbtnTYPE");
+		var strAUTHRMK = getEditorValue("EVS_CM0013_txtAUTHRMK");
+		var strGRPNO = getEditorValue("EVS_AD0020_hidGRNO");
+		var strMsg = "";
+
+		if (bTYPE == "OK") { strMsg = "결재"; }
+		else { strMsg = "반려"; }
+
+		if (isEmpty(strAUTHRMK)) {
+			MsgBox("-1", getMessage(strMsg + ' 의견을 입력하세요.'));
+			return;
+
+		} else {
+			//저장 확인
+			YesNoMsg(getMessage(strMsg + ' ' + '하시겠습니까?'), function () { OnPost_EVS_CM0013(strAUTHRMK, strGRPNO, bTYPE); });
+		}
+	}
+
+	var OnPost_EVS_CM0013 = function (strAUTHRMK, strGRPNO, bTYPE) {
+
+		var objData = new Object();
+		objData.LANG = gLangCode;
+		objData.conAUTHRMK = strAUTHRMK;
+		objData.hidGRPNO = strGRPNO;
+        objData.hidbtnTYPE = bTYPE;
+
+		$.ajax({
+			url: '/EVS_AD0020/SetAuthRMK',
+			cache: false,
+			async: true,
+			type: "POST",
+			contentType: "application/json; charset=utf-8",
+			data: JSON.stringify(objData),
+			error: function (html) {
+				alert(html);
+			},
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//처리메세지(success, warning, info)
+					btn_Search_OnClick_EVS_AD0020();
+
+					MsgBox("success", getMessage('처리 되었습니다.'));
+
+					$("#EVS_CM0013_Modal").modal("hide");
+
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+</script>

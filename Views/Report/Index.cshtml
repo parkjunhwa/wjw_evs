@@ -1,0 +1,77 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : Report
+    //  FORM NAME  : 리포트 출력 뷰어
+    //  CREATOR    : 최동권
+    //  CREATED    : 2021.12.29
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+@{
+    Layout = "";
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+@using WJW_EVS.Models.Reports
+@using WJW_EVS
+
+@model ReportResModel
+
+@{
+    var viewerRender = Html.DevExpress().WebDocumentViewer("DocumentViewer").Height("900px").Bind(Model.Report);
+
+    var exp_filepath = Model.ExportFilePath ?? "";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>@CFL.GetConfig("SYSTEM_TITLE")</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/Icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/Icons/favicon-32x32.png">
+
+    <link rel="stylesheet" href="~/css/thirdparty.bundle.css" />
+    <link rel="stylesheet" href="~/css/Site.css" />
+    <script src="~/js/thirdparty.bundle.js"></script>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @viewerRender.RenderHtml()
+        </main>
+    </div>
+
+    @*
+    <script src="~/js/site.thirdparty.bundle.js"></script>*@
+
+    @*<link href="~/css/dx-reporting-skeleton-screen.css" rel="stylesheet" />*@
+    <link rel="stylesheet" href="~/css/viewer.part.bundle.css" />
+    <script src="~/js/viewer.part.bundle.js"></script>
+
+    @viewerRender.RenderScripts()
+
+    <script type="text/javascript">
+        var export_file = "@(exp_filepath)";
+
+        window.onload = function () {
+            var Message = decodeURIComponent('@strResponseMessage');
+
+            if (Message) {
+                //ErrorMsg('@strResponseCode', Message);
+                alert(Message);
+            }
+        }
+    </script>
+</body>
+</html>

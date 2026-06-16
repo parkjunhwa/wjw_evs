@@ -1,0 +1,758 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : WJW_SY0051
+    //  FORM NAME  : 사용자 등록
+    //  CREATOR    : 최동권
+    //  CREATED    : 2021.03.12
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities.SYS
+@using WJW_EVS
+
+@model WJW_SY0051
+<!-- Content Header (Page header) -->
+ 
+
+@{
+    string strUserCmp = "";
+    string strCmpDisplay = "display: none;";
+
+    try
+    {
+        strUserCmp = Utils.ToString(User.FindFirst("COMPANYCD").Value);
+    }
+    catch
+    {
+        strUserCmp = "";
+    }
+
+    if (strUserCmp == "WJS")
+    {
+        strCmpDisplay = "";
+    }
+
+    string strCUDFLAG = "";
+    if (Model != null)
+    {
+        if (Model.WJW_EVS_SYSUSER != null)
+        {
+            strCUDFLAG = Model.WJW_EVS_SYSUSER.CUDFLAG;
+        }
+    }
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div id="divWJW_SY0051">
+    <!-- Content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="searchWrap">
+                <div class="row">
+                    <div class="col-md-4 col-lg-4" style="@strCmpDisplay">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00004">
+                                고객사
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().SelectBoxFor(m => m.WJW_EVS_SYSUSER.CMPID)
+                                    .ID("WJW_SY0051_cboCMPID")
+                                    .DataSource(d => d
+                                        .Mvc()
+                                        .Controller("ControlBase")
+                                        .LoadAction("GetSelectBoxBase")
+                                        .LoadParams(new { _QRYTP = "COMPANY_LIST", _LANG = new JS("gLangCode") })
+                                        .Key("CODE")
+                                        .LoadMode(DataSourceLoadMode.Processed)
+                                    )
+                                    .DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+                                    .DeferRendering(false)
+                                    .DisplayExpr("NAME")
+                                    .ValueExpr("CODE")
+                                    .Disabled(true)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-4">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00059">
+                                사용자ID
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.USERID)
+                                    .ID("WJW_SY0051_txtUSERID")
+                                    .ShowClearButton(true)
+                                    .Disabled(Model.WJW_EVS_SYSUSER == null ? false : ((Model.WJW_EVS_SYSUSER.USERID ?? "") == "" ? false : true))
+                                    .ValidationMessageMode(ValidationMessageMode.Auto)
+                                    .MaxLength(100)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-4">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00060">
+                                사용자명
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.USERNM)
+                                    .ID("WJW_SY0051_txtUSERNM")
+                                    .ShowClearButton(true)
+                                    .ValidationMessageMode(ValidationMessageMode.Always)
+                                    .MaxLength(100)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00061">
+                                비밀번호
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.USERPWD)
+                                    .ID("WJW_SY0051_txtUSERPWD")
+                                    .ShowClearButton(false)
+                                    .MaxLength(100)
+                                    .Mode(TextBoxMode.Password)
+                                    .Visible(false)
+                                    )
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.NEWPWD1)
+                                    .ID("WJW_SY0051_txtNEWPWD1")
+                                    .ShowClearButton(true)
+                                    .MaxLength(100)
+                                    .Mode(TextBoxMode.Password)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00062">
+                                비밀번호 확인
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.NEWPWD2)
+                                    .ID("WJW_SY0051_txtNEWPWD2")
+                                    .ShowClearButton(true)
+                                    .MaxLength(100)
+                                    .Mode(TextBoxMode.Password)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00063">
+                                휴대폰번호
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.PHONE)
+                                    .ID("WJW_SY0051_txtPHONE")
+                                    .ShowClearButton(true)
+                                    .MaxLength(100)
+                                    .Mode(TextBoxMode.Tel)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00064">
+                                e메일
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.EMAIL)
+                                    .ID("WJW_SY0051_txtEMAIL")
+                                    .ShowClearButton(true)
+                                    .MaxLength(100)
+                                    .Mode(TextBoxMode.Email)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2 col-lg-2">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00014">
+                                사용여부
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().CheckBoxFor(m => m.WJW_EVS_SYSUSER.USEYN)
+                                    .ID("WJW_SY0051_chkUSEYN")
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-4">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00065">
+                                사용시작일
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().DateBoxFor(m => m.WJW_EVS_SYSUSER.FRDATE)
+                                    .ID("WJW_SY0051_dtFRDATE")
+                                    .ShowClearButton(false)
+                                    .Type(DateBoxType.Date)
+                                    .CalendarOptions(opt => opt.MaxZoomLevel(CalendarZoomLevel.Month))
+                                    .DisplayFormat(CFL.DateFormat)
+                                    .UseMaskBehavior(true)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-lg-4">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00066">
+                                사용종료일
+                            </div>
+                            <div class="flex-fill">
+                                @(Html.DevExtreme().DateBoxFor(m => m.WJW_EVS_SYSUSER.TODATE)
+                                    .ID("WJW_SY0051_dtTODATE")
+                                    .ShowClearButton(false)
+                                    .Type(DateBoxType.Date)
+                                    .CalendarOptions(opt => opt.MaxZoomLevel(CalendarZoomLevel.Month))
+                                    .DisplayFormat(CFL.DateFormat)
+                                    .UseMaskBehavior(true)
+                                    .Width("100%")
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00067">
+                                사원
+                            </div>
+                            <div class="flex-fill form-group">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.EMPCD)
+                                    .ID("WJW_SY0051_txtEMPCD")
+                                    .ShowClearButton(false)
+                                    .MaxLength(20)
+                                    .Width("40%")
+                                    .OnValueChanged("function(e) { OnTextChanged_WJW_SY0051('CM0070', 'WJW_SY0051_txtEMPCD'); }")
+                                    .Buttons(buttons =>
+                                    {
+                                        buttons.Add()
+                                        .Name("btnPopUpEMPCD")
+                                        .Location(TextEditorButtonLocation.After)
+
+                                        .Widget(w => w.Button()
+                                        .Type(ButtonType.Normal)
+                                        .Icon("search")
+                                        .OnClick("function(e) { OnShowPopUp_WJW_SY0051('CM0070', 'WJW_SY0051_txtEMPCD'); }")
+                                        );
+                                    })
+                                    )
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.EMPNM)
+                                    .ID("WJW_SY0051_txtEMPNM")
+                                    .ShowClearButton(false)
+                                    .MaxLength(100)
+                                    .Width("60%")
+                                    .Disabled(true)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00068">
+                                구매처
+                            </div>
+                            <div class="flex-fill form-group">
+
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.PUCARDCD)
+                                    .ID("WJW_SY0051_txtPUCARDCD")
+                                    .ShowClearButton(false)
+                                    .MaxLength(50)
+                                    .Width("40%")
+                                    .OnValueChanged("function(e) { OnTextChanged_WJW_SY0051('CM0010','WJW_SY0051_txtPUCARDCD'); }")
+                                    .Buttons(buttons =>
+                                    {
+                                        buttons.Add()
+                                        .Name("btnPopUpPUCARD")
+                                        .Location(TextEditorButtonLocation.After)
+
+                                        .Widget(w => w.Button()
+                                        .Type(ButtonType.Normal)
+                                        .Icon("search")
+                                        .OnClick("function(e) { OnShowPopUp_WJW_SY0051('CM0010','WJW_SY0051_txtPUCARDCD'); }")
+                                        );
+                                    })
+                                    )
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.PUCARDNM)
+                                    .ID("WJW_SY0051_txtPUCARDNM")
+                                    .ShowClearButton(false)
+                                    .MaxLength(100)
+                                    .Width("60%")
+                                    .Disabled(true)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                        <div class="form-group form-inline">
+                            <div class="costom_label" data-lang="LBL_00069">
+                                판매처
+                            </div>
+                            <div class="flex-fill form-group">
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.SDCARDCD)
+                                    .ID("WJW_SY0051_txtSDCARDCD")
+                                    .ShowClearButton(false)
+                                    .MaxLength(50)
+                                    .Width("40%")
+                                    .OnValueChanged("function(e) { OnTextChanged_WJW_SY0051('CM0010','WJW_SY0051_txtSDCARDCD'); }")
+                                    .Buttons(buttons =>
+                                    {
+                                        buttons.Add()
+                                        .Name("btnPopUpSDCARD")
+                                        .Location(TextEditorButtonLocation.After)
+
+                                        .Widget(w => w.Button()
+                                        .Type(ButtonType.Normal)
+                                        .Icon("search")
+                                        .OnClick("function(e) { OnShowPopUp_WJW_SY0051('CM0010','WJW_SY0051_txtSDCARDCD'); }")
+                                        );
+                                    })
+                                    )
+                                @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSUSER.SDCARDNM)
+                                    .ID("WJW_SY0051_txtSDCARDNM")
+                                    .ShowClearButton(false)
+                                    .MaxLength(100)
+                                    .Width("60%")
+                                    .Disabled(true)
+                                    )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+            <div class="row">
+                <div class="col-12">
+                    @(Html.DevExtreme().DataGrid<WJW_EVS_SYSCOMP_USER>()
+                        .ID("WJW_SY0051_grd1")
+
+                        .DataSource(Model.WJW_EVS_SYSCOMP_USER, new [] { "ROWNB", "USERID", "CMPID", "SYSCD" })
+                        .KeyExpr("SYSCD")
+
+                        .ShowBorders(true)
+                        //.RemoteOperations(true)
+                        .RepaintChangesOnly(false)
+                        .FocusedRowEnabled(true)
+                        .RowAlternationEnabled(true)
+                        .HoverStateEnabled(true)
+
+                        .Editing(e => e
+                            .Mode(GridEditMode.Batch)
+                            .AllowAdding(false)
+                            .AllowDeleting(false)
+                            .AllowUpdating(true)
+                        )
+                        .Paging(paging => paging.PageSize(15))
+                        .Pager(pager =>
+                        {
+                            pager.ShowPageSizeSelector(true);
+                            pager.AllowedPageSizes(new[] { 5, 10, 15, 20 });
+                            pager.ShowInfo(true);
+                            pager.ShowNavigationButtons(true);
+                        })
+
+                        .Columns(columns =>
+                        {
+                            //columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+                            //{
+                            //    btn.Add().Name(GridColumnButtonName.Delete).Icon("trash");
+                            //    btn.Add().Name(GridColumnButtonName.Undelete).Icon("revert");
+                            //});
+                            columns.AddFor(m => m.ROWNB).Caption("#").Width(60).MinWidth(20).AllowEditing(false);
+                            columns.AddFor(m => m.SYSCD).Caption(new JS("setDxCaption('LBL_00005')")).AllowEditing(false)
+                                .Lookup(lookup => lookup
+                                    .DataSource(d => d
+                                        .Mvc()
+                                        .Controller("ControlBase")
+                                        .LoadAction("GetSelectBoxBase")
+                                        .LoadParams(new { _QRYTP = "SYSTEM_LIST", _LANG = new JS("gLangCode") })
+                                        .Key("CODE")
+                                        .LoadMode(DataSourceLoadMode.Processed)
+                                    )
+                                    .DisplayExpr("NAME")
+                                    .ValueExpr("CODE")
+                                    .DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+                                );  // 시스템
+                            columns.AddFor(m => m.USEYN).Caption(new JS("setDxCaption('LBL_00014')")).Visible(false); // 사용여부
+                            columns.AddFor(m => m.USERTYPE).Caption(new JS("setDxCaption('LBL_00083')"))
+                                .Lookup(lookup => lookup
+                                    .DataSource(d => d
+                                        .Mvc()
+                                        .Controller("ControlBase")
+                                        .LoadAction("GetSelectBoxBase")
+                                        .LoadParams(new { _QRYTP = "SYSCODE", _LANG = new JS("gLangCode"), _PARAM1 = "USERTYPE" })
+                                        .Key("CODE")
+                                        .LoadMode(DataSourceLoadMode.Processed)
+                                    )
+                                    .DisplayExpr("NAME")
+                                    .ValueExpr("CODE")
+                                    .DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+                                );  // 사용자 유형
+                        })
+
+                        .OnInitialized("function(e) { WJW_SY0051_grd1_Init(e); }")
+                        .OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e); }")
+                        .OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); OnDisabledColumnColor(e); }")
+                    )
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+    var WJW_SY0051_grd1;
+    var vCUDFLAG = "@strCUDFLAG";
+
+    window.onload = function () {
+        WJW_SY0051_OnLoad();
+    }
+
+    var WJW_SY0051_OnLoad = function () {
+        var Message = decodeURIComponent('@strResponseMessage');
+
+        if (Message) {
+            ErrorMsg('@strResponseCode', Message);
+        }
+    }
+
+    //Grid Init
+    var WJW_SY0051_grd1_Init = function (e) {
+        WJW_SY0051_grd1 = e.component;
+    }
+
+    //신규버튼 클릭
+    var btn_New_OnClick_WJW_SY0051 = function () {
+
+        var vCMPID = getEditorValue("WJW_SY0051_cboCMPID");
+        if (typeof (WJW_SY0050_ShowDetail) == 'function') {
+            WJW_SY0050_ShowDetail(vCMPID, "");
+        }
+        else {
+            window.location.reload();
+        }
+    }
+
+    //저장버튼 클릭
+    var btn_Save_OnClick_WJW_SY0051 = function () {
+
+        //필수입력 컨트롤 메세지 처리
+        setEditorValidator("WJW_SY0051_txtUSERID", _vrRequired, getMessage('사용자ID를 입력 하십시오.'));
+        setEditorValidator("WJW_SY0051_txtUSERNM", _vrRequired, getMessage('사용자명을 입력 하십시오.'));
+        setEditorValidator("WJW_SY0051_dtFRDATE", _vrRequired, getMessage('사용시작일을 입력 하십시오.'));
+        setEditorValidator("WJW_SY0051_dtTODATE", _vrRequired, getMessage('사용종료일을 입력 하십시오.'));
+
+        //필수입력 체크
+        if (!isEditorValid("WJW_SY0051_txtUSERID") || !isEditorValid("WJW_SY0051_txtUSERNM") || !isEditorValid("WJW_SY0051_dtFRDATE") || !isEditorValid("WJW_SY0051_dtTODATE")) return;
+
+        if (vCUDFLAG == "@CFL._INSERTST") {
+            // 비밀번호 필수
+            setEditorValidator("WJW_SY0051_txtNEWPWD1", _vrRequired, getMessage('비밀번호를 입력 하십시오.'));
+            setEditorValidator("WJW_SY0051_txtNEWPWD2", _vrRequired, getMessage('비밀번호(확인)를 입력 하십시오.'));
+
+            if (!isEditorValid("WJW_SY0051_txtNEWPWD1") || !isEditorValid("WJW_SY0051_txtNEWPWD2")) return;
+
+            if (getEditorValue("WJW_SY0051_txtNEWPWD1") != getEditorValue("WJW_SY0051_txtNEWPWD2")) {
+                ErrorMsg("-1", getMessage('비밀번호와 비밀번호(확인)의 입력한 내용이 다릅니다.'));
+                return;
+            }
+        }
+
+        //그리드 필수입력 체크
+        if (!isGridValid(WJW_SY0051_grd1)) return;
+
+        //저장 확인
+        YesNoMsg(getMessage('저장 하시겠습니까?'), function () { OnSaving_WJW_SY0051(); });
+    }
+
+    //삭제버튼 클릭
+    var btn_Delete_OnClick_WJW_SY0051 = function () {
+
+        var vUSERID = getEditorValue("WJW_SY0051_txtUSERID");
+        if (vUSERID == "admin") {
+            ErrorMsg("-1", getMessage('admin은 시스템관리용 관리자ID 이므로 삭제할 수 없습니다.'));
+            return;
+        }
+
+        //삭제 확인
+        YesNoMsg(getMessage('삭제 하시겠습니까?'), function () { OnDeleting_WJW_SY0051(); });
+    }
+
+    //데이터 저장
+    var OnSaving_WJW_SY0051 = function () {
+        let inputArray = [];
+
+        inputArray.push({
+            frmDivID: "divWJW_SY0051",
+            Details: [
+                { gridType: WJW_SY0051_grd1.NAME, gridId: "WJW_SY0051_grd1", listId: "WJW_EVS_SYSCOMP_USER" }
+            ]
+        });
+
+        //저장 Model 객체 생성
+        var frmData = CreateSaveElement(inputArray);
+        var objData = frmData.serialize();
+
+        $.ajax({
+            type: 'POST',
+            url: '/WJW_SY0051/Post',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //데이터 로드
+                    LoadDataSource(WJW_SY0051_grd1, result.WJW_EVS_SYSCOMP_USER);
+
+                    //처리메세지(success, warning, info)
+                    MsgBox("success", getMessage('저장 되었습니다.'));
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    //데이터 삭제
+    var OnDeleting_WJW_SY0051 = function () {
+
+        //삭제할 헤더 Model 객체 생성
+        var frmData = CreateHeaderElement("divWJW_SY0051");
+        var objData = frmData.serialize();
+
+        $.ajax({
+            type: 'POST',
+            url: '/WJW_SY0051/Delete',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //신규 버튼 클릭
+                    btn_New_OnClick_WJW_SY0051();
+
+                    //처리메세지(success, warning, info)
+                    MsgBox("success", getMessage('삭제 되었습니다.'));
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    var OnShowPopUp_WJW_SY0051 = function (popType, strCodeCtrlName) {
+
+        var strCMPID = getEditorValue("WJW_SY0051_cboCMPID");
+        var strCode = getEditorValue(strCodeCtrlName);
+        var objData = new Object();
+        objData.LANG = gLangCode;
+        objData.pCodeCtrlName = strCodeCtrlName;
+        objData.pReturnMethod = "OnShowPopUp_WJW_SY0051_ButtonClick_Result";
+
+        if (popType == "CM0070") {
+            objData.COMPANYCD = strCMPID;
+            objData.conCARDCD = strCode;
+            objData.conWKSTATE = "Y";
+
+            ShowPopUp_CM0070(objData);
+        }
+        else if (popType == "CM0010" && strCodeCtrlName == "WJW_SY0051_txtPUCARDCD") {
+            objData.COMPANYCD = strCMPID;
+            objData.conEMPCD = strCode;
+            objData.conCARDTP = "S";
+
+            ShowPopUp_CM0010(objData);
+        }
+        else if (popType == "CM0010" && strCodeCtrlName == "WJW_SY0051_txtSDCARDCD") {
+            objData.COMPANYCD = strCMPID;
+            objData.conEMPCD = strCode;
+            objData.conCARDTP = "C";
+
+            ShowPopUp_CM0010(objData);
+        }
+    }
+
+    var OnTextChanged_WJW_SY0051 = function (popType, strCodeCtrlName) {
+        var strCMPID = getEditorValue("WJW_SY0051_cboCMPID");
+        var strCode = getEditorValue(strCodeCtrlName);
+        var objData = new Object();
+        objData.LANG = gLangCode;
+
+        if (strCodeCtrlName == "WJW_SY0051_txtEMPCD") {
+            if (strCode == "") {
+                setEditorValue("WJW_SY0051_txtEMPNM", "");
+            }
+            else {
+                objData.COMPANYCD = strCMPID;
+                objData.conEMPCD = strCode;
+                objData.conWKSTATE = "%";
+
+                $.ajax({
+                    url: '/WJW_CM0070/GetJson',
+                    cache: false,
+                    async: true,
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(objData),
+                    beforeSend: function () {
+                        gLoadPanelInstance().show();
+                    },
+                    success: function (result) {
+                        if (!isEmpty(result.ResponseCode)) {
+                            //에러메세지
+                            ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                        }
+                        else {
+                            if (result.ROWCNT == 1) {
+                                var data = result.POPUP_RESULT_LIST[0];
+
+                                OnShowPopUp_WJW_SY0051_ButtonClick_Result(strCodeCtrlName, data);
+                            }
+                            else {
+                                OnShowPopUp_WJW_SY0051("CM0070", "WJW_SY0051_txtEMPCD");
+                            }
+                        }
+                    },
+                    complete: function () {
+                        gLoadPanelInstance().hide();
+                    }
+                });
+            }
+        }
+        else if (strCodeCtrlName == "WJW_SY0051_txtPUCARDCD") {
+            if (strCode == "") {
+                setEditorValue("WJW_SY0051_txtPUCARDNM", "");
+            }
+            else {
+                objData.COMPANYCD = strCMPID;
+                objData.conCARDCD = strCode;
+                objData.conCARDTP = "S";
+
+                $.ajax({
+                    url: '/WJW_CM0010/GetJson',
+                    cache: false,
+                    async: true,
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(objData),
+                    beforeSend: function () {
+                        gLoadPanelInstance().show();
+                    },
+                    success: function (result) {
+                        if (!isEmpty(result.ResponseCode)) {
+                            //에러메세지
+                            ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                        }
+                        else {
+                            if (result.ROWCNT == 1) {
+                                var data = result.POPUP_RESULT_LIST[0];
+
+                                OnShowPopUp_WJW_SY0051_ButtonClick_Result(strCodeCtrlName, data);
+                            }
+                            else {
+                                OnShowPopUp_WJW_SY0051("CM0010", "WJW_SY0051_txtPUCARDCD");
+                            }
+                        }
+                    },
+                    complete: function () {
+                        gLoadPanelInstance().hide();
+                    }
+                });
+            }
+        }
+        else if (strCodeCtrlName == "WJW_SY0051_txtSDCARDCD") {
+            if (strCode == "") {
+                setEditorValue("WJW_SY0051_txtSDCARDNM", "");
+            }
+            else {
+                objData.COMPANYCD = strCMPID;
+                objData.conCARDCD = strCode;
+                objData.conCARDTP = "C";
+
+                $.ajax({
+                    url: '/WJW_CM0010/GetJson',
+                    cache: false,
+                    async: true,
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify(objData),
+                    beforeSend: function () {
+                        gLoadPanelInstance().show();
+                    },
+                    success: function (result) {
+                        if (!isEmpty(result.ResponseCode)) {
+                            //에러메세지
+                            ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                        }
+                        else {
+                            if (result.ROWCNT == 1) {
+                                var data = result.POPUP_RESULT_LIST[0];
+
+                                OnShowPopUp_WJW_SY0051_ButtonClick_Result(strCodeCtrlName, data);
+                            }
+                            else {
+                                OnShowPopUp_WJW_SY0051("CM0010", "WJW_SY0051_txtSDCARDCD");
+                            }
+                        }
+                    },
+                    complete: function () {
+                        gLoadPanelInstance().hide();
+                    }
+                });
+            }
+        }
+    }
+
+    var OnShowPopUp_WJW_SY0051_ButtonClick_Result = function(strCodeCtrlName, data) {
+        if (strCodeCtrlName == "WJW_SY0051_txtEMPCD") {
+            setEditorValue("WJW_SY0051_txtEMPCD", data.EMPCD);
+            setEditorValue("WJW_SY0051_txtEMPNM", data.EMPNM);
+        }
+        else if (strCodeCtrlName == "WJW_SY0051_txtPUCARDCD") {
+            setEditorValue("WJW_SY0051_txtPUCARDCD", data.CARDCD);
+            setEditorValue("WJW_SY0051_txtPUCARDNM", data.CARDNM);
+        }
+        else if (strCodeCtrlName == "WJW_SY0051_txtSDCARDCD") {
+            setEditorValue("WJW_SY0051_txtSDCARDCD", data.CARDCD);
+            setEditorValue("WJW_SY0051_txtSDCARDNM", data.CARDNM);
+        }
+    }
+
+</script>

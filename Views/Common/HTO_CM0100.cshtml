@@ -1,0 +1,170 @@
+﻿@*
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : HTO_CM0100
+    //  FORM NAME  : 연락정보 등록
+    //  CREATOR    : 이영현
+    //  CREATED    : 2023.10.13
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    ///////////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities.Common
+@using WJW_EVS.DTO.Common
+@using WJW_EVS.Entities
+@using WJW_EVS
+
+@model HTO_CM0100
+
+@{
+    WJW_DTO.Entities.Common.OADM oOADM = new WJW_DTO.Entities.Common.OADM();
+
+    if (Model.AUTH != null) oOADM = Model.AUTH.OADM;
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div id="divHTO_CM0100_HTO">
+    <section>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4 col-lg-4">
+                    <div class="form-group form-inline">
+                        ▣&nbsp;
+                        <div class="flex-fill" data-lang="LBL_00481">
+                            연락정보 등록
+                        </div>
+                    </div>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+
+                    @(Html.DevExtreme().DataGrid<WJW_HTO_CM0100_GRID>()
+                        .ID("HTO_CM0100_grd")
+                        .DataSource(Model.WJW_HTO_CM0100_GRID, new[] { "LINEID", "CUSENO" })
+                        .KeyExpr(new[] { "LINEID", "CUSENO" })
+                        .ShowBorders(true) // DataGrid Border
+                        .RepaintChangesOnly(true)
+                        .FocusedRowEnabled(true)
+                        .RowAlternationEnabled(true) // 짝수 row 음영
+                        .HoverStateEnabled(true)
+                        .ColumnAutoWidth(true) // 컬럼 width -> Grid Width
+                        .AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget) // column 조정 가능
+                        .ColumnResizingMode(ColumnResizingMode.Widget)
+                        .Paging(paging => paging.PageSize(5))
+                        .Pager(pager =>
+                        {
+                            pager.ShowPageSizeSelector(true);
+                            pager.AllowedPageSizes(new[] { 5, 10, 15, 20, 50, 100 });
+                            pager.ShowInfo(true);
+                            pager.ShowNavigationButtons(true);
+                        })
+                        //.Paging(paging => paging.Enabled(false))
+                        .Selection(sel => sel
+                        .Mode(SelectionMode.Multiple)
+                        .SelectAllMode(SelectAllMode.AllPages)
+                        .ShowCheckBoxesMode(GridSelectionShowCheckBoxesMode.None)
+                        )
+                        .Height(300)
+                        .Scrolling(scrolling => scrolling.ColumnRenderingMode(GridColumnRenderingMode.Virtual))
+                        .Editing(e => e
+                        .Mode(GridEditMode.Batch)
+                        .AllowAdding(true)
+                        .AllowUpdating(true)
+                        .AllowDeleting(true)
+                        )
+
+                        .Columns(columns =>
+                        {
+                            columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+                            {
+                                btn.Add().Name(GridColumnButtonName.Delete).Icon("trash");
+                                btn.Add().Name(GridColumnButtonName.Undelete).Icon("revert");
+                            });
+                            columns.AddFor(m => m.ROWNB)
+                            .Caption("#")
+                            .Width(60)
+                            .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+                            .Visible(true)
+                            .AllowEditing(false);
+
+                            columns.AddFor(m => m.CUSENO)
+                            .Visible(false);
+                            columns.AddFor(m => m.LINEID)
+                            .Visible(false);
+                            columns.AddFor(m => m.NAME)
+                            .Caption("이름")   // 이름
+                            .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+                            .AllowEditing(true);
+                            columns.AddFor(m => m.EMAIL)
+                            .Caption("EMAIL")   // 이메일
+                            .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT))
+                            .AllowEditing(true)
+                            ;
+                            columns.AddFor(m => m.TEL)
+                            .Caption("전화번호")   // 전화번호
+                            .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT))
+                            .AllowEditing(true);
+                            ;
+                            columns.AddFor(m => m.RMK)
+                            .Caption("적요")   // 적요
+                            .AllowEditing(true)
+                            .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT))
+                            ;
+                        })
+                        .OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); OnDisabledColumnColor(e); }")
+                        .OnInitialized("function(e) { HTO_CM0100_grd_Init(e); }")
+                        .OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e); }")
+                        //  .OnToolbarPreparing("function(e) { OnStdToolbarHide(e); }") // datagrid toolbar 버튼 숨김
+                        .OnInitNewRow("HTO_CM0100_grd_InitNewRow")
+                        )
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 col-lg-12">
+                    <div class="flex-fill form-group form-inline">
+                      
+                        @(Html.DevExtreme().Button()
+                            .ID("HTO_CM0100_btnConfirm")
+                            .Text(new JS("setDxCaption('BTN_00003')"))   // 확인
+                            .OnClick("function (e) { HTO_CM0100_btnSave_Click(e); }")
+                            .ElementAttr(new JS("{ class: 'pop_btn_width' }"))
+                            ) &nbsp;&nbsp;
+                        @(Html.DevExtreme().Button()
+                            .ID("HTO_CM0100_btnCancel")
+                            .Text(new JS("setDxCaption('BTN_00007')"))   // 닫기
+                            .OnClick("function (e) { HidePopUp_HTO_CM0100(e); }")
+                            .ElementAttr(new JS("{ class: 'pop_btn_width' }"))
+                            )
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>
+</div>
+
+<script type="text/javascript">
+
+    var HTO_CM0100_grd;
+    var CUSENO;
+    @*var selctedROW_HTO_CM0080_grd1 = null;
+        var strRetMethod = "@Model.pReturnMethod";
+        var changedBySelectBox = true;*@
+        window.onload = function () {
+
+            HTO_CM0100_OnLoad();
+        }
+
+   
+
+
+</script>

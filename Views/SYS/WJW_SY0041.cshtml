@@ -1,0 +1,707 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : WJW_SY0041
+    //  FORM NAME  : 고객사 등록
+    //  CREATOR    : 최동권
+    //  CREATED    : 2021.03.08
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities
+@using WJW_EVS.Entities.SYS
+
+@model WJW_SY0041
+@{
+	string strFilePath = "";
+
+	if (Model != null)
+	{
+		if (Model.WJW_EVS_SYSCOMP != null)
+		{
+			strFilePath = Model.WJW_EVS_SYSCOMP.LOGOIMG_FILEPATH;
+		}
+	}
+
+	string strResponseCode = Model.ResponseCode ?? string.Empty;
+	string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div id="divWJW_SY0041">
+	<!-- Content Header (Page header) -->
+	 
+
+	<!-- Content -->
+	<section class="content">
+		<div class="container-fluid">
+			<div class="searchWrap">
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00043">
+								고객사코드
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.CMPID)
+									.ID("WJW_SY0041_txtCMPID")
+									.ShowClearButton(true)
+									.Disabled(Model.WJW_EVS_SYSCOMP == null ? false : ((Model.WJW_EVS_SYSCOMP.CMPID ?? "") == "" ? false : true))
+									.ValidationMessageMode(ValidationMessageMode.Auto)
+									.MaxLength(10)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00044">
+								고객사명
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.CMPNM)
+									.ID("WJW_SY0041_txtCMPNM")
+									.ShowClearButton(true)
+									.ValidationMessageMode(ValidationMessageMode.Always)
+									.MaxLength(100)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00045">
+								본점 사업자번호
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.VATREGNO)
+									.ID("WJW_SY0041_txtVATREGNO")
+									.ShowClearButton(true)
+									.MaxLength(12)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00046">
+								법인번호
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.BPLNO)
+									.ID("WJW_SY0041_txtBPLNO")
+									.ShowClearButton(true)
+									.MaxLength(14)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00047">
+								대표자명
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.CEONM)
+									.ID("WJW_SY0041_txtCEONM")
+									.ShowClearButton(true)
+									.MaxLength(100)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00048">
+								업종
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.UJNM)
+									.ID("WJW_SY0041_txtUJNM")
+									.ShowClearButton(true)
+									.MaxLength(100)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00049">
+								업태
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.UTNM)
+									.ID("WJW_SY0041_txtUTNM")
+									.ShowClearButton(true)
+									.MaxLength(100)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00050">
+								대표전화
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.TELL)
+									.ID("WJW_SY0041_txtTELL")
+									.ShowClearButton(true)
+									.MaxLength(100)
+									.Mode(TextBoxMode.Tel)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00051">
+								대표e-Mail
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.EMAIL)
+									.ID("WJW_SY0041_txtEMAIL")
+									.ShowClearButton(true)
+									.MaxLength(100)
+									.Mode(TextBoxMode.Email)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00052">
+								초기패스워드
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.INIT_PASSWORD)
+									.ID("WJW_SY0041_txtINIT_PASSWORD")
+									.ShowClearButton(true)
+									.MaxLength(100)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-lg-12">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00053">
+								주소
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.ADDR)
+									.ID("WJW_SY0041_txtADDR")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-lg-12">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00015">
+								비고
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.RMK)
+									.ID("WJW_SY0041_txtRMK")
+									.ShowClearButton(true)
+									.MaxLength(200)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-lg-12">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00054">
+								접속URL
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.URL)
+									.ID("WJW_SY0041_txtURL")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									.Mode(TextBoxMode.Url)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-lg-12">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00055">
+								API URL
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.APIURL)
+									.ID("WJW_SY0041_txtAPIURL")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									.Mode(TextBoxMode.Url)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00096">
+								DBMS
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().SelectBoxFor(m => m.WJW_EVS_SYSCOMP.DBMS)
+									.ID("WJW_SY0041_cboDBMS")
+									.DataSource(Model.DBMS_LIST)
+									.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+									.DeferRendering(false)
+									.DisplayExpr("NAME")
+									.ValueExpr("CODE")
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-8 col-lg-8">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00097">
+								DB 주소
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.DBADDR)
+									.ID("WJW_SY0041_txtDBADDR")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00100">
+								DB 이름
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.DBNAME)
+									.ID("WJW_SY0041_txtDBNAME")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00098">
+								DB 계정
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.DBID)
+									.ID("WJW_SY0041_txtDBID")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00099">
+								DB 비밀번호
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.DBPW)
+									.ID("WJW_SY0041_txtDBPW")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									.Mode(TextBoxMode.Password)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6 col-lg-6">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00101">
+								서비스레이어 주소
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.SLADDR)
+									.ID("WJW_SY0041_txtSLADDR")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									)
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6 col-lg-6">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="">
+							</div>
+							<div class="flex-fill">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-lg-12">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00056">
+								CI 이미지 선택
+							</div>
+							<div class="flex-fill form-group">
+								@(Html.DevExtreme().FileUploader()
+									.ID("WJW_SY0041_upFile")
+									.Multiple(false)
+									.Accept("image/*")
+									.AllowedFileExtensions(new[] { ".jpg", ".jpeg", ".gif", ".png" })
+									.UploadMode(FileUploadMode.Instantly)
+									.UploadUrl("/WJW_SY0041/UploadImage")
+									.OnUploaded("WJW_SY0041_upFile_Uploaded")
+									.OnUploadStarted("WJW_SY0041_upFile_UploadStarted")
+									.Width(200)
+									)
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.LOGOIMG_TOP)
+									.ID("WJW_SY0041_txtLOGOIMG_TOP")
+									.Visible(false)
+									)
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.LOGOIMG_SIZE)
+									.ID("WJW_SY0041_txtLOGOIMG_SIZE")
+									.Visible(false)
+									)
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.LOGOIMG_FILEPATH)
+									.ID("WJW_SY0041_txtLOGOIMG_FILEPATH")
+									.Visible(false)
+									)
+								@(Html.DevExtreme().Button()
+									.ID("WJW_SY0041_btnCLEAR")
+									.Text(new JS("setDxCaption('LBL_00095')"))   // 이미지 제거
+									.OnClick("WJW_SY0041_btnCLEAR_Click")
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 col-lg-12">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00057">
+								CI 이미지 링크주소
+							</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSCOMP.LOGOIMG_TOPLNK)
+									.ID("WJW_SY0041_txtLOGOIMG_TOPLNK")
+									.ShowClearButton(true)
+									.MaxLength(255)
+									.Mode(TextBoxMode.Url)
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>			
+			<div class="row">
+				<div class="col-md-4 col-lg-4">
+					<img id="imgLOGOIMG" style="width:100%;" src="@strFilePath" />
+				</div>
+				<div class="col-md-8 col-lg-8">
+					@(Html.DevExtreme().DataGrid<WJW_EVS_SYSFIELD>()
+						.ID("WJW_SY0041_grd1")
+
+						.DataSource(Model.WJW_EVS_SYSFIELD, new[] { "ROWNB", "CMPID", "FIELDTYPE" })
+						.KeyExpr("FIELDTYPE")
+
+						.ShowBorders(true)
+						//.RemoteOperations(true)
+						.RepaintChangesOnly(false)
+						.FocusedRowEnabled(true)
+						.RowAlternationEnabled(true)
+						.HoverStateEnabled(true)
+
+						.Editing(e => e
+						.Mode(GridEditMode.Batch)
+						.AllowAdding(false)
+						.AllowDeleting(false)
+						.AllowUpdating(true)
+						)
+						.Paging(paging => paging.PageSize(15))
+						.Pager(pager =>
+						{
+							pager.ShowPageSizeSelector(true);
+							pager.AllowedPageSizes(new[] { 5, 10, 15, 20 });
+							pager.ShowInfo(true);
+							pager.ShowNavigationButtons(true);
+						})
+
+						.Columns(columns =>
+						{
+							//columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+							//{
+							//    btn.Add().Name(GridColumnButtonName.Delete).Icon("trash");
+							//    btn.Add().Name(GridColumnButtonName.Undelete).Icon("revert");
+							//});
+							columns.AddFor(m => m.ROWNB).Caption("#").Width(30).MinWidth(20).AllowEditing(false);
+							columns.AddFor(m => m.FIELDTYPE).Caption(new JS("setDxCaption('LBL_00077')")).Width(100).MinWidth(70)
+							.Lookup(lookup => lookup
+							.DataSource(d => d
+							.Mvc()
+							.Controller("ControlBase")
+							.LoadAction("GetSelectBoxBase")
+							.LoadParams(new { _QRYTP = "SYSCODE", _LANG = new JS("gLangCode"), _PARAM1 = "FIELDTYPE" })
+							.Key("CODE")
+							.LoadMode(DataSourceLoadMode.Processed)
+							)
+							.DisplayExpr("NAME")
+							.ValueExpr("CODE")
+							.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+							);  // 필드타입
+
+							columns.AddFor(m => m.DECCNT).Caption(new JS("setDxCaption('LBL_00078')")).Width(100).MinWidth(70)
+							.Lookup(lookup => lookup
+							.DataSource(d => d
+							.Mvc()
+							.Controller("ControlBase")
+							.LoadAction("GetSelectBoxBase")
+							.LoadParams(new { _QRYTP = "SYSCODE", _LANG = new JS("gLangCode"), _PARAM1 = "DECCNT" })
+							.Key("CODE")
+							.LoadMode(DataSourceLoadMode.Processed)
+							)
+							.DisplayExpr("NAME")
+							.ValueExpr("CODE")
+							.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+							);  // 소수점자리수
+
+							columns.AddFor(m => m.HALIGN).Caption(new JS("setDxCaption('LBL_00079')")).Width(100).MinWidth(70)
+							.Lookup(lookup => lookup
+							.DataSource(d => d
+							.Mvc()
+							.Controller("ControlBase")
+							.LoadAction("GetSelectBoxBase")
+							.LoadParams(new { _QRYTP = "SYSCODE", _LANG = new JS("gLangCode"), _PARAM1 = "HALIGN" })
+							.Key("CODE")
+							.LoadMode(DataSourceLoadMode.Processed)
+							)
+							.DisplayExpr("NAME")
+							.ValueExpr("CODE")
+							.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+							);  // 헤더정렬
+
+							columns.AddFor(m => m.DALIGN).Caption(new JS("setDxCaption('LBL_00080')")).Width(100).MinWidth(70)
+							.Lookup(lookup => lookup
+							.DataSource(d => d
+							.Mvc()
+							.Controller("ControlBase")
+							.LoadAction("GetSelectBoxBase")
+							.LoadParams(new { _QRYTP = "SYSCODE", _LANG = new JS("gLangCode"), _PARAM1 = "HALIGN" })
+							.Key("CODE")
+							.LoadMode(DataSourceLoadMode.Processed)
+							)
+							.DisplayExpr("NAME")
+							.ValueExpr("CODE")
+							.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+							);   // 데이터정렬
+						})
+
+						.OnInitialized("function(e) { WJW_SY0041_grd1_Init(e); }")
+						.OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e); }")
+						.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); OnDisabledColumnColor(e); }")
+						)
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<script type="text/javascript">
+
+	var WJW_SY0041_grd1;
+
+	window.onload = function () {
+		WJW_SY0041_OnLoad();
+	}
+
+	var WJW_SY0041_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+	}
+
+	//Grid Init
+	var WJW_SY0041_grd1_Init = function (e) {
+		WJW_SY0041_grd1 = e.component;
+	}
+
+	//신규버튼 클릭
+	var btn_New_OnClick_WJW_SY0041 = function () {
+
+		if (typeof (WJW_SY0040_ShowDetail) == 'function') {
+			WJW_SY0040_ShowDetail("");
+		}
+		else {
+			window.location.reload();
+		}
+	}
+
+	//저장버튼 클릭
+	var btn_Save_OnClick_WJW_SY0041 = function () {
+
+		//필수입력 컨트롤 메세지 처리
+		setEditorValidator("WJW_SY0041_txtCMPID", _vrRequired, getMessage('회사코드를 입력 하십시오.'));
+		setEditorValidator("WJW_SY0041_txtCMPNM", _vrRequired, getMessage('회사명/상호를 입력 하십시오.'));
+		setEditorValidator("WJW_SY0041_txtINIT_PASSWORD", _vrRequired, getMessage('초기패스워드를 입력 하십시오.'));
+
+		//필수입력 체크
+		if (!isEditorValid("WJW_SY0041_txtCMPID") || !isEditorValid("WJW_SY0041_txtCMPNM") || !isEditorValid("WJW_SY0041_txtINIT_PASSWORD")) return;
+
+		var vCMPID = getEditorValue("WJW_SY0041_txtCMPID");
+
+		if (vCMPID != "WJS" && vCMPID != "WJD") {
+			setEditorValidator("WJW_SY0041_txtVATREGNO", _vrRequired, getMessage('본점 사업자번호를 입력 하십시오.'));
+			setEditorValidator("WJW_SY0041_txtBPLNO", _vrRequired, getMessage('법인번호를 입력 하십시오.'));
+
+			if (!isEditorValid("WJW_SY0041_txtVATREGNO") || !isEditorValid("WJW_SY0041_txtBPLNO")) return;
+		}
+
+		//그리드 필수입력 체크
+		if (!isGridValid(WJW_SY0041_grd1)) return;
+
+		//저장 확인
+		YesNoMsg(getMessage('저장 하시겠습니까?'), function () { OnSaving_WJW_SY0041(); });
+	}
+
+	//삭제버튼 클릭
+	var btn_Delete_OnClick_WJW_SY0041 = function () {
+
+		var vCMPID = getEditorValue("WJW_SY0041_txtCMPID");
+		if (vCMPID == "WJS") {
+			ErrorMsg("-1", getMessage('WJS는 시스템관리용 회사코드이므로 삭제할 수 없습니다.'));
+			return;
+		}
+
+		//삭제 확인
+		YesNoMsg(getMessage('삭제 하시겠습니까?'), function () { OnDeleting_WJW_SY0041(); });
+	}
+
+	//데이터 저장
+	var OnSaving_WJW_SY0041 = function () {
+		let inputArray = [];
+
+		inputArray.push({
+			frmDivID: "divWJW_SY0041",
+			Details: [
+				{ gridType: WJW_SY0041_grd1.NAME, gridId: "WJW_SY0041_grd1", listId: "WJW_EVS_SYSFIELD" }
+			]
+		});
+
+		//저장 Model 객체 생성
+		var frmData = CreateSaveElement(inputArray);
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0041/Post',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(WJW_SY0041_grd1, result.WJW_EVS_SYSFIELD);
+
+					//처리메세지(success, warning, info)
+					MsgBox("success", getMessage('저장 되었습니다.'));
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//데이터 삭제
+	var OnDeleting_WJW_SY0041 = function () {
+
+		//삭제할 헤더 Model 객체 생성
+		var frmData = CreateHeaderElement("divWJW_SY0041");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0041/Delete',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//신규 버튼 클릭
+					btn_New_OnClick_WJW_SY0041();
+
+					//처리메세지(success, warning, info)
+					MsgBox("success", getMessage('삭제 되었습니다.'));
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	var WJW_SY0041_upFile_UploadStarted = function (e) {
+        gLoadPanelInstance().show();
+	}
+
+	var WJW_SY0041_upFile_Uploaded = function (e) {
+        gLoadPanelInstance().hide();
+
+		var vResonse = JSON.parse(e.request.response);
+
+		var vFilePath = vResonse.WJW_EVS_SYSCOMP.LOGOIMG_FILEPATH;
+		var vFileSize = vResonse.WJW_EVS_SYSCOMP.LOGOIMG_SIZE;
+		var vFileName = vResonse.WJW_EVS_SYSCOMP.LOGOIMG_TOP;
+
+		setEditorValue("#WJW_SY0041_txtLOGOIMG_TOP", vFileName);
+		setEditorValue("#WJW_SY0041_txtLOGOIMG_SIZE", vFileSize);
+		setEditorValue("#WJW_SY0041_txtLOGOIMG_FILEPATH", vFilePath);
+
+		$("#WJW_SY0041_imgLOGOIMG").attr("src", vFilePath);
+	}
+
+	var WJW_SY0041_btnCLEAR_Click = function (e) {
+		setEditorValue("#WJW_SY0041_txtLOGOIMG_TOP", "");
+		setEditorValue("#WJW_SY0041_txtLOGOIMG_SIZE", "");
+		setEditorValue("#WJW_SY0041_txtLOGOIMG_FILEPATH", "");
+
+		$("#WJW_SY0041_imgLOGOIMG").attr("src", "");
+	}
+</script>

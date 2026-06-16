@@ -1,0 +1,253 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : WJW_SY0090
+    //  FORM NAME  : 시스템별 화면 관리
+    //  CREATOR    : 김정환
+    //  CREATED    : 2021.03.08
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities.SYS
+@model WJW_SY0090
+
+@{
+	string strResponseCode = Model.ResponseCode ?? string.Empty;
+	string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div id="divWJW_SY0090">
+	<!-- Content Header (Page header) -->
+	 
+
+	<section class="content">
+		<div class="container-fluid">
+			<div class="searchWrap">
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00018">시스템코드/명</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().SelectBoxFor(m => m.SYSCD)
+									.ID("WJW_SY0090_SYSCD")
+									.DataSource(d => d
+										.Mvc()
+										.Controller("ControlBase")
+										.LoadAction("GetSelectBoxBase")
+										.LoadParams(new { _QRYTP = "SYSTEM_LIST", _LANG = new JS("gLangCode") })
+										.Key("CODE")
+										.LoadMode(DataSourceLoadMode.Processed)
+									)
+									.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+									.DeferRendering(false)
+									.DisplayExpr("NAME")
+									.ValueExpr("CODE")
+									.OnContentReady("function(e) { WJW_SY0090_SYSCD_OnContentReady(e); }")
+									.OnValueChanged("function(e) { WJW_SY0090_SYSCD_OnValueChanged(e); }")
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-12">
+					@(Html.DevExtreme().DataGrid<WJW_EVS_SYSFORM>()
+						.ID("WJW_SY0090_grd1")
+
+						.DataSource(Model.WJW_EVS_SYSFORM, new[] { "ROWNB", "SYSCD", "FORMID" })
+						.KeyExpr(new[] { "ROWNB", "SYSCD", "FORMID" })
+
+						.ShowBorders(true)
+						//.RemoteOperations(true)
+						.RepaintChangesOnly(false)
+						.FocusedRowEnabled(true)
+						.RowAlternationEnabled(true)
+						.HoverStateEnabled(true)
+
+						.Editing(e => e
+						.Mode(GridEditMode.Batch)
+						.AllowAdding(true)
+						.AllowDeleting(true)
+						.AllowUpdating(true)
+						)
+
+						.Columns(columns =>
+						{
+							columns.Add().Type(GridCommandColumnType.Buttons).Width(50).Buttons(btn =>
+							{
+								btn.Add().Name(GridColumnButtonName.Delete).Icon("trash");
+								btn.Add().Name(GridColumnButtonName.Undelete).Icon("revert");
+							})
+							.Fixed(true)
+							.FixedPosition(FixedPosition.Left);
+							columns.AddFor(m => m.ROWNB).Caption("#").Width(40).MinWidth(40).AllowEditing(false).Fixed(true);
+							columns.AddFor(m => m.FORMID).Caption(new JS("setDxCaption('LBL_00027')")).Width(150).MinWidth(80).ValidationRules(vr => vr.AddRequired().Message(new JS("getMessage('화면ID를 입력 하십시오.')"))).Fixed(true);  //화면ID
+							columns.AddFor(m => m.FORMNM).Caption(new JS("setDxCaption('LBL_00028')")).MinWidth(100).ValidationRules(vr => vr.AddRequired().Message(new JS("getMessage('화면명을 입력 하십시오.')"))).Fixed(true);   //화면명
+							columns.AddFor(m => m.MENUID).Caption(new JS("setDxCaption('LBL_00020')")).Width(150).MinWidth(80);  //메뉴ID
+							columns.AddFor(m => m.USEYN).Caption(new JS("setDxCaption('LBL_00014')")).Width(60); //사용여부
+							columns.AddFor(m => m.SORTKEY).Caption(new JS("setDxCaption('LBL_00023')")).Width(60).MinWidth(40).ValidationRules(vr => vr.AddRequired().Message(new JS("getMessage('정렬순서를 입력 하십시오.')"))).DataType(GridColumnDataType.Number);  //정렬순서
+							columns.AddFor(m => m.SEARCHYN).Caption(new JS("setDxCaption('BTN_00001')")).Width(60); //조회
+							columns.AddFor(m => m.NEWYN).Caption(new JS("setDxCaption('BTN_00002')")).Width(60);    //신규
+							columns.AddFor(m => m.SAVEYN).Caption(new JS("setDxCaption('BTN_00003')")).Width(60);   //저장
+							columns.AddFor(m => m.DELYN).Caption(new JS("setDxCaption('BTN_00004')")).Width(60);    //삭제
+							columns.AddFor(m => m.CANCELYN).Caption(new JS("setDxCaption('BTN_00012')")).Width(60); //취소
+							columns.AddFor(m => m.EXPORTYN).Caption(new JS("setDxCaption('BTN_00005')")).Width(60); //내보내기
+							columns.AddFor(m => m.PRINTYN).Caption(new JS("setDxCaption('BTN_00006')")).Width(60);  //인쇄
+						})
+						.OnInitialized("function(e) { WJW_SY0090_grd1_Init(e); }")
+						.OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e); }")
+						.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+						.OnEditorPreparing("function (e) { WJW_SY0090_grd1_OnEditorPreparing(e); }")
+						)
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<script type="text/javascript">
+	//TreeList 인스턴스
+	var WJW_SY0090_grd1;
+
+	window.onload = function () {
+		WJW_SY0090_OnLoad();
+	}
+
+	var WJW_SY0090_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+
+        WJW_SY0090_AdjustSize();
+	}
+
+    var WJW_SY0090_AdjustSize = function () {
+        var reHeight = getPageHeight("pageBody", "0", "");
+
+        if (reHeight > 0) {
+            WJW_SY0090_grd1.option("height", reHeight);
+        }
+	}
+
+	//조회버튼 클릭
+	var btn_Search_OnClick_WJW_SY0090 = function () {
+		//조회할 헤더 Model 객체 생성
+		var frmData = CreateHeaderElement("divWJW_SY0090");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0090/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(WJW_SY0090_grd1, result.WJW_EVS_SYSFORM)
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//저장버튼 클릭
+	var btn_Save_OnClick_WJW_SY0090 = function () {
+
+		//그리드 필수입력 체크
+		if (!isGridValid(WJW_SY0090_grd1)) return;
+
+		//저장 확인
+		YesNoMsg(getMessage('저장 하시겠습니까?'), function () { OnSaving_WJW_SY0090(); });
+	}
+
+	//데이터 저장
+	var OnSaving_WJW_SY0090 = function () {
+		let inputArray = [];
+
+		inputArray.push({
+			frmDivID: "divWJW_SY0090",
+			Details: [
+				{ gridType: WJW_SY0090_grd1.NAME, gridId: "WJW_SY0090_grd1", listId: "WJW_EVS_SYSFORM" }
+			]
+		});
+
+		//저장 Model 객체 생성
+		var frmData = CreateSaveElement(inputArray);
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0090/Post',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(WJW_SY0090_grd1, result.WJW_EVS_SYSFORM);
+
+					//처리메세지(success, warning, info)
+					MsgBox("success", getMessage('저장 되었습니다.'));
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//SelectBox Render
+	var firstRender_WJW_SY0090 = true;
+
+	//SelectBox WJW_SY0090_SYSCD_OnContentReady
+	function WJW_SY0090_SYSCD_OnContentReady (e) {
+		if (firstRender_WJW_SY0090) {
+			e.component.getDataSource().load().done(function (res) {
+				e.component.option("value", eval('res[0].' + e.component.option('valueExpr')));
+			});
+
+			firstRender_WJW_SY0090 = false;
+		}
+	}
+
+	//SelectBox WJW_SY0090_SYSCD_OnValueChanged
+	var WJW_SY0090_SYSCD_OnValueChanged = function (e) {
+		//조회버튼 클릭
+		btn_Search_OnClick_WJW_SY0090();
+	}
+
+	//Grid Init
+	var WJW_SY0090_grd1_Init = function (e) {
+		WJW_SY0090_grd1 = e.component;
+	}
+
+	//Grid Edit Preparing
+	var WJW_SY0090_grd1_OnEditorPreparing = function (e) {
+		if (e.row.rowType === "data" && e.dataField == "FORMID") {
+			e.editorOptions.disabled = !e.row.isNewRow;
+		}
+	}
+
+</script>

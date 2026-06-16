@@ -1,0 +1,434 @@
+﻿@using Microsoft.AspNetCore.Html
+@using Newtonsoft.Json
+@using WJW_EVS
+@model RequestBase
+
+@{
+    Layout = "~/Views/Shared/_pageLayout.cshtml";
+
+    string sCOMCD = Model.COMCD ?? "";
+    string sKrTitle = CFL.GetConfig("KR_TITLE");
+    string sCompanyName = CFL.GetCompanyConfig(sCOMCD, CFL.CompanyInfoType.COMPANY_NAME, Context.Request.HttpContext);
+    string sSystemName = CFL.GetCompanyConfig(sCOMCD, CFL.CompanyInfoType.SYSTEM_NAME, Context.Request.HttpContext);
+    bool bDISPLAY_SYSTEM_NAME = Utils.boolConvert(CFL.GetCompanyConfig(sCOMCD, CFL.CompanyInfoType.DISPLAY_SYSYEM_NAME, Context.Request.HttpContext));
+    string sBASEURL = Context.Request.Scheme + "://" + Context.Request.Host;
+
+    bool isSSO = Context.Session.Keys.Where(x => x.Contains("EVS_SSOFLAG")).Count() > 0;
+
+    string strMenuTitle = "";
+    string strTestTitle = "";
+
+    //string[] arrDefaultMenu = new string[3] { Model.UserProfile.MENUID, Model.UserProfile.MENUNM, Model.UserProfile.MENUURL };
+    string userName = Utils.ToString(Model.USERNM);
+
+    if (Context.Request.Cookies["X-Username"] != null)
+    {
+        if (Context.User.Identity.Name != null)
+        {
+            strMenuTitle = CFL.GetCompanyConfig(sCOMCD, CFL.CompanyInfoType.COMPANY_NAME, Context.Request.HttpContext) + " " + @CFL.GetConfig("SYSTEM_TITLE");
+        }
+    }
+
+    if (!bDISPLAY_SYSTEM_NAME)
+    {
+        sSystemName = "";
+    }
+}
+@*<link rel="stylesheet" href="~/css/iframe.css?v=@(DateTime.Now.ToString("yyyyMMddHHmmss"))">*@
+@if (isSSO)
+{
+    <script>
+        sessionStorage.setItem('ssoLogin', 'true');
+    </script>
+}
+@*
+<script type="text/javascript">
+
+    var d_max_scr_width = Math.max(window.screen.width, window.screen.height);
+
+    $(function () {
+
+        if ('@sCOMCD' == 'HTO02' || '@sCOMCD' == 'HTO') {
+            document.getElementById('compimg').src = '/Images/Login/hectohealthcare.svg';
+        } else if ('@sCOMCD' == 'HTO03') {
+            document.getElementById('compimg').src = '/Images/Login/hectodata.svg';
+        } else if ('@sCOMCD' == 'HTD03') {
+            document.getElementById('compimg').src = '/Images/Login/hectodata.svg';
+        } else if ('@sCOMCD' == 'HTO01') {
+            document.getElementById('compimg').src = '/Images/Login/hectogroup.svg';
+        } else if ('@sCOMCD' == 'HTO04') {
+            document.getElementById('compimg').src = '/Images/Login/hectomedia.svg';
+        } else if ('@sCOMCD' == 'HTO05') {
+            document.getElementById('compimg').src = '/Images/Login/hectob12.png';
+        }
+
+        //시작화면 Dashboard 탭추가
+        addTabs({
+            id: 'Dashboard',
+            title: 'Dashboard',
+            close: false,
+            url: '/Home/Dashboard', //'/Home/tab1',  //'/Home/Home',
+            urlType: "relative"
+        });
+
+        //사이드바메뉴 바인딩
+        SideBarMenuBind();
+
+        var tabky = !sessionStorage.getItem("EVS_TAB_ID") ? "" : JSON.parse(sessionStorage.getItem("EVS_TAB_ID"))['key'];
+        if (tabky) {
+            document.cookie = 'wjw_evs_tabkey=' + tabky + '; path=/; SameSite=Strict';
+        }
+    });
+
+
+    //사이드바 메뉴
+    var SideBarMenuBind = function () {
+
+        //Dashboard 메뉴 추가
+        var menus = [{
+            id: "Dashboard",
+            text: "Dashboard",
+            icon: "fas fa-tachometer-alt",
+            url: '/Home/Dashboard',//'/Home/tab1',
+            targetType: "iframe-tab"
+        }];
+
+        $.extend({
+
+            xResponse: function (strURL) {
+
+                var retValue = null;
+                jQuery.ajaxSettings.traditional = true;
+
+                //jQuery ajax
+                $.ajax({
+
+                    url: encodeURI(strURL),
+                    type: 'POST',
+                    contentType: "application/json; charset=utf-8",
+                    async: false,
+                    success: function (result) {
+                        retValue = result;
+                    },
+                    error: function (msg) {
+                        retValue.ResponseCode = "-1";
+                        retValue.ResponseMessage = msg;
+                    }
+
+                });
+
+                return retValue;
+            }
+        });
+
+        var rData = $.xResponse("/Home/Menu");
+
+        if (isEmpty(rData.ResponseCode)) {
+            //debugger;
+
+            //조회된 메뉴 추가
+            menus.push.apply(menus, rData);
+
+            //메뉴 바인딩
+            $('.sidebar-menu').sidebarMenu({ data: menus });
+
+            // 25.11.13 제이시스 기능 가져옴
+            $('#menuSearch').off('input').on('input', function () {
+                var keyword = $(this).val().trim();
+
+                if (!hasVowel(keyword)) {
+                    $('.sidebar-menu').find('li').not('#sidebarUserInfo').remove();
+                    $('.sidebar-menu').find('li').not('#sidebarUserInfo').off();
+                    $('.sidebar-menu').sidebarMenu({ data: menus });
+                    applyDropDown();
+                    return;
+                }
+
+                var filterMenu = function (menuList, keyword) {
+                    return menuList
+                        .map(menu => {
+                            var newMenu = { ...menu };
+                            if (newMenu.children) {
+                                newMenu.children = filterMenu(newMenu.children, keyword);
+                            }
+
+                            var textMatch = newMenu.text.toLocaleLowerCase('ko-KR').includes(keyword.toLocaleLowerCase('ko-KR'));
+                            return (textMatch || (newMenu.children && newMenu.children.length > 0)) ? newMenu : null;
+                        })
+                        .filter(menu => menu !== null);
+                }
+
+                var filteredMenus = filterMenu(menus, keyword);
+
+                $('.sidebar-menu').find('li').not('#sidebarUserInfo').remove();
+                $('.sidebar-menu').find('li').not('#sidebarUserInfo').off();
+                $('.sidebar-menu').sidebarMenu({ data: filteredMenus });
+
+                applyDropDown();
+                $('.sidebar-menu').find('li').each(function () {
+                    var $ul = $(this).children('ul');
+                    if ($ul.length) {
+                        $ul.css('display', 'block');
+                        $(this).addClass("menu-open");
+                    }
+
+                });
+            });
+        }
+        else {
+            //에러메세지
+            ErrorMsg(rData.ResponseCode, rData.ResponseMessage);
+        }
+    }
+
+    var hasVowel = function (str)
+    {
+        return /[가-힣a-zA-Z]/.test(str);
+    }
+
+    var applyDropDown = function()  {
+        $(".sidebar-menu").find("li").each(function () {
+            var $span = $("<span></span>");
+            if ($(this).find("ul:first").length > 0) {
+                $span.removeAttr("class").addClass("expanded");
+                $(this).find("ul:first").css("display", "block");
+                $(this).append($span);
+            }
+        });
+    }
+
+    //로그아웃
+    var LogOut = function () {
+        window.location = "/Account/LogOut";
+    }
+
+    var is_fullScreen = false;
+    /* View in fullscreen */
+    function openFullscreen() {
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+        } else if (document.documentElement.webkitRequestFullscreen) { /* Safari */
+            document.documentElement.webkitRequestFullscreen();
+        } else if (document.documentElement.msRequestFullscreen) { /* IE11 */
+            document.documentElement.msRequestFullscreen();
+        }
+        is_fullScreen = true;
+    }
+
+    /* Close fullscreen */
+    function closeFullscreen() {
+        is_fullScreen = false;
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { /* Safari */
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { /* IE11 */
+            document.msExitFullscreen();
+        }
+    }
+
+    function handleFullScreen() {
+        if (is_fullScreen) {
+            closeFullscreen();
+        }
+        else {
+            openFullscreen();
+        }
+    }
+
+</script>
+<style type="text/css">
+    .tab_iframe {
+        width:100%;
+        height:calc(100vh - 44px);
+    }
+
+    .logout-btns {
+        width:50%;
+        margin-left: 50%;
+    }
+    .logout-btns a {
+        color: #333;
+    }
+
+    #menuSearch {
+        width: 85%;
+        display: block;
+        margin: 0 auto 10px auto;
+        padding: 5px 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        background-color: #fff;
+    }
+
+</style>
+
+<div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <!-- Left navbar links -->
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item d-none">
+                <a href="#" class="navbar-brand">
+
+                </a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <span id="NavbarCompany" class="brand-text " style="font-size:30px;">@sCompanyName</span>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block" style="margin-top:10px; display: none !important">
+                <span id="NavbarCompany" class="brand-text font-weight-bold text-red" style="padding-left: 10px;">@sSystemName</span>
+            </li>
+            <li>
+                <!-- tab 영역 -->
+                <div class="content-tabs">
+                    <button class="roll-nav roll-left tabLeft" onclick="scrollTabLeft()">
+                        <i class="fas fa-angle-double-left"></i>
+                    </button>
+                    <nav class="page-tabs menuTabs tab-ui-menu" id="tab-menu">
+                        <div class="page-tabs-content">
+                        </div>
+                    </nav>
+                    
+                </div>
+            </li>
+            <li class="nav-item roll-nav">
+                <button class="roll-nav roll-right tabRight" onclick="scrollTabRight()"><i class="fas fa-angle-double-right"></i></button>
+                <button class="roll-nav dropdown tabClose" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-cog"></i></button>
+                <div class="btn-group roll-nav roll-right">
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <a class="dropdown-item" href="javascript:refreshTab();">현재창 새로 고침</a>
+                        <a class="dropdown-item" href="javascript:closeCurrentTab();">현재창 닫기</a>
+                        <a class="dropdown-item" href="javascript:closeOtherTabs(true);">모두 닫기</a>
+                        <a class="dropdown-item" href="javascript:closeOtherTabs();">이 창을 제외하고 모두 닫기</a>
+                    </div>
+                </div>
+                <!--<button class="roll-nav roll-right fullscreen" style="margin-left: -37px; z-index: 5000;" onclick="App.handleFullScreen()"><i class="fas fa-expand"></i></button>-->
+                <button class="roll-nav roll-right fullscreen" style="margin-left: -37px; z-index: 5000;" onclick="handleFullScreen()"><i class="fas fa-expand"></i></button>
+            </li>
+        </ul>
+
+        <!-- Right navbar links -->
+        <ul class="order-1 order-md-3 navbar-nav navbar-no-expand ml-auto d-none">
+            <li class="nav-item dropdown">
+                <a class="nav-link" data-toggle="dropdown" href="#">
+                    <span class="fa fa-user"></span>
+                    @Model.USERNM
+                    <span class="fa fa-caret-down"></span>
+                </a>
+
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style="min-width:180px;">
+                    <a href="#" class="dropdown-item" onclick="ShowUserPasswordChange();">
+                        <i class="fas fa-user mr-2"></i>
+                        <span class="text-muted text-sm">Password Change</span>
+                    </a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tooltip" title="Log Out" data-slide="true" href="#" role="button" onclick="javascript:LogOut();">
+                    <i class="fa fa-power-off"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <!-- /.navbar -->
+
+    <!-- Main Sidebar Container -->
+    <aside class="main-sidebar elevation-4">
+        <!--로그아웃 등..-->
+        <div class="logout-btns">
+            <ul class="navbar-nav navbar-no-expand ml-auto">
+                <li class="nav-item">
+                    <h6 style="margin-bottom: 0; padding-right: 12px; font-size: .86rem;">@(userName)</h6>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tooltip" title="Password Change" onclick="ShowUserPasswordChange();">
+                        <span class="fas fa-user"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tooltip" title="Log Out" data-slide="true" role="button" onclick="javascript:LogOut();">
+                        <i class="fas fa-power-off"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Brand Logo -->
+        <div id="divLogo" class="brand-link" style="vertical-align:bottom !important; display: table;">
+            <a href="#" style="color: rgba(255, 255, 255, .75); display: table-cell; vertical-align: middle;" onclick="location.reload(true);">
+                <!--img id="compimg" src="/Main/SiteImages?type=LOGO" alt="Home" style="width:140px;"-->
+            </a>
+        </div>
+        <div id="divTestLogo"class="brand-link" style="vertical-align:bottom !important; display: none;">
+            <span class="brand-text font-weight-bold text-red" style="font-size:40px; padding-left: 10px;">@strTestTitle</span>
+        </div>
+        <!-- Sidebar -->
+        <div class="sidebar os-host os-theme-light os-host-resize-disabled os-host-transition os-host-scrollbar-horizontal-hidden os-host-overflow os-host-overflow-y">
+            <div class="os-resize-observer-host observed">
+                <div class="os-resize-observer" style="left: 0px; right: auto;"></div>
+            </div>
+            <div class="os-size-auto-observer observed" style="height: calc(100% + 1px); float: left;">
+                <div class="os-resize-observer"></div>
+            </div>
+            <div class="os-content-glue" style="margin: 0px -8px; width: 250px; height: 100%;"></div>
+            <div class="os-padding">
+                <div class="os-viewport os-viewport-native-scrollbars-invisible" style="overflow-y: scroll;">
+                    <div class="os-content" style="padding: 0px 8px; height: 100%; width: 100%;">
+                        <!-- Sidebar Menu -->
+                        <nav class="mt-2">
+                            <input type="text" class="menuSearch" id="menuSearch" placeholder="메뉴 검색" autocomplete="off" autocorrect="off">
+                            <ul class="nav nav-pills nav-sidebar flex-column text-sm nav-child-indent sidebar-menu" id="sidebar-menu" data-widget="treeview" role="menu" data-accordion="false">
+                                <!-- 사용자 메뉴 -->
+                            </ul>
+                        </nav>
+                        <!-- /.sidebar-menu -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="os-scrollbar os-scrollbar-horizontal os-scrollbar-unusable os-scrollbar-auto-hidden">
+                <div class="os-scrollbar-track">
+                    <div class="os-scrollbar-handle" style="width: 100%; transform: translate(0px, 0px);"></div>
+                </div>
+            </div>
+            <div class="os-scrollbar os-scrollbar-vertical os-scrollbar-auto-hidden">
+                <div class="os-scrollbar-track">
+                    <div class="os-scrollbar-handle" style="height: 82.1588%; transform: translate(0px, 0px);"></div>
+                </div>
+            </div>
+            <div class="os-scrollbar-corner"></div>
+        </div>
+
+        <footer>
+            <p>Copyright ⓒ 2025 sCompanyName</p>
+        </footer>
+        <!-- /.sidebar -->
+    </aside>
+
+    <div class="content-wrapper">
+        
+        <div class="tab-content" id="tab-content">
+
+        </div>
+    </div>
+
+</div>
+*@
+<!-- 메인 콘텐츠 (iframe) -->
+<main id="main-content" class="main-content-iframe-wrapper" role="main" aria-label="메인 콘텐츠">
+    <iframe id="main-content-iframe"
+            name="main-content-iframe"
+            src=""
+            frameborder="0"
+            scrolling="auto"
+            title="메인 콘텐츠 영역"
+            style="width: 100%; height: 100%; border: none; display: block;">
+    </iframe>
+</main>

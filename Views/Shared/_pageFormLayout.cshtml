@@ -1,0 +1,584 @@
+﻿@using WJW_EVS
+@{
+    LoginResult auth = CFL.SessionGet<LoginResult>(Context.Session, CFL.Session_USER_INFO);
+
+    WJW_DTO.AuthResult authsession = CFL.SessionGet<WJW_DTO.AuthResult>(Context.Session, CFL.Session_AuthInfo);
+
+    // 테마 코드
+    string LayoutTheme = authsession.THEMECSS ?? "default";
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>@(auth.COMPANYNM) EVS</title>
+    <style data-defcolor='ctrl'>
+        :root {
+            --evs-ctrl-backcolor: #009Bff;
+            --evs-ctrl-fontcolor: #ffffff;
+            --color-gray-600: #616161;
+        }
+    </style>
+
+    @if (Context.Request.Path.Value.IndexOf("/Home/Dashboard") != -1)
+    {
+        <link rel="stylesheet" href="~/css/dx.generic.wjs_smb_dx_light_compact.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/common.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/Site.css" asp-append-version="true" />
+        <style>
+            .content-header {
+                display: none;
+            }
+        </style>
+    }
+    <link href="/fontawesome-free/css/all.css" rel="stylesheet" />
+    <link href="~/css/pub/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/pub/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/css/pub/themes.css" asp-append-version="true" rel="stylesheet">
+    <link id="dx-theme-css" href="~/css/devextreme/dx.light.compact.css" rel="stylesheet">
+    <link href="~/css/pub/devextreme-form.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/css/pub/devextreme-table.css" asp-append-version="true" rel="stylesheet">
+    <link href="~/css/pub/custom.css" asp-append-version="true" rel="stylesheet">
+
+    <script src="~/lucide/lucide.min.js"></script>
+
+    <script>
+        window['theme_cnt'] = 1; // 테마 CSS 두어번 변경 이슈로 인한 처리.
+
+        // iframe 안의 페이지가 새로고침 할 경우. 새로고침 했다는 플래그 세팅.
+        var iframe_pageUrl = location.href.split(location.host)[1].replace(/\//gi, '');
+        window.onbeforeunload = function() {
+            parent[iframe_pageUrl + '_refresh'] = true;
+        }
+
+        // 테마 코드 세팅. (iframe 안의 페이지가 새로고침 할 경우에만 적용.)
+        if (parent.ThemeManager && parent[iframe_pageUrl + '_refresh']) {
+            parent[iframe_pageUrl + '_refresh'] = false;
+            parent.ThemeManager.setColorTheme("@LayoutTheme");
+        }
+    </script>
+
+    @* Excel Export 관련 참조 라이브러리 *@
+    <script src="~/js/pub/exceljs.min.js"></script>
+    <script src="~/js/pub/FileSaver.min.js"></script>
+    <script src="~/js/pub/polyfill.min.js"></script>
+    <script src="~/js/pub/jspdf.plugin.autotable.min.js"></script>
+    <script src="~/js/pub/jspdf.umd.min.js"></script>
+    <script src="~/js/pub/quill.min.js"></script>
+
+    <script src="/js/vendor.js" asp-append-version="true"></script>
+
+    <script src="~/js/pub/jquery.knob.min.js"></script>
+
+    <!-- 웅진 표준 및 사이트 JS -->
+    <script src="~/js/common.js" asp-append-version="true"></script>
+    <script src="~/js/Site.js" asp-append-version="true"></script>
+
+    <!-- 언어변환 js 파일 -->
+    <script src="~/js/language/lang.common.js"></script>
+    <script src="~/js/language/lang.function.js"></script>
+
+    <style>
+        /* iframe 내부에서 스크롤 가능하도록 설정 */
+        html,
+        body {
+            height: auto !important;
+            min-height: 100% !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+
+        body {
+            position: relative !important;
+        }
+
+        .fa::before, .fas::before {
+            font-family: "Font Awesome 7 Free", "Pretendard GOV", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        /* 모달 관련 CSS는 custom.css에 공통으로 정의되어 있습니다 */
+    </style>
+    <style>
+        body {
+            overflow: auto;
+        }
+
+        .tooltip-header {
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            padding-bottom: 5px;
+            text-align: center;
+            border-bottom: 1px solid #c5c5c5;
+        }
+
+        .tooltip-body {
+            width: 120px;
+        }
+
+            .tooltip-body .series-name {
+                font-weight: normal;
+                opacity: 0.8;
+                display: inline-block;
+                line-height: 1.5;
+                padding-right: 5px;
+                width: 60px;
+            }
+
+            .tooltip-body .value-text {
+                display: inline-block;
+                line-height: 1.5;
+                width: 54px;
+                text-align: right;
+            }
+
+        .px-14 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            justify-content: center;
+        }
+
+        .notice-pop .notice-title {
+            font-size: 20px;
+        }
+
+        .notice-pop .swal2-html-container {
+            text-align: left;
+            font-size: 14px;
+            padding-top: 18px;
+        }
+
+        .notice-pop .swal2-close {
+            width: 15px;
+            right: 15px;
+        }
+
+            .notice-pop .swal2-close:focus-visible {
+                outline: 0 #fff solid;
+            }
+
+        .circle-currdate {
+            border-radius: 50%;
+            border: 1px solid var(--evs-ctrl-backcolor);
+            display: inline-block;
+            height: 2rem;
+            width: 2rem;
+            position: absolute;
+            top: 0;
+            left: 0;
+            margin-left: calc((100% - 2.3rem) / 2);
+            margin-top: -2px;
+        }
+
+        /* 다크 모드 스타일 - 대시보드 헤더 */
+        .dark body {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+
+        .dark .tooltip-header {
+            color: #f9fafb;
+            border-bottom-color: #4b5563;
+        }
+
+        .dark .tooltip-body {
+            color: #d1d5db;
+        }
+
+        .dark .circle-currdate {
+            border-color: var(--color-primary-400, #60a5fa);
+        }
+
+        .dark h1.text-3xl,
+        .dark h1.text-gray-800 {
+            color: #f9fafb !important;
+        }
+
+        .dark p.text-gray-600 {
+            color: #d1d5db !important;
+        }
+
+        .dark .bg-white.rounded-lg {
+            background-color: #1f2937 !important;
+        }
+
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) !important;
+        }
+
+
+        /* 미결 현황 테이블 스타일 */
+        .pending-status-table th {
+            background-color: #f3f4f6;
+            color: #333;
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .pending-status-label {
+            background-color: #f8fafc;
+            color: #2563eb;
+        }
+
+        .pending-status-wait {
+            background-color: #eef2ff;
+            color: #2563eb;
+        }
+
+        .pending-status-progress {
+            background-color: #fff3e0;
+            color: #FF5724;
+        }
+
+        .dark .items-right tr td:first-child {
+            background-color: #23272f !important;
+            color: #ffffff !important;
+        }
+
+        .dark .items-right tr td:nth-child(2) {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+
+        .dark .items-right tr td:nth-child(3) {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+
+        .dark .pending-status-table td {
+            background-color: transparent !important;
+        }
+
+        /* 요약 카드 스타일 */
+        .summary-card {
+            border-radius: 0.5rem;
+            border: 1px solid var(--summary-card-border, #e5e7eb);
+            padding: 1.25rem;
+            background: var(--summary-card-bg, #fff);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 104px;
+            transition: background 0.2s, border 0.2s, color 0.2s;
+        }
+
+        .summary-card-header {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.35rem;
+            color: var(--summary-card-header, #6b7280);
+        }
+
+        .summary-card-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0;
+            color: var(--summary-card-amount, #111827);
+        }
+
+        .summary-card-light {
+            --summary-card-bg: #f8fafc;
+            --summary-card-border: #e5e7eb;
+            --summary-card-header: #6b7280;
+            --summary-card-amount: #111827;
+        }
+
+        .summary-card-purple {
+            --summary-card-bg: #faf5ff;
+            --summary-card-border: #c084fc;
+            --summary-card-header: #9333ea;
+            --summary-card-amount: #7e22ce;
+        }
+
+        .summary-card-primary {
+            --summary-card-bg: #e0e7ff;
+            --summary-card-border: #2563eb;
+            --summary-card-header: #2563eb;
+            --summary-card-amount: #2563eb;
+        }
+        /* 요약 카드 다크 모드 */
+        .dark .summary-card-light {
+            --summary-card-bg: #15191e;
+            --summary-card-border: #374151;
+            --summary-card-header: #b0b4ba;
+            --summary-card-amount: #f3f4f6;
+        }
+
+        .dark .summary-card-purple {
+            --summary-card-bg: #231636;
+            --summary-card-border: #7c3aed;
+            --summary-card-header: #c084fc;
+            --summary-card-amount: #e9d5ff;
+        }
+
+        .dark .summary-card-primary {
+            --summary-card-bg: #10234c;
+            --summary-card-border: #60a5fa;
+            --summary-card-header: #60a5fa;
+            --summary-card-amount: #c7d9f7;
+        }
+
+        /* 결산 공지 하위 부분 다크 모드 */
+        .dark .bg-orange-500 {
+            background-color: var(--evs-ctrl-backcolor) !important;
+        }
+
+        .dark .bg-blue-50 {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .border-blue-500 {
+            border-color: #60a5fa !important;
+        }
+
+        .dark .text-evs-blue,
+        .dark .text-blue-600 {
+            color: #93c5fd !important;
+        }
+
+        .dark .text-blue-800 {
+            color: #bfdbfe !important;
+        }
+
+        .dark .text-purple-600 {
+            color: #c084fc !important;
+        }
+
+        .dark .text-purple-800 {
+            color: #e9d5ff !important;
+        }
+
+        .dark .border-purple-200 {
+            border-color: #7c3aed !important;
+        }
+
+        .dark .bg-white.rounded-lg.px-3.py-2 {
+            background-color: #1f2937 !important;
+        }
+
+            .dark .bg-white.rounded-lg.px-3.py-2 span {
+                color: var(--evs-ctrl-backcolor) !important;
+            }
+
+        /* 미결 현황 하위 부분 다크 모드 */
+        .dark .pending-status-table th.text-gray-700 {
+            color: #e5e7eb !important;
+        }
+
+        /* 미결현황 테이블 헤더 텍스트 화이트 */
+        .dark .bg-white.rounded-lg.shadow-sm.p-6.mb-3 table th {
+            color: #ffffff !important;
+        }
+
+        /* 미결현황 테이블 셀 내부 텍스트 화이트 (구분, 결재대기, 결재진행중) */
+        .dark .bg-white.rounded-lg.shadow-sm.p-6.mb-3 table td div {
+            color: #ffffff !important;
+        }
+
+        /* 법인카드 사용요약 하위 부분 다크 모드 */
+        .dark .bg-gray-50 {
+            background-color: #111827 !important;
+        }
+
+        .dark .border-gray-200 {
+            border-color: #374151 !important;
+        }
+
+        .dark .text-gray-600 {
+            color: #9ca3af !important;
+        }
+
+        .dark .text-gray-800 {
+            color: #f3f4f6 !important;
+        }
+
+        .dark .text-gray-900 {
+            color: #f9fafb !important;
+        }
+
+        .dark .bg-purple-50,
+        .dark [style*="background-color: #faf5ff"] {
+            background-color: #231636 !important;
+        }
+
+        .dark [style*="background-color: ##fff3e0"] {
+            background-color: #231636 !important;
+        }
+
+
+        .dark select.bg-gray-50 {
+            background-color: #1f2937 !important;
+            border-color: #374151 !important;
+            color: #f9fafb !important;
+        }
+
+            .dark select.bg-gray-50 option {
+                background-color: #1f2937 !important;
+                color: #f9fafb !important;
+            }
+
+        /* 결산 공지 안내사항 박스 다크 모드 */
+        .dark .color-layer[data-hex="#eff6ff"] {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .text-gray-700 {
+            color: #d1d5db !important;
+        }
+
+        .dark .bg-blue-50.p-3.rounded-lg {
+            background-color: #1e3a5f !important;
+        }
+
+            .dark .bg-blue-50.p-3.rounded-lg p {
+                color: #d1d5db !important;
+            }
+
+        /* 법인카드 사용요약 카드 다크 모드 */
+        .dark [style*="background-color: #f9f9f9"] {
+            background-color: #111827 !important;
+        }
+
+        .dark [style*="background-color: #faf5ff"] {
+            background-color: #231636 !important;
+        }
+
+        .dark .border.border-purple-200 {
+            border-color: #7c3aed !important;
+        }
+
+        .dark .bg-blue-50 {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .border-blue-200 {
+            border-color: #3b82f6 !important;
+        }
+
+        .dark .text-blue-600 {
+            color: #93c5fd !important;
+        }
+
+        .dark .text-blue-800 {
+            color: #bfdbfe !important;
+        }
+
+        /* 결산 공지 마감일 박스 내부 다크 모드 */
+        .dark .bg-orange-500 .text-white {
+            color: white !important;
+        }
+
+        .dark .bg-orange-500 .bg-white {
+            background-color: #1f2937 !important;
+        }
+
+            .dark .bg-orange-500 .bg-white span {
+                color: var(--evs-ctrl-backcolor) !important;
+            }
+
+        /* 법인카드 사용요약 제목 다크 모드 */
+        .dark .flex.items-center.mb-3 h3 {
+            color: #f3f4f6 !important;
+        }
+
+        .dark .flex.items-center.mb-3 span {
+            color: #f3f4f6 !important;
+        }
+
+        /*devextreme 팝업내 bootstrap 버튼 스타일 강제화*/
+        .dx-overlay-content .tac .btn {
+            color: var(--bs-btn-color) !important;
+            border: var(--bs-btn-border-width) solid var(--bs-btn-border-color) !important;
+            border-radius: var(--bs-btn-border-radius) !important;
+            background-color: var(--bs-btn-bg) !important;
+            transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !important;
+        }
+    </style>
+</head>
+<body>
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0010.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0020.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0030.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0040.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0050.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0060.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0070.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0080.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0090.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0100.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0110.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0120.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0130.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_CM0140.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_HTO_CM0100.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_HTO_CM0110.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_HTO_CM0150.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_FA0010.cshtml");
+    await Html.RenderPartialAsync("~/Views/Shared/popUp_FA0011.cshtml");
+    <main id="main-content" class="@(Context.Request.Path.Value.IndexOf("Dashboard") != -1 ? "p-0" : "p-2 p-md-3 p-lg-4")" role="main" aria-label="메인 콘텐츠">
+        <!-- Content Header (Page header) -->
+        @{ ViewBag.NewDesign = true; }
+        @await Html.PartialAsync("_PageTopLayout")
+
+        @RenderBody()
+    </main>
+
+    <!-- 토스트 컨테이너 -->
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- 커스텀 JS -->
+    <script src="/js/pub/page-utils.js" asp-append-version="true"></script>
+    @*<script src="/js/pub/devextreme-manager.js"></script>*@
+
+    <!-- iframe 기반이므로 부모 창에서는 페이지별 초기화 스크립트 제거 -->
+    <!-- 각 페이지 파일에서 자체적으로 초기화됨 -->
+    <!-- loadPanel -->
+    @(Html.DevExtreme().LoadPanel()
+        .ID("loadPanel")
+        .ShadingColor("rgba(0,0,0,0.4)")
+        .Visible(false)
+        .ShowIndicator(true)
+        .ShowPane(true)
+        .Shading(true)
+        )
+
+    <script>
+        //LoadPanel
+        function gLoadPanelInstance() {
+            if (parent.document.querySelector('#main-content')) {
+                return parent.gLoadPanelInstance();
+            }
+            else {
+                return $("#loadPanel").dxLoadPanel("instance");
+            }
+        }
+
+        $(window).unbind("beforeunload");
+
+        function DataSource_onLoadError(e, item) {
+            if (!e) { return; }
+            //에러메세지
+            if (isEmpty(item)) {
+                ErrorMsg("-1", e.message);
+            }
+            else {
+                ErrorMsg("-1", item + " : " + e.message);
+            }
+        }
+
+        //setTimeout(function () {
+        //    $('body').find('script').each(function (a, b) {
+        //        if ($(b).html().indexOf('DevExpress.utils.readyCallbacks') != -1) {
+        //            eval($(b).html());
+        //        }
+        //    });
+        //    console.clear();
+        //}, 50);
+    </script>
+</body>
+</html>

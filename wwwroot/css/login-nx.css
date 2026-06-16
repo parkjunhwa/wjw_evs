@@ -1,0 +1,318 @@
+﻿
+.login_wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: url("/Images/Login/bg_evs_01.jpg") no-repeat 50% 50% / cover;
+}
+
+.login-box .image_box {
+    display: none;
+}
+
+.login-box {
+    width: 90%;
+    min-width: 330px;
+}
+
+.login-box .card {
+    width: 100%;
+}
+
+.login-box .card .login_btn {
+    width: 60%;
+}
+
+.login_bg {
+    width: 75%;
+    float: left;
+}
+
+.login_boxnew {
+    background-color: #000;
+    width: 25%;
+    height: 100%;
+    float: right;
+}
+
+.login_card {
+    float: left;
+    width: calc(100% - 8px);
+    margin-top: 30%;
+    margin-bottom: 7.5px;
+    padding: 1rem;
+    border-radius: 0;
+    background-color: #000;
+    padding-bottom: 20px;
+}
+
+.login-body {
+    margin-top: 10%;
+    margin-left: 10%;
+    margin-right: 10%;
+}
+
+.login_mb {
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+.login_footer{
+   margin-top:150px;
+   font-size:26px;
+   font-weight:400;
+   color:#ddd;
+   text-align:center;
+}
+
+.login_boxnew .system .dx-texteditor.dx-editor-outlined {
+    background: none;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    border-radius: 0;
+}
+
+.login_boxnew .system .dx-texteditor .dx-texteditor-input {
+    color: #fff;
+    text-align: center;
+}
+
+.login_boxnew .system .dx-dropdowneditor-icon {
+    color: #fff;
+}
+
+.login-body .dx-dropdowneditor.dx-dropdowneditor-active .dx-dropdowneditor-icon {
+    background-color: #303030 !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    opacity: 1;
+}
+
+.login-body .dx-dropdowneditor.dx-state-hover:not(.dx-custom-button-hovered) .dx-dropdowneditor-icon {
+    background-color: #303030 !important;
+    border-color: transparent !important;
+}
+
+.btn_round {
+    color: #fff;
+    border-radius: 20px;
+    font-size: 15px;
+    padding: 10px;
+}
+
+.login_stripe {
+    background-color: var(--evs-ctrl-backcolor) !important;
+}
+
+.btn_round {
+    background-color: var(--evs-ctrl-backcolor) !important;
+}
+
+.login-body .dx-checkbox-icon {
+    background-color: var(--evs-ctrl-backcolor) !important;
+    border: 1px solid var(--evs-ctrl-backcolor) !important;
+}
+
+.dx-checkbox-checked .dx-checkbox-icon {
+    color: #fff !important;
+}
+
+.dx-checkbox-icon {
+    background-color: #fff !important;
+    border-color: var(--evs-ctrl-backcolor) !important;
+}
+.dx-checkbox-text {
+    color: #333 !important;
+}
+
+.l_wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%
+}
+.top-logo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 118px;
+}
+.top-logo > img {
+    width: 100%;
+}
+
+.l_wrapper .inner{
+    width: 980px;
+    position: relative;
+}
+.l_wrapper .inner.d-flex{
+    display: flex;
+    background: rgba(255 255 255 / .88);
+    border-radius: 12px 12px 16px 16px;
+    border-top: 12px solid var(--evs-ctrl-backcolor);
+    box-shadow: 0 0 40px rgba(0 0 0 / .08);
+    overflow: hidden;
+}
+
+.l_wrapper .inner .left{
+    width: 55%;
+    /*background: rgba(177 239 216/ .4);*/
+}
+.l_wrapper .inner .left .img-logo{
+    padding: 100px 60px 30px;
+    position: sticky;
+    top: 0;
+    left:0;
+}
+.l_wrapper .inner .left .img-logo > img{
+    width: 404px;
+}
+
+.l_wrapper .inner .left:before{
+    display: block;
+    background: rgba(255 255 255 / .52);
+    content: '';
+    position: absolute;
+    width: 416px;
+    height: 337px;
+    top: -100px;
+    left: -50px;
+    border-radius: 50%;
+}
+
+.l_wrapper .inner .left .deco-img{
+    padding: 40px 40px 46px 50px;
+}
+.l_wrapper .inner .left .deco-img > img{
+    width: 100%;
+}
+
+
+/* 로그인 폼 */
+.inner.d-flex .login {
+    width: 45%;
+    padding: 48px 0 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.inner.d-flex .login .logo {
+    text-align: center;
+    margin: 0 10px 36px 0;
+    height: 40px;
+}
+.inner .login .logo > img {
+    height: 100%;
+}
+.inner .login .form_wrapper {
+    padding: 20px 0;
+    width: 320px;
+    margin: 0 auto;
+}
+.inner .login .form_wrapper > div + div{
+    margin-top: 16px;
+}
+.inner .login .form_wrapper label{
+    display: none; 
+    font-size: 16px;
+    font-weight: bold;
+    margin: 6px 0;
+}
+.inner .login .form_wrapper input[type="text"],
+.inner .login .form_wrapper input[type="password"]{
+    width: 100%;
+    height: 48px;
+    padding: 11px 14px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+}
+.inner .login .form_wrapper input[type="text"]:active,
+.inner .login .form_wrapper input[type="password"]:active,
+.inner .login .form_wrapper input[type="text"]:focus,
+.inner .login .form_wrapper input[type="password"]:focus{
+}
+
+.login .form_wrapper .saveid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+.login .form_wrapper .saveid > label{
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    grid-gap: 6px;
+    margin: 0;
+}
+.login .form_wrapper .saveid .join{
+    color: #1b8b8e;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: -0.025em;
+}
+.login .form_wrapper .btn_wrap{
+    margin-top: 24px !important;
+}
+
+.login .form_wrapper .btn-wrap .btn{
+    height: 48px;
+    border-radius: 8px;
+    font-size: 16px;
+    padding: 14px 16px;
+}
+
+.login .dx-texteditor.dx-editor-outlined {
+    border-radius: 8px !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

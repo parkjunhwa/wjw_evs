@@ -1,0 +1,153 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : EVS_CM0012
+    //  FORM NAME  : 결재의견 조회
+    //  CREATOR    : 최동권
+    //  CREATED    : 2022.04.27
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_DTO.Entities.Common
+@using WJW_EVS.DTO.Common
+@using WJW_EVS.Entities
+@using WJW_EVS.DTO.AD
+
+@model EVS_CM0012
+
+@{
+    OADM oOADM = new OADM();
+
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.OADM != null) oOADM = Model.AUTH.OADM;
+    }
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div class="modal-body" id="divEVS_CM0012">
+    <div class="dashboard-card p-0 m-0">
+        @(Html.DevExtreme().DataGrid<WJS_EVS_FI031>()
+            .ID("EVS_CM0012_grd1")
+            .DataSource(Model.EVS_CM0012_grd1, new[] { "ROWNB", "CMPID", "GRPNO", "SEQ" })
+            .KeyExpr(new[] { "ROWNB", "CMPID", "GRPNO", "SEQ" })
+            .Height(250)
+
+            .ShowBorders(true)
+            .RepaintChangesOnly(true)
+            .FocusedRowEnabled(true)
+            .RowAlternationEnabled(true)
+            .HoverStateEnabled(true)
+            .ColumnAutoWidth(true)
+            .AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget)
+            .ColumnResizingMode(ColumnResizingMode.Widget)
+            .Columns(columns =>
+            {
+                columns.AddFor(m => m.ROWNB)
+                    .Caption("#")
+                    .Width(30);
+                columns.AddFor(m => m.AUTHGBN)
+                    .Caption(new JS("setDxCaption('LBL_00119')"))   // 결재구분
+                    .MinWidth(70)
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT))
+                    .Lookup(lookup => lookup
+                        .DataSource(Model.AUTHGBN_LIST)
+                        .DisplayExpr("NAME")
+                        .ValueExpr("CODE")
+                        .DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+                    );
+                columns.AddFor(m => m.AUTHACTION)
+                    .Caption(new JS("setDxCaption('LBL_00211')"))   // 결재결과
+                    .Width(70)
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT))
+                    .Lookup(lookup => lookup
+                        .DataSource(Model.AUTHACTION_LIST)
+                        .DisplayExpr("NAME")
+                        .ValueExpr("CODE")
+                        .DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+                    );
+                columns.AddFor(m => m.AUTHID)
+                    .Caption(new JS("setDxCaption('LBL_00123')"))   // 결재자ID
+                    .Width(90)
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+                columns.AddFor(m => m.AUTHNM)
+                    .Width(80)
+                    .Caption(new JS("setDxCaption('LBL_00124')"))   // 결재자명
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+                columns.AddFor(m => m.U_DEPTNM)
+                    .Width(100)
+                    .Caption(new JS("setDxCaption('LBL_00105')"))  // 부서
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+                columns.AddFor(m => m.U_JIKCHNM)
+                    .Width(70)
+                    .Caption(new JS("setDxCaption('LBL_00246')"))    // 직책
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+                columns.AddFor(m => m.U_JIKWINM)
+                    .Width(70)
+                    .Caption(new JS("setDxCaption('LBL_00247')"))   // 직위
+                    .Visible(false)
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+                columns.AddFor(m => m.AUTHDT)
+                    .Width(120)
+                    .Caption(new JS("setDxCaption('LBL_00212')"))    // 결재일시
+                    .DataType(GridColumnDataType.DateTime)
+                    .Format(oOADM.DATE_FORMAT + " " + "hh:mm")
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_DATE));
+                columns.AddFor(m => m.AUTHRMK)
+                    .MinWidth(150)
+                    .Caption(new JS("setDxCaption('LBL_00186')"))    // 결재의견
+                    .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+
+                columns.AddFor(m => m.CMPID).Visible(false);
+                columns.AddFor(m => m.GRPNO).Visible(false);
+                columns.AddFor(m => m.SEQ).Visible(false);
+
+                columns.AddFor(m => m.U_DEPTCD).Visible(false);
+                columns.AddFor(m => m.U_JIKCHCD).Visible(false);
+                columns.AddFor(m => m.U_JIKWICD).Visible(false);
+            })
+            .OnInitialized("function(e) { EVS_CM0012_grd1_Init(e); }")
+            .OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e); }")
+            .OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+        )
+    </div>
+        
+    <div style="visibility:hidden;">
+        @(Html.DevExtreme().TextBoxFor(m => m.conGRPNO)
+            .ID("EVS_CM0012_txtConGRPNO")
+            .Visible(false)
+        )
+        @(Html.DevExtreme().TextBoxFor(m => m.conCODE)
+            .ID("EVS_CM0012_txtConCODE")
+            .Visible(false)
+        )
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" id="EVS_CM0012_btnClose" class="btn btn-secondary p-cancel" data-bs-dismiss="modal">
+        <span data-lang="BTN_00007">닫기</span>
+    </button>
+</div>
+    <script type="text/javascript">
+    var EVS_CM0012_grd1;
+
+    window.onload = function () {
+        EVS_CM0012_OnLoad();
+    }
+
+    var EVS_CM0012_OnLoad = function () {
+        var Message = decodeURIComponent('@strResponseMessage');
+
+        if (Message) {
+            ErrorMsg('@strResponseCode', Message);
+        }
+    }
+
+    var EVS_CM0012_grd1_Init = function (e) {
+        EVS_CM0012_grd1 = e.component;
+    }
+    </script>

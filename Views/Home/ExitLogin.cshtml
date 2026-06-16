@@ -1,0 +1,65 @@
+@{
+    Layout = "";
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Hecto EVS</title>
+
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png">
+    <link rel="stylesheet" href="~/css/vendor.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/AdminLTE/plugins/fontawesome-free/css/all.min.css" />
+    <link rel="stylesheet" href="~/AdminLTE/plugins/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="~/AdminLTE/plugins/icheck-bootstrap/icheck-bootstrap.min.css" />
+    <link rel="stylesheet" href="~/AdminLTE/dist/css/adminlte.min.css" />
+    <link rel="stylesheet" href="~/css/login.css?v=@(DateTime.Now.ToString(" yyyyMMddHHmmss"))" />
+
+    <!-- 웅진 표준 및 사이트 CSS -->
+    <link rel="stylesheet" href="~/css/common.css?v=@(DateTime.Now.ToString(" yyyyMMddHHmmss"))" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Site.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/devextreme/dx.light.css" />
+
+    <style>
+        body.swal2-height-auto {
+            height: inherit !important;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+    <div class="login_wrapper">
+        <!-- 로그인 이미지 -->
+        <div class="l_wrapper">
+            <div class="inner d-flex">
+                <div class="left">
+                    <div class="img-logo">
+                    </div>
+                    <div class="deco-img">
+                        <img src="/Images/Login/img_login_bg.png" alt="img">
+                    </div>
+                </div>
+                <div class="login">
+                    <div class="logo">
+                        <img src="/Images/Login/hectogroup.svg" alt="logo">
+                    </div>
+                    <form class="form_wrapper">
+                        <div style='text-align: center; width: 100%; height: 60%; font-size: 18px; font-weight: 600; line-height: 28px;'>
+                            다른 계열사에 이미 로그인 중입니다.<br />로그아웃 하고 그룹웨어에서 재접속하여 주시기 바랍니다.
+                            <div class='btn-wrap' onclick='window.close();'><div class="btn btn-block" style="margin-top: 20px;">닫기</div></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

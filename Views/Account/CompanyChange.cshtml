@@ -1,0 +1,474 @@
+﻿@{
+    Layout = "";
+
+    WJW_DTO.AuthResult authsession = CFL.SessionGet<WJW_DTO.AuthResult>(Context.Session, CFL.Session_AuthInfo);
+
+    string ScriptStamp = Guid.NewGuid().ToString("N");
+}
+
+@using Microsoft.AspNetCore.Html
+@using WJW_EVS.Models.Common
+@using WJW_EVS
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>EVS | 회사 선택</title>
+    <script>
+        // 상태 즉시 적용 (스크립트 로드 전)
+        (function () {
+          'use strict';
+          if (!document.documentElement) return;
+          const html = document.documentElement;
+
+          let theme = html.getAttribute('data-theme');
+          if (!theme) {
+            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            if (theme) html.setAttribute('data-theme', theme);
+          }
+          if (theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            html.classList.remove('light');
+            html.style.colorScheme = 'dark';
+          } else {
+            html.classList.remove('dark');
+            html.classList.add('light');
+            html.style.colorScheme = 'light';
+            if (!theme) { html.setAttribute('data-theme', 'light'); }
+          }
+        })();
+    </script>
+    <script src="~/js/pub/theme.js?v=@ScriptStamp"></script>
+
+    <link href="~/css/pub/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- 웅진 표준 및 사이트 CSS -->
+    <link href="~/css/pub/custom.css?v=@ScriptStamp" rel="stylesheet">
+    <link href="~/css/pub/themes.css?v=@ScriptStamp" rel="stylesheet">
+    <link href="~/css/pub/devextreme-form.css?v=@ScriptStamp" rel="stylesheet">
+    <link href="~/css/pub/devextreme-table.css?v=@ScriptStamp" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="/lucide/lucide.min.js"></script>
+
+    <script src="~/js/vendor.js" asp-append-version="true"></script>
+
+    <!-- 웅진 표준 및 사이트 JS -->
+    <script src="~/js/common.js?v=12"></script>
+    <script src="~/js/Site.js"></script>
+
+    <!-- 언어변환 js 파일 -->
+    <script src="~/js/language/lang.common.js"></script>
+    <script src="~/js/language/lang.function.js" asp-append-version="true"></script>
+
+    <script src="/js/pub/page-utils.js?v=12"></script>
+
+    <link rel="stylesheet" href="~/css/devextreme/dx.light.css" />
+    <style data-defcolor='ctrl'>
+        :root {
+            --evs-ctrl-backcolor: #009Bff;
+            --evs-ctrl-fontcolor: #ffffff;
+        }
+
+        .dx-loadpanel-content::before {
+            content: '';
+            display: block !important;
+            width: 2.2rem;
+            height: 2.2rem !important;
+            background: url(/Images/loading-ring.png) center center no-repeat !important;
+            background-size: contain !important;
+            animation: lucid-spinner-rotate 0.9s linear infinite;
+            margin-bottom: 0.3em;
+        }
+
+        .dx-loadpanel-wrapper {
+            background-color: rgba(0, 0, 0, 0.4) !important;
+        }
+    </style>
+    <script>
+
+        var gCompanyCtr = "#cboCOMPANY";
+        var gUserIdCtr = "#txtUserId";
+        var gPasswordCtr = "#txtPWD";
+        var gRememberCtr = "#chkRememberMe";
+
+        var gCompany_Key = "gCompanyVal_";
+        var gUserId_Key = "gUserIdVal_";
+        var gRemember_Key = "gRememberVal_";
+
+        var gCompanyVal;
+        var gUserIdVal;
+        var gPasswordVal;
+        var gRememberVal;
+        var LangCD;
+        var MobileChk = "";
+
+        var sso_flag = false;
+
+
+        //접속시 모바일 접속여부를 판단하여 모바일 페이지로 리다이렉트
+        function isMobile() {
+
+            var UserAgent = navigator.userAgent;
+
+            if (UserAgent.match(/iPhone|iPod|Android|Windows CE|BlackBerry|Symbian|Windows Phone|webOS|Opera Mini|Opera Mobi|POLARIS|IEMobile|lgtelecom|nokia|SonyEricsson/i) != null || UserAgent.match(/LG|SAMSUNG|Samsung/) != null) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+        $(function () {
+            // sso 로그인 한 이력이 있으면..
+            if (sessionStorage.length > 0) {
+                if (sessionStorage.getItem("ssoLogin")) {
+                    sso_flag = true;
+                }
+            }
+
+            if (sso_flag) {
+                $("div.login form").html("<div style='text-align: center; display: table; vertical-align: middle; width: 100%; height: 60%; font-size: 18px; font-weight: 600; line-height: 28px;'>정상적으로 로그아웃 되었습니다.<br />그룹웨어에서 재접속하여 주시기 바랍니다.<div class='btn-wrap' onclick='window.close();'><div class='btn btn-block' style='margin-top: 20px;'>닫기</div></div></div>");
+            }
+
+            if (isMobile()) {
+                $('.login_boxnew').css('margin-top', '50vh');
+                $('.login_boxnew').css('width', '100%');
+                $('.slideshow').css('width', 'calc(100%)');
+                $('.slideshow').css('height', '50vh');
+                $('.card-header').find('img').css('width', '30%');
+                $('.login_stripe').hide();
+                $('.login_card').css('margin-top', '0px');
+                $('.login-body').css('margin-top', '1%');
+            }
+
+            //사용자 접속환경 PC
+            if (!isMobile()) {
+                return true;
+            } 
+        });
+
+        //화면 Load
+        document.addEventListener("DOMContentLoaded", function documentReady() {
+            this.removeEventListener("DOMContentLoaded", documentReady);
+
+            ////세션클리어
+            //sessionSet(_SessionKey, null);
+
+            setEditorValidator(gCompanyCtr, _vrRequired, getMessage('회사를 선택 하십시오.'));
+
+            gCompanyVal = "";
+
+            if (gCompanyVal == undefined || gCompanyVal == null) gCompanyVal = "";
+
+            if (gCompanyVal != "") setEditorValue(gCompanyCtr, gCompanyVal);
+        });
+
+
+        // 메인 이동
+        function goMain() {
+
+            //필수입력 체크
+            if (!isEditorValid(gCompanyCtr)) {
+                return;
+            }
+
+            //ID와 체크 여부 저장
+            gCompanyVal = getEditorValue(gCompanyCtr);
+
+            if (gRememberVal) {
+                localStorage.setItem(gCompany_Key, gCompanyVal);
+            }
+            else {
+                localStorage.setItem(gCompany_Key, "");
+            }
+
+            //변수선언
+            var objData = { CMPID: gCompanyVal };
+
+            //var objData = 'starter=1&userid=' + gUserIdVal + '&password=' + gPasswordVal + '&lang=' + gLangCode + '&companyDB=' + gCompanyVal + '&v=1';
+
+            jQuery.ajaxSettings.traditional = true;
+
+            $.ajax({
+                url: '/Account/SetCompanyChange',
+                type: 'POST',
+                //dataType: 'json',
+                data: JSON.stringify(objData),
+                contentType: "application/json; charset=utf-8",
+                beforeSend: function () {
+                    gLoadPanelInstance().show();
+                },
+                error: function (msg) {
+                    //에러메세지
+                    ErrorMsg("-1", msg.responseText);
+                },
+                success: function (result) {
+
+                    if (isEmpty(result.ResponseCode)) {
+                        window.location = "/Main/Index";
+                    }
+                    else {
+                        gLoadPanelInstance().hide();
+                        //에러메세지
+                        ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                    }
+                }
+            });
+        }
+
+        
+
+        //LoadPanel
+        function gLoadPanelInstance() {
+            return $("#loadPanel").dxLoadPanel("instance");
+        }
+
+    </script>
+    <style>
+        /* DevExtreme 아이콘 폰트 명시적 로드 (로그인 페이지 전용 - themes.css 보완) */
+        @@font-face {
+            font-family: 'DXIcons';
+            font-style: normal;
+            font-weight: normal;
+            src: url('/css/devextreme/icons/dxicons.woff2') format('woff2'), url('/css/devextreme/icons/dxicons.woff') format('woff'), url('/css/devextreme/icons/dxicons.ttf') format('truetype');
+            font-display: block;
+        }
+
+        /* DevExtreme 아이콘 스타일 강제 적용 */
+        .dx-icon,
+        [class^="dx-icon-"],
+        [class*=" dx-icon-"],
+        .dx-widget .dx-icon,
+        .dx-button .dx-icon,
+        .dx-menu-item .dx-icon,
+        .dx-toolbar-item .dx-icon,
+        .dx-datagrid .dx-icon,
+        .dx-selectbox .dx-icon,
+        .dx-textbox .dx-icon,
+        .dx-checkbox .dx-icon {
+            font-family: 'DXIcons' !important;
+            display: inline-block !important;
+            font-size: inherit !important;
+            text-rendering: auto !important;
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+
+        /* Bootstrap Icons 폰트 명시적 로드 (로그인 페이지 전용) */
+        @@font-face {
+            font-display: block;
+            font-family: "bootstrap-icons";
+            src: url("/fonts/pub/bootstrap-icons.woff2") format("woff2"), url("/fonts/pub/bootstrap-icons.woff") format("woff");
+        }
+
+        /* Bootstrap Icons 스타일 강제 적용 */
+        .bi,
+        [class^="bi-"],
+        [class*=" bi-"] {
+            font-family: "bootstrap-icons" !important;
+            font-style: normal !important;
+            font-weight: normal !important;
+            font-variant: normal !important;
+            text-transform: none !important;
+            line-height: 1 !important;
+            vertical-align: -.125em !important;
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+
+            [class^="bi-"]::before,
+            [class*=" bi-"]::before {
+                font-family: "bootstrap-icons" !important;
+                display: inline-block !important;
+            }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+        }
+
+        .login-left {
+            flex: 1;
+            position: relative;
+            background-image: url('/Images/login-bg.jpg?v=2');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .login-left::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-color: rgba(0, 0, 0, 0.4);
+            }
+
+        .login-left-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+        }
+
+            .login-left-content h2 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                color: #fff;
+            }
+
+            .login-left-content p {
+                font-size: 1.25rem;
+                font-weight: 400;
+                color: #fff;
+            }
+
+        .login-right {
+            width: 400px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 2rem;
+        }
+
+        .dark .login-right {
+            background-color: #111827;
+        }
+
+        .login-card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 400px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .dark .login-card {
+            background-color: #111827;
+            border: 1px solid #374151;
+        }
+
+        .login-logo {
+            height: 40px;
+            width: auto;
+        }
+
+        .login-logo-light {
+            display: block;
+        }
+
+        .login-logo-dark {
+            display: none;
+        }
+
+        .dark .login-logo-light {
+            display: none;
+        }
+
+        .dark .login-logo-dark {
+            display: block;
+        }
+
+        .btn-login {
+            background-color: var(--color-primary-500);
+            border-color: var(--color-primary-500);
+            color: #fff;
+        }
+
+            .btn-login:hover {
+                background-color: var(--color-primary-600);
+                border-color: var(--color-primary-600);
+                color: #fff;
+            }
+
+        .link-primary-theme {
+            color: var(--color-primary-500);
+        }
+
+            .link-primary-theme:hover {
+                color: var(--color-primary-600);
+            }
+
+        .form-control:focus {
+            border-color: var(--color-primary-500);
+            box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <!-- 왼쪽 영역 (70%) - 회로판 배경 및 오버레이 텍스트 -->
+    <div class="login-left">
+        <div class="login-left-content">
+            <h2></h2>
+            <p></p>
+        </div>
+    </div>
+    <div class="login-right">
+        <div class="login-card" style="border:none; padding:0;">
+            <!-- 로고 -->
+            <div class="mb-4 d-flex flex-column justify-content-center align-items-center">
+                <span class="sidebar-brand d-flex align-items-center justify-content-center">
+                    <span id="loginLogo" style="height:22px; display:inline-block;">
+                        <img src="/Images/icons/login_evs_logo.png" alt="logo">
+                    </span>
+                </span>
+            </div>
+            <!-- 제목 -->
+            <h1 class="h4 text-center mb-2">회사 선택</h1>
+            <p class="text-muted text-center mb-4">접속하실 회사를 선택하세요.</p>
+
+            <!-- 로그인 폼 -->
+            <forms id="loginForm">
+
+                <div class="mb-3">
+                    <label for="comp" class="form-label">
+                        회사 <span class="text-danger">*</span>
+                    </label>
+                    @(Html.DevExtreme().SelectBox()
+                    .ID("cboCOMPANY")
+                    .DataSource(authsession.USER_COMP)
+                    .DisplayExpr("CMPNM")
+                    .ValueExpr("CMPID")
+                    .ValidationMessageMode(ValidationMessageMode.Always)
+                    .OnEnterKey("goMain")
+                    .Visible(true)
+                    )
+                </div>
+                
+                <!-- 로그인 버튼 -->
+                <button class="btn btn-login w-100 mb-3" onclick="goMain()">
+                    확인
+                </button>
+            </forms>
+
+        </div>
+    </div>
+
+    <!-- loadPanel -->
+    @(Html.DevExtreme().LoadPanel()
+        .ID("loadPanel")
+        .ShadingColor("rgba(0,0,0,0.4)")
+        .Visible(false)
+        .ShowIndicator(true)
+        .ShowPane(true)
+        .Shading(true)
+    )
+
+</body>
+</html>

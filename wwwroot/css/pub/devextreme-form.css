@@ -1,0 +1,1120 @@
+@charset "UTF-8";
+
+/* Checkbox, Radio Button, Switch 공통 설정 */
+.dx-checkbox-icon,
+.dx-radiobutton-icon {
+  border-radius: 4px !important;
+  font: 16px/1 DXIcons !important;
+  margin-top: 0 !important;
+}
+
+/* 다크 테마 체크박스/라디오 */
+.dark .dx-checkbox-icon,
+.dark .dx-radiogroup .dx-radiobutton-icon {
+  background: #374151 !important;
+  border-color: #4b5563 !important;
+  opacity: 0.65 !important;
+}
+
+.dark .dx-checkbox-checked .dx-checkbox-icon,
+.dark .dx-radiogroup .dx-radiobutton-checked .dx-radiobutton-icon {
+  background: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dark .dx-checkbox.dx-state-hover:not(.dx-state-disabled) .dx-checkbox-icon,
+.dark .dx-checkbox.dx-state-focused .dx-checkbox-icon,
+.dark .dx-radiogroup .dx-radiobutton.dx-state-hover:not(.dx-state-disabled) .dx-radiobutton-icon,
+.dark .dx-radiogroup .dx-radiobutton.dx-state-focused .dx-radiobutton-icon {
+  border-color: var(--color-primary-400) !important;
+}
+
+.dark .dx-checkbox.dx-state-focused .dx-checkbox-icon,
+.dark .dx-radiogroup .dx-radiobutton.dx-state-focused .dx-radiobutton-icon {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-900) !important;
+}
+
+.dark .dx-radiogroup .dx-radiobutton.dx-state-disabled.dx-radiobutton-checked .dx-radiobutton-icon::after {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* 라디오 버튼 내부 점/컨테이너 */
+.dx-radio-value-container {
+  padding: 0 !important;
+}
+
+.dx-radiobutton-icon-dot {
+  border-width: 2px !important;
+}
+
+/* Switch 색상 */
+.dx-switch-handle::before {
+  background: var(--color-primary-500) !important;
+}
+
+/* 달력 navigator, 날짜 테이블 */
+.dx-calendar-navigator .dx-button {
+  border: none !important;
+}
+
+.dx-calendar-body thead th {
+  text-align: center !important;
+}
+
+/* 라디오 그룹 */
+.dx-radiogroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dx-radiogroup .dx-radiobutton {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.dx-radiogroup .dx-radiobutton-icon {
+  width: 1em !important;
+  height: 1em !important;
+  margin-right: 0.5em !important;
+  background: #fff !important;
+  border: 2px solid #ccc !important;
+  border-radius: 50% !important;
+  appearance: none !important;
+  position: relative !important;
+}
+
+.dx-radiogroup .dx-radiobutton-checked .dx-radiobutton-icon {
+  background: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dx-radiogroup .dx-radiobutton-checked .dx-radiobutton-icon::after {
+  content: "";
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.dx-radiogroup .dx-radiobutton.dx-state-hover:not(.dx-state-disabled) .dx-radiobutton-icon,
+.dx-radiogroup .dx-radiobutton.dx-state-focused .dx-radiobutton-icon {
+  border-color: var(--color-primary-500) !important;
+}
+
+.dx-radiogroup .dx-radiobutton.dx-state-focused .dx-radiobutton-icon {
+  outline: 0 !important;
+  box-shadow: 0 0 0 0.25rem var(--color-primary-100) !important;
+}
+
+.dx-radiogroup .dx-radiobutton.dx-state-disabled .dx-radiobutton-icon {
+  background: #e9ecef !important;
+  border-color: #dee2e6 !important;
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+
+.dx-radiogroup .dx-radiobutton.dx-state-disabled.dx-radiobutton-checked .dx-radiobutton-icon::after {
+  background: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Textbox, Numberbox, Datebox, Selectbox, Textarea 공통 */
+.dx-textbox,
+.dx-selectbox,
+.dx-texteditor-input,
+.dx-texteditor-container {
+  width: 100%;
+  border-radius: 0.25rem !important;
+}
+
+.dx-textbox,
+.dx-numberbox,
+.dx-datebox,
+.dx-selectbox,
+.dx-textarea {
+  font-size: 14px !important;
+}
+
+.dx-textbox .dx-texteditor-input,
+.dx-numberbox .dx-texteditor-input,
+.dx-datebox .dx-texteditor-input,
+.dx-selectbox .dx-texteditor-input,
+.dx-textarea .dx-texteditor-input {
+  line-height: 1.5 !important;
+  border-radius: 0.25rem !important;
+}
+
+/* Large 사이즈 */
+.dx-textbox.dx-textbox-lg,
+.dx-numberbox.dx-numberbox-lg,
+.dx-datebox.dx-datebox-lg,
+.dx-selectbox.dx-selectbox-lg,
+.dx-textarea.dx-textarea-lg {
+  font-size: 1.25rem !important;
+}
+
+.dx-textbox.dx-textbox-lg .dx-texteditor-input,
+.dx-numberbox.dx-numberbox-lg .dx-texteditor-input,
+.dx-datebox.dx-datebox-lg .dx-texteditor-input,
+.dx-selectbox.dx-selectbox-lg .dx-texteditor-input,
+.dx-textarea.dx-textarea-lg .dx-texteditor-input {
+  padding: 0.5rem 1rem !important;
+  font-size: 1.25rem !important;
+  line-height: 1.5 !important;
+  border-radius: 0.3rem !important;
+}
+
+/* Small 사이즈(sm) */
+.dx-textbox.dx-textbox-sm,
+.dx-numberbox.dx-numberbox-sm,
+.dx-datebox.dx-datebox-sm,
+.dx-selectbox.dx-selectbox-sm,
+.dx-textarea.dx-textarea-sm,
+.dx-datagrid .dx-textbox.dx-textbox-sm,
+.dx-datagrid .dx-numberbox.dx-numberbox-sm,
+.dx-datagrid .dx-datebox.dx-datebox-sm,
+.dx-datagrid .dx-selectbox.dx-selectbox-sm,
+.dx-treelist .dx-textbox.dx-textbox-sm,
+.dx-treelist .dx-numberbox.dx-numberbox-sm,
+.dx-treelist .dx-datebox.dx-datebox-sm,
+.dx-treelist .dx-selectbox.dx-selectbox-sm,
+.dx-datagrid-edit-form .dx-textbox,
+.dx-datagrid-edit-form .dx-numberbox,
+.dx-datagrid-edit-form .dx-datebox,
+.dx-datagrid-edit-form .dx-selectbox,
+.dx-datagrid-edit-form .dx-textarea,
+.dx-datagrid .dx-editor-cell .dx-textbox,
+.dx-datagrid .dx-editor-cell .dx-numberbox,
+.dx-datagrid .dx-editor-cell .dx-datebox,
+.dx-datagrid .dx-editor-cell .dx-selectbox,
+.dx-treelist-edit-form .dx-textbox,
+.dx-treelist-edit-form .dx-numberbox,
+.dx-treelist-edit-form .dx-datebox,
+.dx-treelist-edit-form .dx-selectbox,
+.dx-treelist-edit-form .dx-textarea,
+.dx-treelist .dx-editor-cell .dx-textbox,
+.dx-treelist .dx-editor-cell .dx-numberbox,
+.dx-treelist .dx-editor-cell .dx-datebox,
+.dx-treelist .dx-editor-cell .dx-selectbox {
+  font-size: 0.875rem !important;
+}
+
+.dx-textbox.dx-textbox-sm .dx-texteditor-input,
+.dx-numberbox.dx-numberbox-sm .dx-texteditor-input,
+.dx-datebox.dx-datebox-sm .dx-texteditor-input,
+.dx-selectbox.dx-selectbox-sm .dx-texteditor-input,
+.dx-textarea.dx-textarea-sm .dx-texteditor-input,
+.dx-datagrid .dx-textbox.dx-textbox-sm .dx-texteditor-input,
+.dx-datagrid .dx-numberbox.dx-numberbox-sm .dx-texteditor-input,
+.dx-datagrid .dx-datebox.dx-datebox-sm .dx-texteditor-input,
+.dx-datagrid .dx-selectbox.dx-selectbox-sm .dx-texteditor-input,
+.dx-treelist .dx-textbox.dx-textbox-sm .dx-texteditor-input,
+.dx-treelist .dx-numberbox.dx-numberbox-sm .dx-texteditor-input,
+.dx-treelist .dx-datebox.dx-datebox-sm .dx-texteditor-input,
+.dx-treelist .dx-selectbox.dx-selectbox-sm .dx-texteditor-input,
+.dx-datagrid-edit-form .dx-textbox .dx-texteditor-input,
+.dx-datagrid-edit-form .dx-numberbox .dx-texteditor-input,
+.dx-datagrid-edit-form .dx-datebox .dx-texteditor-input,
+.dx-datagrid-edit-form .dx-selectbox .dx-texteditor-input,
+.dx-datagrid-edit-form .dx-textarea .dx-texteditor-input,
+.dx-datagrid .dx-editor-cell .dx-textbox .dx-texteditor-input,
+.dx-datagrid .dx-editor-cell .dx-numberbox .dx-texteditor-input,
+.dx-datagrid .dx-editor-cell .dx-datebox .dx-texteditor-input,
+.dx-datagrid .dx-editor-cell .dx-selectbox .dx-texteditor-input,
+.dx-treelist-edit-form .dx-textbox .dx-texteditor-input,
+.dx-treelist-edit-form .dx-numberbox .dx-texteditor-input,
+.dx-treelist-edit-form .dx-datebox .dx-texteditor-input,
+.dx-treelist-edit-form .dx-selectbox .dx-texteditor-input,
+.dx-treelist-edit-form .dx-textarea .dx-texteditor-input,
+.dx-treelist .dx-editor-cell .dx-textbox .dx-texteditor-input,
+.dx-treelist .dx-editor-cell .dx-numberbox .dx-texteditor-input,
+.dx-treelist .dx-editor-cell .dx-datebox .dx-texteditor-input,
+.dx-treelist .dx-editor-cell .dx-selectbox .dx-texteditor-input {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  border-radius: 0.25rem !important;
+  min-height: calc(1.5em + 0.5rem + 2px) !important;
+}
+
+/* Small 사이즈 TextBox 내부 버튼 크기 조정 */
+.dx-textbox-sm .dx-texteditor-buttons-container,
+.dx-textbox.dx-textbox-sm .dx-texteditor-buttons-container {
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.dx-textbox-sm .dx-texteditor-button,
+.dx-textbox.dx-textbox-sm .dx-texteditor-button {
+  min-width: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.dx-textbox-sm .dx-texteditor-button .dx-icon,
+.dx-textbox.dx-textbox-sm .dx-texteditor-button .dx-icon {
+  font-size: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  line-height: 1 !important;
+}
+
+.dx-textbox-sm .dx-texteditor-button.dx-button-mode-contained,
+.dx-textbox.dx-textbox-sm .dx-texteditor-button.dx-button-mode-contained {
+  min-width: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border-radius: 2px !important;
+}
+
+.dx-textbox-sm .dx-texteditor-button.dx-button-mode-outlined,
+.dx-textbox.dx-textbox-sm .dx-texteditor-button.dx-button-mode-outlined {
+  min-width: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  border-radius: 2px !important;
+}
+
+/* Small 사이즈 TextBox 전체 높이 조정 (버튼 포함) */
+.dx-textbox-sm,
+.dx-textbox.dx-textbox-sm {
+  min-height: calc(1.5em + 0.5rem + 2px) !important;
+  height: auto !important;
+}
+
+.dx-textbox-sm .dx-texteditor-container,
+.dx-textbox.dx-textbox-sm .dx-texteditor-container {
+  min-height: calc(1.5em + 0.5rem + 2px) !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.dx-textbox-sm .dx-texteditor-buttons-container>.dx-button.dx-button-has-icon:not(.dx-button-has-text)>.dx-button-content {
+  padding: 4px;
+}
+
+/* 포커스 스타일 */
+.dx-textbox.dx-state-focused {
+  border-color: var(--color-primary-500) !important;
+  box-shadow: 0 0 0 0.25rem var(--color-primary-100) !important;
+}
+
+.dark .dx-textbox.dx-state-focused {
+  border-color: var(--color-primary-400) !important;
+  box-shadow: 0 0 0 0.25rem var(--color-primary-900) !important;
+}
+
+/* FileUploader */
+.dx-fileuploader {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+.dx-fileuploader .dx-fileuploader-button,
+.dx-fileuploader .dx-fileuploader-upload-button {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.875rem !important;
+  border-radius: 0.25rem !important;
+  border: 1px solid #ced4da !important;
+  height: 2rem !important;
+  background: transparent !important;
+  color: #495057 !important;
+  transition: background 0.15s !important;
+}
+
+.dx-fileuploader-show-file-list .dx-fileuploader-files-container {
+  padding-top: 0 !important;
+}
+
+.dx-fileuploader-input-wrapper,
+.dx-fileuploader-input {
+  padding: 0 !important;
+  border: none !important;
+}
+
+.dx-fileuploader-dragover .dx-fileuploader-input-container {
+  height: 32px !important;
+}
+
+.dx-fileuploader-dragover .dx-fileuploader-input-label {
+  padding: 4px !important;
+}
+
+/* 다크 테마 FileUploader */
+.dark .dx-fileuploader .dx-fileuploader-button,
+.dark .dx-fileuploader .dx-fileuploader-upload-button {
+  border-color: #6c757d !important;
+  color: #adb5bd !important;
+  background: transparent !important;
+}
+
+.dark .dx-fileuploader .dx-fileuploader-button:hover,
+.dark .dx-fileuploader .dx-fileuploader-upload-button:hover,
+.dark .dx-fileuploader .dx-fileuploader-button:focus,
+.dark .dx-fileuploader .dx-fileuploader-upload-button:focus {
+  background-color: #6c757d !important;
+  border-color: #6c757d !important;
+  color: #fff !important;
+}
+
+.dark .dx-fileuploader .dx-fileuploader-button:focus,
+.dark .dx-fileuploader .dx-fileuploader-upload-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(108, 117, 125, 0.5) !important;
+}
+
+.dark .dx-fileuploader .dx-fileuploader-button:active,
+.dark .dx-fileuploader .dx-fileuploader-upload-button:active {
+  background-color: #5a6268 !important;
+  border-color: #545b62 !important;
+  color: #fff !important;
+}
+
+.dark .dx-fileuploader .dx-fileuploader-button:disabled,
+.dark .dx-fileuploader .dx-fileuploader-upload-button:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+
+.dark .dx-fileuploader-dropzone {
+  border-color: #4b5563 !important;
+  background: #1f2937 !important;
+  color: #d1d5db !important;
+}
+
+.dark .dx-fileuploader-dropzone.dx-state-hover {
+  border-color: #6b7280 !important;
+  background: #374151 !important;
+}
+
+.dark .dx-fileuploader-dropzone.dx-state-active {
+  border-color: var(--color-primary-500) !important;
+  background: var(--color-primary-950) !important;
+}
+
+.dark .dx-fileuploader-dropzone-message {
+  color: #d1d5db !important;
+}
+
+/* Slider */
+.dx-slider .dx-slider-handle,
+.dx-rangeslider .dx-slider-handle {
+  width: 1rem !important;
+  height: 1rem !important;
+  margin-top: -0.5rem !important;
+  background: #fff !important;
+  border: 2px solid var(--color-primary-600) !important;
+  border-radius: 50% !important;
+}
+
+.dx-slider .dx-slider-handle:hover,
+.dx-rangeslider .dx-slider-handle:hover {
+  border-color: var(--color-primary-700) !important;
+}
+
+
+.dx-slider .dx-slider-handle.dx-state-focused,
+.dx-rangeslider .dx-slider-handle.dx-state-focused {
+  border-color: var(--color-primary-500) !important;
+  box-shadow: 0 0 0 0.25rem var(--color-primary-100) !important;
+}
+
+.dx-slider .dx-slider-handle.dx-state-active {
+  background: var(--color-primary-600) !important;
+}
+
+.dx-slider .dx-slider-bar,
+.dx-rangeslider .dx-slider-bar {
+  height: 0.5rem !important;
+  background: #dee2e6 !important;
+  border-radius: 0.25rem !important;
+}
+
+.dx-slider .dx-slider-range,
+.dx-rangeslider .dx-slider-range {
+  height: calc(0.5rem - 2px) !important;
+  background: var(--color-primary-600) !important;
+  border-radius: 0.25rem !important;
+}
+
+.dark .dx-slider .dx-slider-bar,
+.dark .dx-rangeslider .dx-slider-bar {
+  background: #374151 !important;
+}
+
+.dark .dx-slider .dx-slider-range,
+.dark .dx-rangeslider .dx-slider-range {
+  background: var(--color-primary-500) !important;
+}
+
+.dark .dx-slider .dx-slider-handle,
+.dark .dx-rangeslider .dx-slider-handle {
+  background: #1f2937 !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dark .dx-slider .dx-slider-handle.dx-state-focused,
+.dark .dx-rangeslider .dx-slider-handle.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-900) !important;
+}
+
+/* Switch */
+.dx-switch.dx-switch-on .dx-switch-container,
+.dark .dx-switch.dx-switch-on .dx-switch-container {
+  background: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dx-switch.dx-switch-on.dx-state-hover:not(.dx-state-disabled) .dx-switch-container,
+.dark .dx-switch.dx-switch-on.dx-state-hover:not(.dx-state-disabled) .dx-switch-container {
+  background: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+}
+
+.dx-switch.dx-state-focused .dx-switch-container {
+  border-color: var(--color-primary-500) !important;
+}
+
+/* 피드백 */
+.dx-feedback {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+}
+
+.dx-feedback-valid {
+  color: #198754;
+}
+
+.dx-feedback-invalid {
+  color: #dc3545;
+}
+
+.dark .dx-feedback-valid {
+  color: #75b798 !important;
+}
+
+.dark .dx-feedback-invalid {
+  color: #f87171 !important;
+}
+
+/* 유효성 스타일 */
+.dx-textbox.dx-state-invalid,
+.dx-selectbox.dx-state-invalid {
+  border-color: #dc3545 !important;
+}
+
+.dx-textbox.dx-state-valid,
+.dx-selectbox.dx-state-valid {
+  border-color: #198754 !important;
+}
+
+.dx-textbox.dx-state-invalid.dx-state-focused,
+.dx-selectbox.dx-state-invalid.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem #dc354560 !important;
+}
+
+.dx-textbox.dx-state-valid.dx-state-focused,
+.dx-selectbox.dx-state-valid.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem #19875460 !important;
+}
+
+/* 파일업로더 내부 패딩 제거 */
+.dx-fileuploader-wrapper {
+  padding: 0 !important;
+}
+
+/* SelectBox, DateBox, ColorBox 드롭다운 화살표 아이콘 */
+.dx-selectbox .dx-icon,
+.dx-selectbox .dx-icon-down,
+.dx-selectbox .dx-icon-chevronnext,
+.dx-selectbox .dx-icon-chevronprev,
+.dx-selectbox .dx-dropdowneditor-icon,
+.dx-selectbox .dx-dropdowneditor-button .dx-icon,
+.dx-selectbox .dx-dropdowneditor-button-container .dx-icon,
+.dx-datebox .dx-dropdowneditor-icon,
+.dx-timebox .dx-dropdowneditor-icon,
+.dx-datebox .dx-dropdowneditor-button .dx-icon,
+.dx-timebox .dx-dropdowneditor-button .dx-icon,
+.dx-datebox .dx-dropdowneditor-button-container .dx-icon,
+.dx-timebox .dx-dropdowneditor-button-container .dx-icon,
+.dx-datebox .dx-icon,
+.dx-timebox .dx-icon,
+.dx-datebox .dx-icon-down,
+.dx-timebox .dx-icon-down,
+.dx-colorbox .dx-dropdowneditor-icon,
+.dx-colorbox .dx-dropdowneditor-button .dx-icon,
+.dx-colorbox .dx-dropdowneditor-button-container .dx-icon,
+.dx-colorbox .dx-icon,
+.dx-colorbox .dx-icon-down {
+  font-family: DXIcons !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  text-rendering: auto !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  color: #6b7280 !important;
+  width: 1em !important;
+  height: 1em !important;
+}
+
+.dx-selectbox.dx-state-disabled .dx-icon,
+.dx-selectbox.dx-state-disabled .dx-icon-down,
+.dx-selectbox.dx-state-disabled .dx-dropdowneditor-icon,
+.dx-datebox.dx-state-disabled .dx-dropdowneditor-icon,
+.dx-timebox.dx-state-disabled .dx-dropdowneditor-icon,
+.dx-datebox.dx-state-disabled .dx-icon,
+.dx-timebox.dx-state-disabled .dx-icon,
+.dx-datebox.dx-state-disabled .dx-icon-down,
+.dx-timebox.dx-state-disabled .dx-icon-down,
+.dx-colorbox.dx-state-disabled .dx-dropdowneditor-icon,
+.dx-colorbox.dx-state-disabled .dx-icon,
+.dx-colorbox.dx-state-disabled .dx-icon-down {
+  opacity: 0.5 !important;
+}
+
+/* NumberBox 스핀 버튼 아이콘 및 컨테이너(중복 및 군더더기 정리) */
+.dx-numberbox .dx-icon,
+.dx-numberbox .dx-icon-spinup,
+.dx-numberbox .dx-icon-spindown,
+.dx-numberbox .dx-numberbox-spin-button .dx-icon,
+.dx-numberbox .dx-numberbox-spin-up .dx-icon,
+.dx-numberbox .dx-numberbox-spin-down .dx-icon,
+.dx-numberbox .dx-numberbox-spin-container .dx-icon,
+.dx-numberbox .dx-numberbox-spin-up-container .dx-icon,
+.dx-numberbox .dx-numberbox-spin-down-container .dx-icon,
+.dx-numberbox .dx-numberbox-spin-up-icon,
+.dx-numberbox .dx-numberbox-spin-down-icon,
+.dx-numberbox-spin-up-icon,
+.dx-numberbox-spin-down-icon {
+  font-family: DXIcons !important;
+  font-size: 0.875rem !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  color: #495057 !important;
+  width: 1em !important;
+  height: 1em !important;
+  min-width: 1em !important;
+  min-height: 1em !important;
+  position: relative !important;
+  opacity: 1 !important;
+}
+
+.dx-numberbox .dx-icon::before,
+.dx-numberbox .dx-icon-spinup::before,
+.dx-numberbox .dx-icon-spindown::before,
+.dx-numberbox .dx-numberbox-spin-button .dx-icon::before,
+.dx-numberbox .dx-numberbox-spin-up .dx-icon::before,
+.dx-numberbox .dx-numberbox-spin-down .dx-icon::before,
+.dx-numberbox .dx-numberbox-spin-container .dx-icon::before,
+.dx-numberbox .dx-numberbox-spin-up-container .dx-icon::before,
+.dx-numberbox .dx-numberbox-spin-down-container .dx-icon::before {
+  font-family: DXIcons !important;
+  font-size: inherit !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  color: inherit !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 1 !important;
+}
+
+/* spin-container, spin-up, spin-down buttons 구조 */
+.dx-numberbox-spin-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  min-height: 32px !important;
+  height: 100% !important;
+}
+
+.dx-numberbox .dx-numberbox-spin-button,
+.dx-numberbox .dx-numberbox-spin-up-container,
+.dx-numberbox .dx-numberbox-spin-down-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 50% !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+.dx-numberbox-spin-down-icon::before,
+.dx-numberbox-spin-up-icon::before {
+  font-size: 1rem;
+}
+
+.dx-numberbox.dx-state-disabled .dx-icon,
+.dx-numberbox.dx-state-disabled .dx-icon-spinup,
+.dx-numberbox.dx-state-disabled .dx-icon-spindown,
+.dx-numberbox.dx-state-disabled .dx-numberbox-spin-container .dx-icon,
+.dx-numberbox.dx-state-disabled .dx-numberbox-spin-up-container .dx-icon,
+.dx-numberbox.dx-state-disabled .dx-numberbox-spin-down-container .dx-icon {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* 다크 테마 아이콘 색상 */
+.dark .dx-selectbox .dx-icon,
+.dark .dx-selectbox .dx-icon-down,
+.dark .dx-selectbox .dx-dropdowneditor-icon,
+.dark .dx-datebox .dx-dropdowneditor-icon,
+.dark .dx-timebox .dx-dropdowneditor-icon,
+.dark .dx-datebox .dx-icon,
+.dark .dx-timebox .dx-icon,
+.dark .dx-datebox .dx-icon-down,
+.dark .dx-timebox .dx-icon-down,
+.dark .dx-colorbox .dx-dropdowneditor-icon,
+.dark .dx-colorbox .dx-icon,
+.dark .dx-colorbox .dx-icon-down,
+.dark .dx-numberbox .dx-icon,
+.dark .dx-numberbox .dx-icon-spinup,
+.dark .dx-numberbox .dx-icon-spindown,
+.dark .dx-numberbox .dx-numberbox-spin-container .dx-icon,
+.dark .dx-numberbox .dx-numberbox-spin-up-container .dx-icon,
+.dark .dx-numberbox .dx-numberbox-spin-down-container .dx-icon,
+.dark .dx-numberbox .dx-numberbox-spin-up .dx-icon,
+.dark .dx-numberbox .dx-numberbox-spin-down .dx-icon {
+  color: #d1d5db !important;
+}
+
+/* dx-form 커스텀 */
+.dx-dropdowneditor.dx-state-hover:not(.dx-custom-button-hovered) .dx-dropdowneditor-icon,
+.dx-dropdowneditor.dx-state-active:not(.dx-custom-button-hovered) .dx-dropdowneditor-icon,
+.dx-dropdowneditor-button.dx-state-active .dx-dropdowneditor-icon,
+.dx-dropdowneditor.dx-dropdowneditor-active .dx-dropdowneditor-icon {
+  background: none !important;
+}
+
+.dx-texteditor-input:focus {
+  box-shadow: none !important;
+}
+
+.dx-texteditor-input {
+  color: #333333;
+}
+
+.dx-placeholder {
+  color: #757575;
+  font-size: 1em;
+}
+
+/* 다크모드 입력 필드 배경색 */
+.dark .dx-textbox .dx-texteditor-input,
+.dark .dx-numberbox .dx-texteditor-input,
+.dark .dx-datebox .dx-texteditor-input,
+.dark .dx-selectbox .dx-texteditor-input,
+.dark .dx-textarea .dx-texteditor-input,
+.dark .dx-lookup-empty .dx-lookup-field,
+.dark .dx-texteditor-buttons-container,
+.dark .dx-texteditor.dx-editor-outlined,
+.dark .dx-selectbox-popup-wrapper .dx-list {
+  background-color: #111826 !important;
+  color: #f9fafb !important;
+}
+
+.dark .dx-texteditor.dx-editor-outlined {
+  border: 1px solid #384151;
+}
+
+.button-with-icon i,
+.btn i,
+button i {
+  /* 아이콘 크기를 버튼 내부 텍스트와 맞춤 */
+  vertical-align: middle;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-with-icon,
+.btn,
+button {
+  align-items: center;
+}
+
+.button-with-icon i,
+.btn i,
+button i,
+.button-with-icon svg,
+.btn svg,
+button svg {
+  vertical-align: middle;
+}
+
+/* DevExtreme 위젯 커스터마이징 */
+.dx-button {
+  border-radius: 4px;
+}
+
+.dx-textbox {
+  border-radius: 4px;
+}
+
+.dx-selectbox {
+  border-radius: 4px;
+}
+
+.dx-popup {
+  border-radius: 8px;
+}
+
+/* 확인/취소 팝업: 본문 아래에 버튼 고정 (커스텀 contentTemplate) */
+.dx-popup-content:has(.dx-popup-with-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+.dx-popup-with-footer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.dx-popup-with-footer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+.dx-popup-with-footer-footer {
+  flex: 0 0 auto;
+  padding: 8px 4px 4px 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: right;
+}
+.dark .dx-popup-with-footer-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 다크모드 대응 */
+.dark .dx-texteditor-container input {
+  color: #f9fafb;
+  background-color: #1f2937;
+}
+
+/* 폼 레이블 다크모드 스타일 */
+.dark .form-label {
+  color: #d1d5db;
+}
+
+.dark .form-label.text-muted {
+  color: #9ca3af;
+}
+
+.dx-button-mode-contained {
+  border: 1px solid #e5e7eb;
+  /* 밝은 그레이(Light) */
+  background-color: #f3f4f6;
+  /* Light 모드: 텍스트필드 배경(#f3f4f6) */
+}
+
+.dark .dx-button-mode-contained {
+  border-color: #374151;
+  /* 어두운 그레이(Dark) */
+  background-color: #1f2937;
+  /* Dark 모드: 텍스트필드 배경(#1f2937) */
+}
+
+
+/* dx-overlay-wrapper를 사용한 Validation 에러 메시지 스타일 */
+.validation-error-overlay {
+  animation: fadeInDown 0.3s ease-out;
+  z-index: 1501 !important;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.validation-error-content {
+  background-color: #fff;
+  border: 1px solid #dc3545;
+  border-radius: 4px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: #dc3545;
+  max-width: 400px;
+}
+
+.validation-error-content::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid #dc3545;
+}
+
+.validation-error-content::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid #fff;
+}
+
+.validation-error-message {
+  display: inline-block;
+  line-height: 1.4;
+}
+
+/* 다크 모드 스타일 */
+.dark .validation-error-content {
+  background-color: #1f2937;
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.dark .validation-error-content::after {
+  border-bottom-color: #1f2937;
+}
+
+.dark .validation-error-content::before {
+  border-bottom-color: #ef4444;
+}
+
+/* 이 스타일은 "Validation with dx-overlay-wrapper"의 오버레이 메시지와 유사하게 보이도록 합니다. */
+.dx-invalid-overlay-custom.dx-feedback {
+  display: block !important;
+  pointer-events: none;
+  color: #dc3545;
+}
+
+@media (max-width: 600px) {
+  .dx-invalid-overlay-custom.dx-feedback {
+    font-size: 0.86rem;
+    padding: 5px 8px;
+  }
+}
+
+.dx-invalid-overlay-custom.dx-feedback {
+  display: inline-flex !important;
+  align-items: center;
+  position: absolute;
+  left: 8px;
+  z-index: 1101;
+  pointer-events: none;
+  box-shadow: 0 8px 24px 0 rgba(44, 62, 80, 0.14);
+  background: #fff7f9;
+  /* light mode bg */
+  border: 1px solid #dc3545;
+  /* 라이트 모드일 때 테두리 붉은색 */
+  color: #dc3545 !important;
+  /* 라이트 모드일 때 글자/아이콘 붉은색 */
+  border-radius: 4px;
+  padding: 6px 12px 6px 12px;
+  /* 아래쪽에 화살표 여유공간 */
+  margin: 1px 8px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  width: auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* ↑ 화살표 스타일 */
+.dx-invalid-overlay-custom.dx-feedback::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #fff7f9;
+  /* 라이트 모드 bg */
+}
+
+.dx-invalid-overlay-custom.dx-feedback::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 18px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #dc3545;
+  /* 라이트 모드 border */
+  z-index: -1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .dx-invalid-overlay-custom.dx-feedback {
+    background: var(--dx-invalid-message-bg-dark, #291316);
+    border: 1px solid var(--dx-invalid-message-border-dark, #70343b);
+    color: var(--dx-invalid-message-color-dark, #f87171) !important;
+  }
+
+  .dx-invalid-overlay-custom.dx-feedback::before {
+    border-bottom-color: var(--dx-invalid-message-bg-dark, #291316);
+  }
+
+  .dx-invalid-overlay-custom.dx-feedback::after {
+    border-bottom-color: var(--dx-invalid-message-border-dark, #70343b);
+  }
+}
+
+/*dxVaildation 디자인*/
+.dx-invalid-message,
+.dx-invalid-message .dx-overlay-wrapper,
+.dx-invalid-message .dx-overlay-content {
+  overflow: visible !important;
+}
+
+.dx-invalid-message .dx-overlay-content {
+  background: #fff !important;
+  border: 1px solid #ff3b30 !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+  position: relative !important;
+  width: 100% !important;
+}
+
+.dx-invalid-message .dx-invalid-message-content {
+  opacity: 1;
+  color: #ff3b30 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.dx-invalid-message .dx-overlay-content::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 18px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 7px solid #ff3b30;
+  /* 테두리(바깥) */
+  z-index: 1;
+}
+
+.dx-invalid-message .dx-overlay-content::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 19px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 8px solid #fff;
+  /* 박스 배경과 동일 */
+  z-index: 2;
+}
+
+.dx-datagrid .dx-overlay-wrapper.dx-invalid-message {
+  width: fit-content !important;
+  color: #ff3b30 !important;
+  top: 36px !important;
+}
+
+
+.dx-datagrid-content .dx-invalid-message .dx-overlay-content {
+  color: #ff3b30 !important;
+}
+
+.dx-popup-title .dx-toolbar-label>div {font-size: 16px; color: #333; font-weight: 600;}
+
+.dx-popup-title.dx-toolbar {padding: 6px 16px;}
+.dx-popup-title.dx-toolbar .dx-toolbar-items-container {
+  height: 32px;
+  overflow: visible;
+}
+.dx-popup-with-footer-body {padding: 12px;}
+
+.dx-popup-title .dx-button-has-icon .dx-icon {width:14px; height:14px;}
+
+/* Popup 다크모드 스타일 */
+.dark .dx-popup-wrapper .dx-popup {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+}
+
+.dark .dx-popup-content {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+.dark .dx-popup-title {
+  background-color: #111827 !important;
+  border-bottom-color: #374151 !important;
+}
+
+.dark .dx-popup-title .dx-toolbar-label>div {
+  color: #f9fafb !important;
+}
+
+.dark .dx-popup-title .dx-button-has-icon .dx-icon {
+  color: #d1d5db !important;
+}
+
+.dark .dx-popup-title .dx-button-has-icon:hover .dx-icon {
+  color: #f9fafb !important;
+}
+
+.dark .dx-popup-with-footer-body {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+.dark .dx-popup-with-footer-footer {
+  background-color: #111827 !important;
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+}

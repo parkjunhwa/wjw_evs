@@ -1,0 +1,235 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : WJW_CM0010
+    //  FORM NAME  : 거래처 팝업
+    //  CREATOR    : 최동권
+    //  CREATED    : 2021.04.29
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_DTO.Entities.Common
+@using WJW_DTO.DTO.Common
+@using WJW_DTO
+
+@model WJW_CM0010
+
+@{
+    OADM oOADM = new OADM();
+    if (Model.AUTH != null) oOADM = Model.AUTH.OADM;
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div class="modal-body" id="divWJW_CM0010Form">
+    <!-- 거래처 정보 입력 폼 -->
+    <div class="dashboard-card mb-2 p-2 py-md-2">
+        <div class="row gy-2 gx-4 align-items-end">
+            <div class="col-12 col-md-6 mt-2">
+                <div class="row g-1 g-md-2 align-items-center">
+                    <div class="col-auto" style="min-width: 120px;">
+                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                               style="width: 100%;" data-lang="LBL_00164">거래처 코드/이름</label>
+                    </div>
+                    <div class="col">
+                        @(Html.DevExtreme().TextBoxFor(m => m.conCARDCD)
+						.ID("WJW_CM0010_txtCARDCD")
+						.ShowClearButton(true)
+						.MaxLength(100)
+						.OnFocusIn("function (e) { WJW_CM0010_txtCARDCD_OnFocusIn(e); }")
+						.OnFocusOut("function (e) { WJW_CM0010_txtCARDCD_OnFocusOut(e); }")
+						.OnEnterKey("function (e) { WJW_CM0010_btnSearch_Click(null); }")
+						.OnInitialized("function(e) { setTimeout (function() { e.component.focus(); }, 500); }")
+						)
+                        @(Html.DevExtreme().SelectBoxFor(m => m.conCARDTP)
+						.ID("WJW_CM0010_cboCARDTP")
+						.DataSource(Model.CARDTP_LIST)
+						.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+						.DeferRendering(false)
+						.DisplayExpr("NAME")
+						.ValueExpr("CODE")
+						.Visible(false)
+						.OnEnterKey("function (e) { WJW_CM0010_btnSearch_Click(null); }")
+						)
+                        @(Html.DevExtreme().TextBoxFor(m => m.conVATREGNO)
+						.ID("WJW_CM0010_txtVATREGNO")
+						.Visible(false)
+						)
+                        @(Html.DevExtreme().TextBoxFor(m => m.conCARDGRP)
+						.ID("WJW_CM0010_txtCARDGRP")
+						.Visible(false)
+						)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 거래처 선택 테이블 -->
+    <div class="dashboard-card p-0 m-0">
+        @(Html.DevExtreme().DataGrid<OCRD>()
+		.ID("WJW_CM0010_grd1")
+		.DataSource(Model.POPUP_RESULT_LIST, new[] { "ROWNB", "CMPID", "CARDCD" })
+		.KeyExpr(new[] { "ROWNB", "CMPID", "CARDCD" })
+		.Height(360)
+		.ShowBorders(true)
+		//.RemoteOperations(true)
+		.RepaintChangesOnly(true)
+		.FocusedRowEnabled(true)
+		.RowAlternationEnabled(true)
+		.HoverStateEnabled(true)
+		.ColumnAutoWidth(true)
+		.AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget)
+		.ColumnResizingMode(ColumnResizingMode.Widget)
+		.ColumnMinWidth(CFL.Popup_Col_MinWidth)
+
+		.Paging(paging => paging.PageSize(10))
+		.Pager(pager =>
+		{
+			pager.ShowPageSizeSelector(false);
+			//pager.AllowedPageSizes(new[] { 5, 10, 15, 20 });
+			pager.ShowInfo(true);
+			pager.ShowNavigationButtons(true);
+		})
+
+		.Columns(columns =>
+		{
+			columns.AddFor(m => m.ROWNB).Caption("#").Width(30);
+			columns.AddFor(m => m.CARDCD).Caption(new JS("setDxCaption('LBL_00165')")).Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE)).Width("28%");   // 거래처 코드
+			columns.AddFor(m => m.CARDNM).Caption(new JS("setDxCaption('LBL_00166')")).Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT)).Width("32%");   // 거래처 이름
+			columns.AddFor(m => m.SAUPNO).Caption(new JS("setDxCaption('LBL_00298')")).Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE)).Width("32%");   // 사업자 번호
+
+			columns.AddFor(m => m.CURRENCY).Visible(false);     // 통화
+			columns.AddFor(m => m.BANKCOUNTRY).Visible(false);  // 지급은행 국가
+			columns.AddFor(m => m.REVNAME).Visible(false);      // 계좌주
+			columns.AddFor(m => m.BANKCD).Visible(false);       // 지급은행 코드
+			columns.AddFor(m => m.BANKNM).Visible(false);       // 지급은행 이름
+			columns.AddFor(m => m.BANKACCOUNT).Visible(false);  // 지급계좌
+			columns.AddFor(m => m.EXPACCTCD).Visible(false);    // 채권/채무 계정코드
+			columns.AddFor(m => m.EXPACCTNM).Visible(false);    // 채권/채무 계정이름
+			columns.AddFor(m => m.PAYNM).Visible(false);        // 지급조건
+			columns.AddFor(m => m.PAYMETH).Visible(false);      // 지급방법
+			columns.AddFor(m => m.VATGRP).Visible(false);       // 세금그룹
+																////columns.AddFor(m => m.VATNM).Visible(false);        // 세금그룹명
+			columns.AddFor(m => m.VATACCTCD).Visible(false);    // 부가세 계정코드
+			columns.AddFor(m => m.VATACCTNM).Visible(false);    // 부가세 계정이름
+			columns.AddFor(m => m.VATRATE).Visible(false);      // 부가세 세율
+			columns.AddFor(m => m.VATNONDEDCT).Visible(false);  // 부가세 불공제율
+			columns.AddFor(m => m.VATTAXTP).Visible(false);     // 부가세 유형
+
+			columns.AddFor(m => m.CMPID).Visible(false);
+			columns.AddFor(m => m.CARDTP).Visible(false);
+			columns.AddFor(m => m.PAYCD).Visible(false);
+		})
+		.OnInitialized("function(e) { WJW_CM0010_grd1_Init(e); }")
+		.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+		.OnRowClick("function(e) { WJW_CM0010_grd1_RowClick(e); }")
+		.OnRowDblClick("function(e) { WJW_CM0010_grd1_RowDblClick(e); }")
+		)
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-outline-secondary p-search" onclick="WJW_CM0010_btnSearch_Click(null);">조회</button>
+    <button type="button" class="btn btn-primary p-ok" onclick="WJW_CM0010_btnConfirm_Click(null);">확인</button>
+    <button type="button" class="btn btn-secondary p-cancel" data-bs-dismiss="modal">취소</button>
+</div>
+
+<script type="text/javascript">
+	var WJW_CM0010_txtCARDCD;
+	var WJW_CM0010_grd1;
+	var selctedROW_WJW_CM0010_grd1 = null;
+	var strRetMethod = "@Model.pReturnMethod";
+
+	window.onload = function () {
+		WJW_CM0010_OnLoad();
+	}
+
+	var WJW_CM0010_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+
+		//$(".dx-textbox .dx-texteditor-input").prop("autofocus", true);
+
+        var input = document.getElementById("WJW_CM0010_txtCARDCD").focus();
+	}
+
+	var WJW_CM0010_grd1_Init = function (e) {
+		WJW_CM0010_grd1 = e.component;
+	}
+
+	var WJW_CM0010_txtCARDCD_OnFocusIn = function (e) {
+
+		WJW_CM0010_txtCARDCD = e.component;
+		WJW_CM0010_txtCARDCD._$element[0].classList.add("dx-state-hover");
+		WJW_CM0010_txtCARDCD._$element[0].classList.add("dx-state-focused");
+		//WJW_CM0010_txtCARDCD._$element.addClass("dx-state-hover");
+		//WJW_CM0010_txtCARDCD._$element.addClass("dx-state-focused");
+	}
+
+	var WJW_CM0010_txtCARDCD_OnFocusOut = function (e) {
+
+		WJW_CM0010_txtCARDCD = e.component;
+		WJW_CM0010_txtCARDCD._$element[0].classList.remove("dx-state-hover");
+		WJW_CM0010_txtCARDCD._$element[0].classList.remove("dx-state-focused");
+		//WJW_CM0010_txtCARDCD._$element.removeClass("dx-state-hover");
+		//WJW_CM0010_txtCARDCD._$element.removeClass("dx-state-focused");
+	}
+
+	var WJW_CM0010_grd1_RowClick = function (e) {
+		selctedROW_WJW_CM0010_grd1 = e.data;
+	}
+
+	var WJW_CM0010_grd1_RowDblClick = function (e) {
+		eval(strRetMethod)("@Model.pCodeCtrlName", e.data, "@Model.pCodeColumn", @Model.pCodeRow);
+		HidePopUp_CM0010();
+	}
+
+	var WJW_CM0010_btnSearch_Click = function (e) {
+
+		var frmData = CreateHeaderElement("divWJW_CM0010Form");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_CM0010/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(WJW_CM0010_grd1, result.POPUP_RESULT_LIST);
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	var WJW_CM0010_btnConfirm_Click = function (e) {
+		// 선택된 행이 없으면 깂을 리턴하지 않고 그냥 닫음
+		if (selctedROW_WJW_CM0010_grd1 != null && selctedROW_WJW_CM0010_grd1 != undefined) {
+			eval(strRetMethod)("@Model.pCodeCtrlName", selctedROW_WJW_CM0010_grd1, "@Model.pCodeColumn", @Model.pCodeRow);
+		}
+		HidePopUp_CM0010();
+	}
+
+	var WJW_CM0010_btnCancel_Click = function (e) {
+		HidePopUp_CM0010();
+	}
+
+</script>

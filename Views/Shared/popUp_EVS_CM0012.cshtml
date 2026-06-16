@@ -1,0 +1,25 @@
+﻿@using WJW_EVS.DTO.Common
+
+<div class="modal fade" id="EVS_CM0012_Modal" tabindex="-1" aria-labelledby="EVS_CM0012Label" 
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-full" style="max-width:850px; max-height:400px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EVS_CM0012Label">
+                    <span data-lang="LBL_00186">결재의견</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divEVS_CM0012Modal" class="modal-body">
+                @{ await Html.RenderPartialAsync("~/Views/Common/EVS_CM0012.cshtml", new EVS_CM0012()); }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    // 공통팝업 닫기
+    var HidePopUp_EVS_CM0012 = function () {
+        $('#EVS_CM0012_Modal button[data-bs-dismiss="modal"]').trigger('click');
+    }
+</script>

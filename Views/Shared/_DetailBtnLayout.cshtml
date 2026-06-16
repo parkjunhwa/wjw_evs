@@ -1,0 +1,112 @@
+﻿@{
+    var model = Model;
+
+    var _FORMID_Detail_ = model.GetType().Name.Replace("Model", "");
+
+    var _title_ = "title_" + _FORMID_Detail_;
+    var _btnDiv_ = "btnDiv_" + _FORMID_Detail_;
+
+    var _btn_Search = "btn_Search_" + _FORMID_Detail_;
+    var _btn_New = "btn_New_" + _FORMID_Detail_;
+    var _btn_Save = "btn_Save_" + _FORMID_Detail_;
+    var _btn_Cancel = "btn_Cancel_" + _FORMID_Detail_;
+    var _btn_Delete = "btn_Delete_" + _FORMID_Detail_;
+    var _btn_Export = "btn_Export_" + _FORMID_Detail_;
+    var _btn_Print = "btn_Print_" + _FORMID_Detail_;
+    var _btn_Close = "btn_Close_" + _FORMID_Detail_;
+    var _btn_Popup_Close = "btn_Popup_Close_" + _FORMID_Detail_;
+
+    var _SpnSearch = "spnSearch_" + _FORMID_Detail_;
+    var _SpnNew = "spnNew_" + _FORMID_Detail_;
+    var _SpnSave = "spnSave_" + _FORMID_Detail_;
+    var _SpnCancel = "spnCancel_" + _FORMID_Detail_;
+    var _SpnDelete = "spnDelete_" + _FORMID_Detail_;
+    var _SpnExport = "spnExport_" + _FORMID_Detail_;
+    var _SpnPrint = "spnPrint_" + _FORMID_Detail_;
+}
+
+<div class="modal-footer">
+    <button id='@_btn_Search' type='button' class='btn btn-light p-search' onclick="eval('btn_Search_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnSearch" data-lang="BTN_00001">조회</span>
+    </button>
+    <button id='@_btn_New' type='button' class='btn btn-light p-new' onclick="eval('btn_New_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnNew" data-lang="BTN_00002">신규</span>
+    </button>
+    <button id='@_btn_Save' type='button' class='btn btn-primary p-save' onclick="eval('btn_Save_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnSave" data-lang="BTN_00003">저장</span>
+    </button>
+    <button id='@_btn_Cancel' type='button' class='btn btn-danger p-cancel' onclick="eval('btn_Cancel_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnCancel" data-lang="BTN_00012">취소</span>
+    </button>
+    <button id='@_btn_Delete' type='button' class='btn btn-danger p-del' onclick="eval('btn_Delete_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnDelete" data-lang="BTN_00004">삭제</span>
+    </button>
+    <button id="@_btn_Print" type="button" class="btn btn-light p-print" onclick="eval('btn_Print_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnPrint" data-lang="BTN_00006">인쇄</span>
+    </button>
+    <button id="@_btn_Export" type="button" class="btn btn-light p-export" onclick="eval('btn_Export_OnClick_@_FORMID_Detail_')();">
+        <span id="@_SpnExport" data-lang="BTN_00005">내보내기</span>
+    </button>
+    <button id="@_btn_Popup_Close" class="btn btn-secondary p-close" type="button" data-bs-dismiss="modal">
+        <span data-lang="BTN_00007">닫기</span>
+    </button>
+</div>
+
+<script type="text/javascript">
+
+    //모달 버튼 내용 GET
+    function getModalFooterBtn() {
+        var objData = {
+            FORMID: '@_FORMID_Detail_',
+            LANG: gLangCode,
+            FORMPATH: '@_FORMID_Detail_'
+        };
+
+        //jQuery ajax
+        $.ajax({
+            url: encodeURI('/Base/GetPageTopInfo'),
+            type: 'POST',
+            async: false,
+            data: JSON.stringify(objData),
+            contentType: "application/json; charset=utf-8",
+            success: function (result) {
+
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //데이터 로드
+                    FooterInfoBind(result.PageTopInfo);
+                }
+
+            }
+        });
+    }
+
+    //모달 버튼 설정
+    function FooterInfoBind(objData) {
+
+        if (objData == null) {
+            $('#' + '@_btn_New').remove();
+            $('#' + '@_btn_Search').remove();
+            $('#' + '@_btn_Save').remove();
+            $('#' + '@_btn_Delete').remove();
+            $('#' + '@_btn_Cancel').remove();
+            $('#' + '@_btn_Print').remove();
+            $('#' + '@_btn_Export').remove();
+            return;
+        }
+
+        //버튼설정
+        $('#' + '@_btn_New').remove();
+        if (objData.SEARCHYN === "N") $('#' + '@_btn_Search').remove();
+        //if (objData.NEWYN === "N") $('#' + '@_btn_New').remove();
+        if (objData.SAVEYN === "N") $('#' + '@_btn_Save').remove();
+        if (objData.DELYN === "N") $('#' + '@_btn_Delete').remove();
+        if (objData.CANCELYN === "N") $('#' + '@_btn_Cancel').remove();
+        if (objData.PRINTYN === "N") $('#' + '@_btn_Print').remove();
+        if (objData.EXPORTYN === "N") $('#' + '@_btn_Export').remove();
+    }
+
+</script>

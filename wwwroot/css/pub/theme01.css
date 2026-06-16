@@ -1,0 +1,115 @@
+/**
+ * 테마01 — 쉘/iframe 공통. theme.js가 `html[data-color-theme="theme01"]` + `css/theme01.css` 주입
+ */
+html[data-color-theme="theme01"] {
+  --background: #f4f5f8 !important;
+
+  /* DataGrid 헤더 — 라이트 */
+  --t01-dxgrid-th-bg: #ffffff;
+  --t01-dxgrid-th-ink: #222222;
+  --t01-dxgrid-th-border: #d1d5db;
+  --t01-dxgrid-th-hover-bg: #e8e8e8;
+  --dxgrid-col-border: var(--t01-dxgrid-th-border);
+  --t01-dx-treelist-header-color: #222222;
+}
+
+html[data-color-theme="theme01"].dark {
+  --background: #030712 !important;
+
+  /* DataGrid 헤더 — 다크 */
+  --t01-dxgrid-th-bg: #030712;
+  --t01-dxgrid-th-ink: #e5e7eb;
+  --t01-dxgrid-th-border: #6b7280;
+  --t01-dxgrid-th-hover-bg: #2d3748;
+  --dxgrid-col-border: var(--t01-dxgrid-th-border);
+  --t01-dx-treelist-header-color: #e5e7eb;
+}
+
+/* ===== DevExtreme DataGrid — 헤더 (Color only) ===== */
+html[data-color-theme="theme01"] .dx-datagrid > .dx-datagrid-headers {
+  background-color: var(--t01-dxgrid-th-bg) !important;
+  border-bottom: 1px solid var(--t01-dxgrid-th-border) !important;
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-datagrid > .dx-datagrid-headers {
+  background-color: var(--t01-dxgrid-th-bg) !important;
+  border-bottom: 1px solid var(--t01-dxgrid-th-border) !important;
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"] .dx-header-row {
+  background-color: var(--t01-dxgrid-th-bg) !important;
+  border-bottom-color: var(--t01-dxgrid-th-border) !important;
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-header-row {
+  background-color: var(--t01-dxgrid-th-bg) !important;
+  border-bottom-color: var(--t01-dxgrid-th-border) !important;
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"] .dx-datagrid-headers .dx-datagrid-text-content,
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-cell,
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-cell * {
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-datagrid-headers .dx-datagrid-text-content,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-cell,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-cell * {
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"] .dx-header-row .dx-icon,
+html[data-color-theme="theme01"] .dx-header-row .dx-sort,
+html[data-color-theme="theme01"] .dx-header-row .dx-sort-indicator,
+html[data-color-theme="theme01"] .dx-header-row .dx-header-filter {
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-header-row .dx-icon,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-sort,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-sort-indicator,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-header-filter {
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-cell {
+  background-color: var(--t01-dxgrid-th-bg) !important;
+}
+
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-cell:hover {
+  background-color: var(--t01-dxgrid-th-hover-bg) !important;
+}
+
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-action,
+html[data-color-theme="theme01"] .dx-header-row .dx-treelist-action,
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-action:hover,
+html[data-color-theme="theme01"] .dx-header-row .dx-treelist-action:hover,
+html[data-color-theme="theme01"] .dx-header-row .dx-datagrid-action:hover .dx-datagrid-text-content,
+html[data-color-theme="theme01"] .dx-header-row .dx-treelist-action:hover,
+html[data-color-theme="theme01"] .dx-header-row .dx-treelist-action:hover .dx-datagrid-text-content {
+  background-color: transparent !important;
+  color: var(--t01-dxgrid-th-ink) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-cell {
+  background-color: var(--t01-dxgrid-th-bg) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-cell:hover {
+  background-color: var(--t01-dxgrid-th-hover-bg) !important;
+}
+
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-action,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-treelist-action,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-action:hover,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-treelist-action:hover,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-datagrid-action:hover .dx-datagrid-text-content,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-treelist-action:hover,
+html[data-color-theme="theme01"].dark .dx-header-row .dx-treelist-action:hover .dx-datagrid-text-content {
+  background-color: transparent !important;
+  color: var(--t01-dxgrid-th-ink) !important;
+}

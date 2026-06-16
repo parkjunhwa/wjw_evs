@@ -1,0 +1,550 @@
+@charset "UTF-8";
+
+/* Pretendard GOV 웹폰트 - 로컬 폰트 파일 */
+@font-face {
+    font-family: 'Pretendard GOV';
+    font-weight: 300;
+    font-style: normal;
+    src: url('/fonts/pub//PretendardGOV-Light.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard GOV';
+    font-weight: 400;
+    font-style: normal;
+    src: url('/fonts/pub//PretendardGOV-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard GOV';
+    font-weight: 500;
+    font-style: normal;
+    src: url('/fonts/pub//PretendardGOV-Medium.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard GOV';
+    font-weight: 600;
+    font-style: normal;
+    src: url('/fonts/pub//PretendardGOV-SemiBold.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Pretendard GOV';
+    font-weight: 700;
+    font-style: normal;
+    src: url('/fonts/pub//PretendardGOV-Bold.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* 기본 폰트 설정 */
+:root {
+  --font-family-base: "Pretendard GOV", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 기본 폰트 적용 */
+html,
+body {
+  font-family: var(--font-family-base);
+}
+
+/* DevExtreme 아이콘 폰트 정의 */
+@font-face {
+  font-family: 'DXIcons';
+  font-style: normal;
+  font-weight: normal;
+  src: url('/css/devextreme/icons/dxicons.woff2') format('woff2'),
+       url('/css/devextreme/icons/dxicons.woff') format('woff'),
+       url('/css/devextreme/icons/dxicons.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* DevExtreme, Bootstrap 아이콘 Pretendard 차단 */
+.dx-icon,
+[class^="dx-icon-"],
+[class*=" dx-icon-"],
+.dx-widget .dx-icon,
+.dx-button .dx-icon,
+.dx-menu-item .dx-icon,
+.dx-toolbar-item .dx-icon,
+.dx-datagrid .dx-icon {
+  font-family: DXIcons !important;
+  display: inline-block !important;
+  font-size: inherit !important;
+  text-rendering: auto !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+.bi,
+[class^="bi-"],
+[class*=" bi-"] {
+  font-family: "bootstrap-icons" !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+  vertical-align: -.125em !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  speak: none !important;
+}
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  font-family: "bootstrap-icons" !important;
+}
+
+/* Bootstrap 폰트 오버라이드 */
+.btn,
+.form-control,
+.form-select,
+.dropdown-menu,
+.modal,
+.toast,
+.card,
+.badge,
+.alert,
+.nav,
+.navbar,
+.table,
+h1, h2, h3, h4, h5, h6,
+p, label,
+input, textarea, select {
+  font-family: var(--font-family-base);
+}
+
+/* 텍스트 요소 Pretendard GOV 적용 (아이콘/특정 컴포넌트 제외) */
+span:not(.bi):not([class*="bi-"]):not(.dx-icon):not([class*="dx-icon-"]):not([data-lucide]):not([class*="dx-selectbox"]):not([class*="dx-numberbox"]),
+div:not(.bi):not([class*="bi-"]):not(.dx-icon):not([class*="dx-icon-"]):not([data-lucide]):not([class*="dx-selectbox"]):not([class*="dx-numberbox"]),
+a:not(.bi):not([class*="bi-"]):not(.dx-icon):not([class*="dx-icon-"]):not([data-lucide]):not([class*="dx-selectbox"]):not([class*="dx-numberbox"]),
+li:not(.bi):not([class*="bi-"]):not(.dx-icon):not([class*="dx-icon-"]):not([data-lucide]):not([class*="dx-selectbox"]):not([class*="dx-numberbox"]),
+ul:not(.bi):not([class*="bi-"]),
+ol:not(.bi):not([class*="bi-"]) {
+  font-family: var(--font-family-base);
+}
+
+/* DevExtreme 아이콘 요소에 DXIcons 폰트 강제 적용 */
+.dx-selectbox .dx-icon,
+.dx-selectbox .dx-icon-down,
+.dx-selectbox .dx-dropdowneditor-icon,
+.dx-selectbox .dx-icon-chevronnext,
+.dx-selectbox .dx-icon-chevronprev,
+.dx-numberbox .dx-icon,
+.dx-numberbox .dx-icon-spinup,
+.dx-numberbox .dx-icon-spindown,
+.dx-numberbox .dx-numberbox-spin-button .dx-icon,
+.dx-numberbox .dx-numberbox-spin-up .dx-icon,
+.dx-numberbox .dx-numberbox-spin-down .dx-icon,
+.dx-numberbox .dx-numberbox-spin-container .dx-icon,
+.dx-numberbox .dx-numberbox-spin-up-container .dx-icon,
+.dx-numberbox .dx-numberbox-spin-down-container .dx-icon,
+.dx-numberbox .dx-numberbox-spin-up-icon,
+.dx-numberbox .dx-numberbox-spin-down-icon,
+.dx-numberbox-spin-container .dx-icon,
+.dx-numberbox-spin-up-container .dx-icon,
+.dx-numberbox-spin-down-container .dx-icon,
+.dx-numberbox-spin-up-icon,
+.dx-numberbox-spin-down-icon {
+  font-family: DXIcons !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: inline-block !important;
+}
+.dx-treelist-expanded,
+.dx-treelist-collapsed,
+.dx-treelist-expanded::before,
+.dx-treelist-collapsed::before,
+.dx-treelist .dx-treelist-expanded,
+.dx-treelist .dx-treelist-collapsed,
+.dx-treelist .dx-treelist-expanded::before,
+.dx-treelist .dx-treelist-collapsed::before {
+  font-family: DXIcons !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  speak: none !important;
+}
+
+/* 컬러 테마 변수 */
+:root {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+  --color-primary-rgb: 59, 130, 246;
+  --color-success: #22c55e;
+  --color-success-hover: #16a34a;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+  --color-info: #06b6d4;
+  --color-info-hover: #0891b2;
+  --background: #fcfcfc;
+  --foreground: #111827;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --text-tertiary: #6b7280;
+  --text-inverse: #f9fafb;
+
+  /* Shell 레이아웃·텍스트 (사이드바·탭바·검색·프로필 — theme02/03는 컬러 테마만 덮어씀) */
+  --shell-surface: #ffffff;
+  --shell-surface-raised: #ffffff;
+  --shell-surface-muted: #f3f4f6;
+  --shell-surface-sunken: #f3f4f6;
+  --shell-border: #e5e7eb;
+  --shell-border-strong: #d1d5db;
+  --shell-border-focus: #6b7280;
+  --shell-text: #374151;
+  --shell-text-strong: #111827;
+  --shell-text-muted: #9ca3af;
+  --shell-text-subtle: #6b7280;
+  --shell-icon: #6b7280;
+  --shell-hover-bg: #f3f4f6;
+  --shell-hover-bg-strong: #f3f4f6;
+  --shell-input-bg: #ffffff;
+  --shell-input-text: #374151;
+  --shell-focus-ring: rgba(156, 163, 175, 0.2);
+  --shell-logo-fill: #333333;
+  --shell-avatar-bg: #e5e7eb;
+  --shell-overlay-hover: rgba(0, 0, 0, 0.05);
+  --shell-popover-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --shell-caret: #9ca3af;
+  --shell-on-accent: #ffffff;
+
+  color-scheme: light;
+
+  /* Shell 토큰만 바꾸면 custom.css 사이드바·탭·검색·프로필 등 레이아웃/텍스트 색이 함께 바뀜 (theme02/03는 메뉴·사이드바 컬러 테마 별도) */
+
+  /* Bootstrap Status override */
+  --bs-primary: var(--color-primary-600);
+  --bs-primary-rgb: var(--color-primary-rgb);
+  --bs-link-color: var(--color-primary-600);
+  --bs-link-hover-color: var(--color-primary-700);
+  --bs-focus-ring-color: var(--color-primary-200);
+  --bs-success: var(--color-success);
+  --bs-danger: var(--color-danger);
+  --bs-warning: var(--color-warning);
+  --bs-info: var(--color-info);
+}
+
+/* 상태 컬러 스타일 */
+.bg-success { background-color: var(--color-success) !important; }
+.btn-success {
+  --bs-btn-bg: var(--color-success);
+  --bs-btn-border-color: var(--color-success);
+  --bs-btn-hover-bg: var(--color-success-hover);
+  --bs-btn-hover-border-color: var(--color-success-hover);
+  --bs-btn-active-bg: var(--color-success-hover);
+  --bs-btn-active-border-color: var(--color-success-hover);
+}
+.btn-outline-success {
+  --bs-btn-color: var(--color-success);
+  --bs-btn-border-color: var(--color-success);
+  --bs-btn-hover-bg: var(--color-success);
+  --bs-btn-hover-border-color: var(--color-success);
+  --bs-btn-active-bg: var(--color-success);
+  --bs-btn-active-border-color: var(--color-success);
+}
+.text-success { color: var(--color-success) !important; }
+.border-success { border-color: var(--color-success) !important; }
+
+.bg-danger { background-color: var(--color-danger) !important; }
+.btn-danger {
+  --bs-btn-bg: var(--color-danger);
+  --bs-btn-border-color: var(--color-danger);
+  --bs-btn-hover-bg: var(--color-danger-hover);
+  --bs-btn-hover-border-color: var(--color-danger-hover);
+  --bs-btn-active-bg: var(--color-danger-hover);
+  --bs-btn-active-border-color: var(--color-danger-hover);
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--color-danger);
+  --bs-btn-border-color: var(--color-danger);
+  --bs-btn-hover-bg: var(--color-danger);
+  --bs-btn-hover-border-color: var(--color-danger);
+  --bs-btn-active-bg: var(--color-danger);
+  --bs-btn-active-border-color: var(--color-danger);
+}
+.text-danger { color: var(--color-danger) !important; }
+.border-danger { border-color: var(--color-danger) !important; }
+
+.bg-warning { background-color: var(--color-warning) !important; color: #fff !important; }
+.btn-warning {
+  --bs-btn-bg: var(--color-warning);
+  --bs-btn-border-color: var(--color-warning);
+  --bs-btn-hover-bg: var(--color-warning-hover);
+  --bs-btn-hover-border-color: var(--color-warning-hover);
+  --bs-btn-active-bg: var(--color-warning-hover);
+  --bs-btn-active-border-color: var(--color-warning-hover);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+.btn-outline-warning {
+  --bs-btn-color: var(--color-warning);
+  --bs-btn-border-color: var(--color-warning);
+  --bs-btn-hover-bg: var(--color-warning);
+  --bs-btn-hover-border-color: var(--color-warning);
+  --bs-btn-active-bg: var(--color-warning);
+  --bs-btn-active-border-color: var(--color-warning);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+.text-warning { color: var(--color-warning) !important; }
+.border-warning { border-color: var(--color-warning) !important; }
+.badge { font-weight: normal; }
+.badge.bg-warning,
+.badge.text-bg-warning {
+  background-color: var(--color-warning) !important;
+  color: #fff !important;
+}
+
+.bg-info { background-color: var(--color-info) !important; color: #fff !important; }
+.btn-info {
+  --bs-btn-bg: var(--color-info);
+  --bs-btn-border-color: var(--color-info);
+  --bs-btn-hover-bg: var(--color-info-hover);
+  --bs-btn-hover-border-color: var(--color-info-hover);
+  --bs-btn-active-bg: var(--color-info-hover);
+  --bs-btn-active-border-color: var(--color-info-hover);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+.btn-outline-info {
+  --bs-btn-color: var(--color-info);
+  --bs-btn-border-color: var(--color-info);
+  --bs-btn-hover-bg: var(--color-info);
+  --bs-btn-hover-border-color: var(--color-info);
+  --bs-btn-active-bg: var(--color-info);
+  --bs-btn-active-border-color: var(--color-info);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+.text-info { color: var(--color-info) !important; }
+.border-info { border-color: var(--color-info) !important; }
+.badge.bg-info,
+.badge.text-bg-info {
+  background-color: var(--color-info) !important;
+  color: #fff !important;
+}
+
+/* 다크 모드 컬러 변수 오버라이드 */
+html.dark,
+.dark {
+  --background: #111827;
+  --foreground: #f9fafb;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #9ca3af;
+  --text-tertiary: #9ca3af;
+  --text-inverse: #f9fafb;
+
+  --shell-surface: #111827;
+  --shell-surface-raised: #1f2937;
+  --shell-surface-muted: #1f2937;
+  --shell-surface-sunken: #374151;
+  --shell-border: #374151;
+  --shell-border-strong: #4b5563;
+  --shell-border-focus: #6b7280;
+  --shell-text: #d1d5db;
+  --shell-text-strong: #f9fafb;
+  --shell-text-muted: #9ca3af;
+  --shell-text-subtle: #9ca3af;
+  --shell-icon: #9ca3af;
+  --shell-hover-bg: #1f2937;
+  --shell-hover-bg-strong: #374151;
+  --shell-input-bg: #1f2937;
+  --shell-input-text: #e5e7eb;
+  --shell-focus-ring: rgba(107, 114, 128, 0.25);
+  --shell-logo-fill: #cccccc;
+  --shell-avatar-bg: #374151;
+  --shell-overlay-hover: rgba(255, 255, 255, 0.08);
+  --shell-popover-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  --shell-caret: #9ca3af;
+  --shell-on-accent: #ffffff;
+
+  --bs-body-bg: #030712;
+  --bs-body-color: #f9fafb;
+  --bs-border-color: #374151;
+  --bs-focus-ring-color: var(--color-primary-800);
+  color-scheme: dark;
+}
+
+/* 테마 컬러 유틸리티 클래스 */
+.bg-primary-50 { background-color: var(--color-primary-50) !important; }
+.bg-primary-100 { background-color: var(--color-primary-100) !important; }
+.bg-primary-200 { background-color: var(--color-primary-200) !important; }
+.bg-primary-300 { background-color: var(--color-primary-300) !important; }
+.bg-primary-400 { background-color: var(--color-primary-400) !important; }
+.bg-primary-500 { background-color: var(--color-primary-500) !important; }
+.bg-primary-600 { background-color: var(--color-primary-600) !important; }
+.bg-primary-700 { background-color: var(--color-primary-700) !important; }
+.bg-primary-800 { background-color: var(--color-primary-800) !important; }
+.bg-primary-900 { background-color: var(--color-primary-900) !important; }
+.bg-primary-950 { background-color: var(--color-primary-950) !important; }
+
+.text-primary-50 { color: var(--color-primary-50) !important; }
+.text-primary-100 { color: var(--color-primary-100) !important; }
+.text-primary-200 { color: var(--color-primary-200) !important; }
+.text-primary-300 { color: var(--color-primary-300) !important; }
+.text-primary-400 { color: var(--color-primary-400) !important; }
+.text-primary-500 { color: var(--color-primary-500) !important; }
+.text-primary-600 { color: var(--color-primary-600) !important; }
+.text-primary-700 { color: var(--color-primary-700) !important; }
+.text-primary-800 { color: var(--color-primary-800) !important; }
+.text-primary-900 { color: var(--color-primary-900) !important; }
+.text-primary-950 { color: var(--color-primary-950) !important; }
+
+.border-primary-50 { border-color: var(--color-primary-50) !important; }
+.border-primary-100 { border-color: var(--color-primary-100) !important; }
+.border-primary-200 { border-color: var(--color-primary-200) !important; }
+.border-primary-300 { border-color: var(--color-primary-300) !important; }
+.border-primary-400 { border-color: var(--color-primary-400) !important; }
+.border-primary-500 { border-color: var(--color-primary-500) !important; }
+.border-primary-600 { border-color: var(--color-primary-600) !important; }
+.border-primary-700 { border-color: var(--color-primary-700) !important; }
+.border-primary-800 { border-color: var(--color-primary-800) !important; }
+.border-primary-900 { border-color: var(--color-primary-900) !important; }
+.border-primary-950 { border-color: var(--color-primary-950) !important; }
+
+/* 버튼 테마 컬러 */
+.btn-primary-theme {
+  background-color: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+  color: #fff !important;
+}
+.btn-primary-theme:hover {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+}
+.btn-primary-theme:focus {
+  box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-500), 0.25) !important;
+}
+.btn-outline-primary-theme {
+  color: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+  background-color: transparent !important;
+}
+.btn-outline-primary-theme:hover {
+  background-color: var(--color-primary-500) !important;
+  color: #fff !important;
+}
+
+/* 다크모드 버튼 hover 스타일 */
+.dark .btn-outline-primary-theme:hover,
+.dark .btn-primary-theme:hover {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+  color: #fff !important;
+}
+
+/* 다크모드 배경 및 주요 컴포넌트 스타일 */
+.dark body,
+.dark .bg-body-tertiary {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+}
+.dark .card,
+.dark .dropdown-menu,
+.dark .modal-content,
+.dark .offcanvas {
+  background-color: #111827 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+.dark .modal-header {
+  border-bottom: 1px solid #374151 !important;
+  color: #f9fafb !important;
+}
+.dark .modal-footer {
+  border-top: 1px solid #374151 !important;
+  color: #f9fafb !important;
+}
+.dark .modal-body,
+.dark .modal-title {
+  color: #f9fafb !important;
+}
+.dark .navbar {
+  background-color: #111827 !important;
+  border-color: #374151 !important;
+}
+.dark .form-control,
+.dark .form-select {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+/* form-select: Bootstrap 기본 chevron(svg)는 진한 회색 — 다크 배경과 구분이 안 됨. 헤더(header-color-theme-select)와 동일한 밝은 stroke */
+.dark .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f9fafb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 16px 12px !important;
+}
+/* form-select-sm: 기본 padding이 작아 chevron을 조금 안쪽에 */
+.dark .form-select-sm {
+  background-position: right 0.5rem center !important;
+}
+.dark .form-control:focus,
+.dark .form-select:focus {
+  border-color: var(--color-primary-500) !important;
+}
+.dark .form-select:focus {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f9fafb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+.dark .form-select-sm:focus {
+  background-position: right 0.5rem center !important;
+}
+
+/* 다크모드 파일 입력 버튼 스타일 */
+.dark input[type="file"] {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+.dark input[type="file"]::file-selector-button,
+.dark input[type="file"]::-webkit-file-upload-button {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+  border-right: 1px solid #4b5563 !important;
+}
+.dark input[type="file"]::file-selector-button:hover,
+.dark input[type="file"]::-webkit-file-upload-button:hover {
+  background-color: #4b5563 !important;
+  border-color: #6b7280 !important;
+}
+
+.dark .text-muted { color: #9ca3af !important; }
+.dark .border { border-color: #374151 !important; }
+.dark .list-group-item {
+  background-color: #111827 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+.dark .list-group-item:hover {
+  background-color: #1f2937 !important;
+}
+.dark .table {
+  color: #f9fafb !important;
+  --bs-table-bg: #111827;
+  --bs-table-border-color: #374151;
+  --bs-table-striped-bg: #1f2937;
+  --bs-table-hover-bg: #374151;
+}
+

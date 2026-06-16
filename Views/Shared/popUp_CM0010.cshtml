@@ -1,0 +1,96 @@
+﻿@using WJW_DTO.DTO.Common
+@using WJW_EVS
+
+<!-- 거래처 선택 모달 -->
+<div class="modal fade" id="popCM0010" tabindex="-1" aria-labelledby="popCM0010Label"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width:700px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="popCM0010_title"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divPopupCM0010">
+                @{
+                    await Html.RenderPartialAsync("~/Views/Common/WJW_CM0010.cshtml", new WJW_CM0010());
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $('#popCM0010_title').html(setDxCaption('LBL_00163')); // 거래처 선택
+
+    var ShowPopUp_CM0010 = function (objData) {
+
+        // 모달 띄우기전에 세팅.
+        var this_modal = document.querySelector('#popCM0010');
+        var show_modals = document.querySelectorAll('.modal.show');
+        var prev_modal_id = show_modals.length > 0 ? show_modals[show_modals.length - 1].getAttribute('id') : null;
+        var prev_modal = show_modals.length > 0 ? show_modals[show_modals.length - 1] : null;
+
+        PageUtils.setupNestedModal('popCM0010', prev_modal_id, {
+            preventParentClose: true
+        });
+
+        gLoadPanelInstance().show();
+
+        $.ajax({
+            url: '/WJW_CM0010/Index',
+            cache: false,
+            async: true,
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(objData),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (data) {
+                //$("#popCM0010").dxPopup("show");
+                ShowPopupContent_CM0010(this_modal, prev_modal);
+                gLoadPanelInstance().hide();
+
+                $("#divPopupCM0010").html(data); //replace our form content
+
+                if (wbLangCode !== 'ko' || gLangCode !== wbLangCode) setLanguageForTag('div');
+
+                if (typeof (WJW_CM0010_OnLoad) == 'function') {
+                    WJW_CM0010_OnLoad();
+                }
+            }
+        });
+    }
+
+     // 팝업 오픈
+    var ShowPopupContent_CM0010 = function(thisModal, prevModal = null) {
+        // 기존 모달 인스턴스가 있으면 재사용, 없으면 새로 생성
+        let chkModalInstance = bootstrap.Modal.getInstance(thisModal);
+        if (!chkModalInstance) {
+            chkModalInstance = new bootstrap.Modal(thisModal, {
+                backdrop: 'static',
+                keyboard: false
+            });
+        }
+
+        // 부모 모달이 열려있는지 확인
+        if (prevModal) {
+            if (prevModal.getAttribute('class').match(/show/gi)) {
+                // 부모 모달의 backdrop을 유지하기 위해 약간의 지연 후 자식 모달 열기
+                setTimeout(() => {
+                    chkModalInstance.show();
+                }, 70);
+            }
+        } else {
+            // 부모 모달이 없으면 일반적으로 모달 열기
+            chkModalInstance.show();
+        }
+    }
+
+    // 공통팝업 닫기
+    var HidePopUp_CM0010 = function () {
+        //$("#popCM0010").dxPopup("hide");
+
+        $('#popCM0010 button[data-bs-dismiss="modal"]').trigger('click');
+    }
+</script>

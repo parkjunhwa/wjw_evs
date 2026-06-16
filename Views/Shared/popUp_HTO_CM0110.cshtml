@@ -1,0 +1,111 @@
+﻿@using WJW_EVS.DTO.Common;
+@using WJW_EVS
+
+@(Html.DevExtreme().Popup()
+    .ID("popHTO_CM0110")
+    .Visible(false)
+    .Title("변경이력") // 교수 선택
+    .ShowCloseButton(false)
+    .MaxWidth(600)
+    .MaxHeight(520)
+    .MinWidth(CFL.Popup_MinWidth)
+    .MinHeight(CFL.Popup_MinHeight)
+    .Width(CFL.Popup_Width)
+    .Height(CFL.Popup_Height)
+    .ContentTemplate(new TemplateName("popup-HTO_CM0110"))
+)
+
+@using (Html.DevExtreme().NamedTemplate("popup-HTO_CM0110"))
+{
+    <div id="divPopupHTO_CM0110" style="height: 100%;">
+        @{
+            await Html.RenderPartialAsync("~/Views/Common/HTO_CM0110.cshtml", new HTO_CM0110());
+        }
+    </div>
+}
+
+<script type="text/javascript">
+    var CUSENO;
+    var ShowPopUp_HTO_CM0110 = function (objData) {
+       
+        CUSENO = objData.conCUSENO;
+
+        
+       
+        $.ajax({
+            url: '/HTO_CM0110/Index',
+            cache: false,
+            async: true,
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(objData),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (data) {
+                
+                $("#popHTO_CM0110").dxPopup("show");
+
+                $("#divPopupHTO_CM0110").html(data); //replace our form content
+
+                if (wbLangCode !== 'ko' || gLangCode !== wbLangCode) setLanguageForTag('div');
+
+                if (typeof (HTO_CM0110_OnLoad) == 'function') {
+                    HTO_CM0110_OnLoad(CUSENO);
+                }
+            }
+        });
+    }
+
+    // 공통팝업 닫기
+    var HidePopUp_HTO_CM0110 = function () {
+        $("#popHTO_CM0110").dxPopup("hide");
+    }
+
+    var HTO_CM0110_OnLoad = function (strCUSENO) {
+       //  btn_Search_OnClick_HTO_CM0110_HTO(strCUSENO);
+    }
+
+    // Grid Init
+    var HTO_CM0110_grd_Init = function (e) {
+        HTO_CM0110_grd = e.component;
+    }
+
+    var btn_Search_OnClick_HTO_CM0110_HTO = function (strCUSENO) {
+        var frmData = CreateHeaderElement("divHTO_CM0110_HTO");
+        var objData = frmData.serialize();
+        objData = objData + "&conCUSENO=" + strCUSENO + "&";
+        CUSENO = strCUSENO;
+        
+        $.ajax({
+            type: 'POST',
+            url: '/HTO_CM0110/Get',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //데이터 로드
+
+                    LoadDataSource(HTO_CM0110_grd, result.WJW_HTO_CM0110_GRID);
+
+                    // 변수 초기화
+                    strItemCD = "";
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+  
+   
+</script>

@@ -1,0 +1,474 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : EVS_AD0040
+    //  FORM NAME  : 신용카드 관리
+    //  CREATOR    : 진성호
+    //  CREATED    : 2022.04.04
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_DTO.Entities.Common
+@using WJW_EVS.Entities
+@using WJW_EVS.DTO.AD
+@using WJW_EVS
+
+@model EVS_AD0040
+
+@{
+    ODIM oODIM = new ODIM();
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.ODIM != null) oODIM = Model.AUTH.ODIM;
+    }
+
+    OADM oOADM = new OADM();
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.OADM != null) oOADM = Model.AUTH.OADM;
+    }
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+<div id="divEVS_AD0040">
+    <!-- Content Header (Page header) -->
+    <div class="dashboard-card mb-2 p-2 py-md-2">
+        <div class="row gy-1 gx-4 align-items-end">
+            <div class="col-12 col-md-4">
+                <div class="row g-1 g-md-2 align-items-center">
+                    <div class="col-auto" style="min-width: 120px;">
+                        <label for="searchSystem" class="form-label mb-0 small text-muted d-block text-start" data-lang="LBL_00230"
+                               style="width: 100%;">공급업체</label>
+                    </div>
+                    <div class="col d-flex gap-1">
+                        @(Html.DevExtreme().TextBoxFor(m => m.conCARDCD)
+						.ID("EVS_AD0040_txtConCARDCD")
+						.ShowClearButton(false)
+						.MaxLength(100)
+						.Width("40%")
+						.OnValueChanged("function(e) { OnTextChanged_EVS_AD0040('CM0010','EVS_AD0040_txtConCARDCD' ); }")
+						.Buttons(buttons =>
+						{
+							buttons.Add()
+							.Name("EVS_AD0040_btnConPopUpCARDCD")
+							.Location(TextEditorButtonLocation.After)
+							.Widget(w => w.Button()
+							.Type(ButtonType.Normal)
+							.Icon("search")
+							.OnClick("function(e) { OnShowPopUp_EVS_AD0040('CM0010','EVS_AD0040_txtConCARDCD' ); }")
+							);
+						})
+						)
+                        @(Html.DevExtreme().TextBoxFor(m => m.conCARDNM)
+						.ID("EVS_AD0040_txtConCARDNM")
+						.ShowClearButton(false)
+						.MaxLength(100)
+						.Width("60%")
+						.Disabled(true)
+						)
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="row g-1 g-md-2 align-items-center">
+                    <div class="col-auto" style="min-width: 120px;">
+                        <label for="searchSystem" class="form-label mb-0 small text-muted d-block text-start" data-lang="LBL_00229"
+                               style="width: 100%;">소유자</label>
+                    </div>
+                    <div class="col d-flex gap-1">
+                        @(Html.DevExtreme().TextBoxFor(m => m.conEMPNO)
+						.ID("EVS_AD0040_txtConEMPNO")
+						.ShowClearButton(false)
+						.MaxLength(100)
+						.Width("40%")
+						.OnValueChanged("function(e) { OnTextChanged_EVS_AD0040('CM0070','EVS_AD0040_txtConEMPNO' ); }")
+						.Buttons(buttons =>
+						{
+							buttons.Add()
+							.Name("EVS_AD0040_btnConPopUpEMPNO")
+							.Location(TextEditorButtonLocation.After)
+
+							.Widget(w => w.Button()
+							.Type(ButtonType.Normal)
+							.Icon("search")
+							.OnClick("function(e) { OnShowPopUp_EVS_AD0040('CM0070','EVS_AD0040_txtConEMPNO' ); }")
+							);
+						})
+						)
+                        @(Html.DevExtreme().TextBoxFor(m => m.conEMPNM)
+						.ID("EVS_AD0040_txtConEMPNM")
+						.ShowClearButton(false)
+						.MaxLength(100)
+						.Width("60%")
+						.Disabled(true)
+						)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="dashboard-card p-0 m-0">
+        @(Html.DevExtreme().DataGrid<WJS_EVS_AD0040_GRID>()
+		.ID("EVS_AD0040_grd")
+		.DataSource(Model.WJS_EVS_AD0040_GRID, new[] { "ROWNB", "CODE", "CARDNO" })
+		.KeyExpr(new[] { "ROWNB", "CODE", "CARDNO" })
+
+		.ShowBorders(true)
+		.RepaintChangesOnly(true)
+		.FocusedRowEnabled(true)
+		.RowAlternationEnabled(true)
+		.HoverStateEnabled(true)
+		.ColumnAutoWidth(true)
+		.AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget)
+
+		.Paging(paging => paging.PageSize(20))
+		.Pager(pager =>
+		{
+			pager.ShowPageSizeSelector(true);
+			pager.AllowedPageSizes(new[] { 5, 10, 15, 20 });
+			pager.ShowInfo(true);
+			pager.ShowNavigationButtons(true);
+		})
+		.FilterRow(filterRow => filterRow
+		.Visible(true)
+		.ApplyFilter(GridApplyFilterMode.Auto)
+		)
+
+		.Columns(columns =>
+		{
+			columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+			{
+				btn.Add().Name(GridColumnButtonName.Edit).Visible(true).Icon("edit").OnClick("function(e) { ShowDetail(e.row.data.CODE); }");
+			});
+			columns.AddFor(m => m.ROWNB)
+			.Caption("#")
+			.Width(40)
+			.AllowFiltering(false);
+			columns.AddFor(m => m.CODE).Visible(false);
+			columns.AddFor(m => m.CARDNO)
+			.Caption(new JS("setDxCaption('LBL_00231')"))   // 카드번호
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+			.Width(300)
+			.CellTemplate(@<text><a href="#" onclick="EVS_AD0040_ShowDetail('<%- data.CODE %>');"><%= data.CARDNO %></a></text>);
+			columns.AddFor(m => m.CARDTP).Visible(false);
+			columns.AddFor(m => m.CARDTPN)
+			.Caption(new JS("setDxCaption('LBL_00232')"))   // 카드유형
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT))
+			.Width(200)
+			.Visible(false);
+			columns.AddFor(m => m.VALIDDT)
+			.Caption(new JS("setDxCaption('LBL_00233')"))   // 유효기간
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_DATE))
+			.Width(200);
+			columns.AddFor(m => m.USEYN)
+			.Caption(new JS("setDxCaption('LBL_00014')"))   // 사용여부
+			.Width(120);
+
+			columns.Add().Caption(new JS("setDxCaption('LBL_00229')"))  // 소유자
+			.Columns(subcol1 =>
+			{
+				subcol1.AddFor(m => m.EMPNO)
+			.Caption(new JS("setDxCaption('LBL_00235')"))   // 사번
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+			.Width(200);
+				subcol1.AddFor(m => m.USER)
+			.Caption(new JS("setDxCaption('LBL_00082')"))   // 성명
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+			.Width(200);
+			})
+			.Width(400);
+			columns.Add().Caption(new JS("setDxCaption('LBL_00230')"))  // 공급업체
+			.Columns(subcol2 =>
+			{
+				subcol2.AddFor(m => m.CARDCD)
+			.Caption(new JS("setDxCaption('LBL_00075')"))   // 코드
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+			.Width(200);
+				subcol2.AddFor(m => m.CARDNM)
+			.Caption(new JS("setDxCaption('LBL_00149')"))   // 이름
+			.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+			.Width(260);
+			})
+			.Width(460);
+			columns.Add();
+		})
+		.OnInitialized("function(e) { EVS_AD0040_grd_Init(e); }")
+		.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+		.OnRowDblClick("function(e) { EVS_AD0040_grd_RowDblClick(e); }")
+		)
+    </div>
+
+</div>
+
+<!-- 팝업 상세화면 -->
+<div class="modal fade" id="EVS_AD0041_Modal" tabindex="-1"
+     aria-labelledby="ModalLabel" aria-hidden="true" data-bs-backdrop="static"
+     data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div id="divEVS_AD0041Modal" class="modal-content">
+            @{
+                await Html.RenderPartialAsync("~/Views/EVS_AD/EVS_AD0041.cshtml", new EVS_AD0041());
+            }
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+	// 그리드 인스턴스
+	var EVS_AD0040_grd;
+
+	window.onload = function () {
+		EVS_AD0040_OnLoad();
+	}
+
+	var EVS_AD0040_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+
+        EVS_AD0040_AdjustSize();
+	}
+
+    var EVS_AD0040_AdjustSize = function () {
+        var reHeight = getPageHeight("pageBody", "-2", "");
+
+        if (reHeight > 0) {
+            EVS_AD0040_grd.option("height", reHeight + 12);
+        }
+	}
+
+	// 신규버튼 클릭
+	var btn_New_OnClick_EVS_AD0040 = function () {
+		// 상세화면 Open
+		EVS_AD0040_ShowDetail("");
+	}
+
+	// 조회버튼 클릭
+	var btn_Search_OnClick_EVS_AD0040 = function () {
+		//삭제할 헤더 Model 객체 생성
+		var frmData = CreateHeaderElement("divEVS_AD0040");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/EVS_AD0040/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(EVS_AD0040_grd, result.WJS_EVS_AD0040_GRID);
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//Grid Init
+	var EVS_AD0040_grd_Init = function (e) {
+		EVS_AD0040_grd = e.component;
+	}
+
+	//그리드 Row 더블클릭
+	var EVS_AD0040_grd_RowDblClick = function (e) {
+		//상세화면 Open
+		EVS_AD0040_ShowDetail(e.data.CODE);
+	}
+
+	//상세화면 Open
+	var EVS_AD0040_ShowDetail = function (strCODE) {
+		if (isEmpty(strCODE)) strCODE = "";
+
+		var objData = new Object();
+		objData.QRYTP = "R"
+		objData.LANG = gLangCode;
+		objData.conCODE = strCODE;
+
+		$.ajax({
+			url: '/EVS_AD0041/Get',
+			cache: false,
+			async: true,
+			type: "POST",
+			contentType: "application/json; charset=utf-8",
+			data: JSON.stringify(objData),
+			error: function (html) {
+				alert(html);
+			},
+			success: function (data) {
+				$("#EVS_AD0041_Modal").modal("show");
+
+				$("#divEVS_AD0041").html(data); //replace our form content
+
+				EVS_AD0040_ShowDetailModal();
+
+				if (typeof (EVS_AD0041_OnLoad) == 'function') {
+					EVS_AD0041_OnLoad();
+				}
+			}
+		});
+	}
+
+	// 모달 초기화 함수 (공통 유틸리티 사용)
+	function EVS_AD0040_ShowDetailModal() {
+	  PageUtils.initModal({
+		modalId: 'EVS_AD0041_Modal',
+		buttonSelector: '[data-bs-target="#EVS_AD0041_Modal"]',
+		titleId: 'title_EVS_AD0041',
+		titleText: '신용카드 관리 등록',
+		onShow: function (modal) {
+
+		},
+		onShown: function (modal) {
+		  setTimeout(() => {
+
+		  }, 100);
+		},
+		onHidden: function (modal) {
+
+		}
+	  });
+	}
+
+	//모달창 Hide
+	$("#EVS_AD0041_Modal").on('hide.bs.modal', function () {
+		btn_Search_OnClick_EVS_AD0040();
+	});
+
+	var OnShowPopUp_EVS_AD0040 = function (popType, strCodeCtrlName) {
+
+		var strCode = getEditorValue(strCodeCtrlName);
+		var objData = new Object();
+		objData.LANG = gLangCode;
+		objData.pCodeCtrlName = strCodeCtrlName;
+		objData.pReturnMethod = "OnShowPopUp_EVS_AD0040_ButtonClick_Result";
+
+		if (popType == "CM0010") {
+			objData.conCARDCD = strCode;
+			objData.conCARDTP = "S";
+
+			ShowPopUp_CM0010(objData);
+		}
+		else if (popType == "CM0070") {
+			objData.conEMPCD = strCode;
+			objData.conWKSTATE = "Y";
+
+			ShowPopUp_CM0070(objData);
+		}
+	}
+
+	var OnTextChanged_EVS_AD0040 = function (popType, strCodeCtrlName) {
+		var strCode = getEditorValue(strCodeCtrlName);
+		var objData = new Object();
+		objData.LANG = gLangCode;
+
+		if (strCodeCtrlName == "EVS_AD0040_txtConCARDCD") {
+			if (strCode == "") {
+				setEditorValue("EVS_AD0040_txtConCARDNM", "");
+			}
+			else {
+				objData.conCARDCD = strCode;
+				objData.conCARDTP = "S";
+
+				$.ajax({
+					url: '/WJW_CM0010/GetJson',
+					cache: false,
+					async: true,
+					type: "POST",
+					contentType: "application/json; charset=utf-8",
+					data: JSON.stringify(objData),
+					beforeSend: function () {
+						gLoadPanelInstance().show();
+					},
+					success: function (result) {
+						if (!isEmpty(result.ResponseCode)) {
+							//에러메세지
+							ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+						}
+						else {
+							if (result.ROWCNT == 1) {
+								var data = result.POPUP_RESULT_LIST[0];
+
+								setEditorValue("EVS_AD0040_txtConCARDCD", data.CARDCD);
+								setEditorValue("EVS_AD0040_txtConCARDNM", data.CARDNM);
+							}
+							else {
+								OnShowPopUp_EVS_AD0040("CM0010", "EVS_AD0040_txtConCARDCD");
+							}
+						}
+					},
+					complete: function () {
+						gLoadPanelInstance().hide();
+					}
+				});
+			}
+		}
+		else if (strCodeCtrlName == "EVS_AD0040_txtConEMPNO") {
+			if (strCode == "") {
+				setEditorValue("EVS_AD0040_txtConEMPNM", "");
+			}
+			else {
+				objData.conEMPCD = strCode;
+				objData.conWKSTATE = "%";
+
+				$.ajax({
+					url: '/WJW_CM0070/GetJson',
+					cache: false,
+					async: true,
+					type: "POST",
+					contentType: "application/json; charset=utf-8",
+					data: JSON.stringify(objData),
+					beforeSend: function () {
+						gLoadPanelInstance().show();
+					},
+					success: function (result) {
+						if (!isEmpty(result.ResponseCode)) {
+							//에러메세지
+							ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+						}
+						else {
+							if (result.ROWCNT == 1) {
+								var data = result.POPUP_RESULT_LIST[0];
+
+								setEditorValue("EVS_AD0040_txtConEMPNO", data.EMPCD);
+								setEditorValue("EVS_AD0040_txtConEMPNM", data.EMPNM);
+							}
+							else {
+								OnShowPopUp_EVS_AD0030("CM0070", "EVS_AD0040_txtConEMPNO");
+							}
+						}
+					},
+					complete: function () {
+						gLoadPanelInstance().hide();
+					}
+				});
+			}
+		}
+	}
+
+	var OnShowPopUp_EVS_AD0040_ButtonClick_Result = function (strCodeCtrlName, data, strCodeColumn, intCodeRow) {
+		if (strCodeCtrlName == "EVS_AD0040_txtConCARDCD") {
+			setEditorValue("EVS_AD0040_txtConCARDCD", data.CARDCD);
+			setEditorValue("EVS_AD0040_txtConCARDNM", data.CARDNM);
+		}
+		else if (strCodeCtrlName == "EVS_AD0040_txtConEMPNO") {
+			setEditorValue("EVS_AD0040_txtConEMPNO", data.EMPCD);
+			setEditorValue("EVS_AD0040_txtConEMPNM", data.EMPNM);
+		}
+	}
+
+</script>

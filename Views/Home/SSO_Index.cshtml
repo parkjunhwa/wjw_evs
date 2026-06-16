@@ -1,0 +1,20 @@
+﻿@using WJW_DTO
+
+@model AuthResult
+
+@{
+    Layout = "";
+
+    var UserId = "";
+
+    if (Model != null) UserId = Model.USERID ?? "";
+
+    if (string.IsNullOrEmpty(UserId))
+    {
+        Context.Response.Redirect("/Account/Login");
+    }
+    else
+    {
+        Context.Response.Redirect("/Account/CompanyChange");
+    }
+}

@@ -1,0 +1,556 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : EVS_FI0023
+    //  FORM NAME  : 전자세금계산서 계산서링크뷰
+    //  CREATOR    : 최양규
+    //  CREATED    : 2022.12.09
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.DTO.FI
+@using WJW_EVS.Entities
+@using WJW_EVS
+
+@model EVS_FI0023
+@{
+
+	List<WJS_EVS_APINFO_L> oITEMList = new List<WJS_EVS_APINFO_L>();
+
+	int numRow = 0;
+	bool isZero =(Utils.ToString(Model.ISSU_TITLE) == "전자계산서")? true: false;
+
+	if (Model.ITEMLIST != null)
+	{
+		numRow = Model.ITEMLIST.Count;
+
+		if (Model.ITEMLIST != null) oITEMList = Model.ITEMLIST;
+	}
+
+	string strResponseCode = Model.ResponseCode ?? string.Empty;
+	string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div class="modal-body" id="divEVS_FI0023">
+	<!-- 거래처 정보 입력 폼 -->
+	<div class="dashboard-card mb-2 p-2 py-md-2">
+		<div class="txbl_wrap">
+			<!-- title/승인번호 -->
+			<div class="txbl_trans1">
+				<table class="title_tb" summary="전자세금계산서 승인번호" cellspacing="0" cellpadding="0">
+					<colgroup>
+						<col style="width:50%;">
+						<col style="width:100px;">
+						<col>
+					</colgroup>
+					<tbody>
+						<tr>
+							<th class="t_center"><div id="TITLE">@Model.ISSU_TITLE</div></th>
+							<td class="bg t_center"><div id="ISSU_ID_COL">승인번호</div></td>
+							<td class="bg t_center"><div id="ISSU_ID">@Model.ISSU_ID</div></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<!-- //title/승인번호 -->
+			<!-- 공급자/공급받는자 -->
+			<table class="txbl_tb_layout" summary="" cellspacing="0" cellpadding="0">
+				<tbody>
+					<tr>
+						<!-- 2017-07-18 -->
+						<td class="v_top">
+							<table class="txbl_trans2" summary="공급자 공급받는자" cellspacing="0" cellpadding="0">
+								<colgroup>
+									<col style="width:3%;">
+									<col style="width:8%;">
+									<col style="width:11%;">
+									<col style="width:8%;">
+									<col style="width:8%;">
+									<col>
+									<col style="width:3%;">
+									<col style="width:8%;">
+									<col style="width:11%;">
+									<col style="width:8%;">
+									<col style="width:8%;">
+									<col>
+								</colgroup>
+								<tbody>
+									<tr>
+										<th class="bg_r2" rowspan="6">
+											<div>공<br>급<br>자</div>
+										</th>
+										<th class="bg_r">
+											<div>등록<br>번호</div>
+										</th>
+										<td class="bg_r" colspan="2">
+											<div class="b_no" id="SELR_CORP_NO">@Model.SELR_CORP_NO</div>
+										</td>
+										<th class="bg_r">
+											<div>종사업장<br>번호</div>
+										</th>
+										<td class="bg_r">
+											<div id="SELR_CODE"></div>@Model.SELR_CODE
+										</td>
+										<th class="bg" rowspan="6">
+											<div>공<br>급<br>받<br>는<br>자</div>
+										</th>
+										<th>
+											<div>등록<br>번호</div>
+										</th>
+										<td colspan="2">
+											<div class="b_no" id="BUYR_CORP_NO">@Model.BUYR_CORP_NO</div>
+										</td>
+										<th>
+											<div>종사업장<br>번호</div>
+										</th>
+										<td>
+											<div id="BUYR_CODE">@Model.BUYR_CODE</div>
+										</td>
+									</tr>
+									<tr>
+										<th class="bg_r">
+											<div>상호<br>(법인명)</div>
+										</th>
+										<td class="bg_r" colspan="2" style="word-wrap:break-word;">
+											<div id="SELR_CORP_NM">@Model.SELR_CORP_NM</div>
+										</td>
+										<th class="bg_r">
+											<div>성명</div>
+										</th>
+										<td class="bg_r">
+											<div id="SELR_CEO">@Model.SELR_CEO</div>
+										</td>
+										<th>
+											<div>상호<br>(법인명)</div>
+										</th>
+										<td colspan="2" style="word-wrap:break-word;">
+											<div id="BUYR_CORP_NM">@Model.BUYR_CORP_NM</div>
+										</td>
+										<th>
+											<div>성명</div>
+										</th>
+										<td>
+											<div id="BUYR_CEO">@Model.BUYR_CEO</div>
+										</td>
+									</tr>
+									<tr>
+										<th class="bg_r">
+											<div>사업장<br>주소</div>
+										</th>
+										<td class="bg_r" colspan="4">
+											<div id="SELR_ADDR">@Model.SELR_ADDR</div>
+										</td>
+										<th>
+											<div>사업장<br>주소</div>
+										</th>
+										<td colspan="4">
+											<div id="BUYR_ADDR">@Model.BUYR_ADDR</div>
+										</td>
+									</tr>
+									<tr>
+										<th class="bg_r">
+											<div>업태</div>
+										</th>
+										<td class="bg_r">
+											<div id="SELR_BUSS_CONS">@Model.SELR_BUSS_CONS</div>
+										</td>
+										<th class="bg_r">
+											<div>종목</div>
+										</th>
+										<td colspan="2" class="bg_r">
+											<div id="SELR_BUSS_TYPE">@Model.SELR_BUSS_TYPE</div>
+										</td>
+										<th>
+											<div>업태</div>
+										</th>
+										<td>
+											<div id="BUYR_BUSS_CONS">@Model.BUYR_BUSS_CONS</div>
+										</td>
+										<th>
+											<div>종목</div>
+										</th>
+										<td colspan="2">
+											<div id="BUYR_BUSS_TYPE">@Model.BUYR_BUSS_TYPE</div>
+										</td>
+									</tr>
+									<tr>
+										<th class="bg_r" style="height:50px;" rowspan="2">
+											<div>이메일</div>
+										</th>
+										<td class="bg_r" colspan="4" rowspan="2">
+											<div id="SELR_CHRG_EMAIL">@Model.SELR_CHRG_EMAIL</div>
+										</td>
+										<th>
+											<div>이메일</div>
+										</th>
+										<td colspan="4">
+											<div id="BUYR_CHRG_EMAIL1">@Model.BUYR_CHRG_EMAIL1</div>
+										</td>
+									</tr>
+									<tr>
+										<th>
+											<div>이메일</div>
+										</th>
+										<td colspan="4">
+											<div id="BUYR_CHRG_EMAIL2">@Model.BUYR_CHRG_EMAIL2</div>
+										</td>
+									</tr>
+									<!-- 2017-07-20 -->
+									<tr class="last">
+										<td class="bg_r" colspan="6"><div></div></td>
+										<td colspan="6"><div></div></td>
+									</tr>
+									<!--// 2017-07-20 -->
+								</tbody>
+							</table>
+						</td>
+						<!-- //2017-07-18 -->
+					</tr>
+				</tbody>
+			</table>
+			<!-- //공급자/공급받는자 -->
+			<!-- 작성일자/공급가액/세액/수정사유 -->
+			<div class="txbl_trans1">
+				<table summary="공급가액" cellspacing="0" cellpadding="0" style="border-top:0;">
+					@if (isZero)
+					{
+						<tr>
+							<th class="t_center" width="16%">
+								<div>작성일자</div>
+							</th>
+							<th class="t_center" width="17%">
+								<div>공급가액</div>
+							</th>
+							<th class="t_center">
+								<div>수정사유</div>
+							</th>
+						</tr>
+						<tr>
+							<td class="t_center">
+								<div id="REGS_DATE">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.REGS_DATE
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="CHRG_AMT">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.CHRG_AMT
+								</div>
+							</td>
+							<td class="t_left">
+								<div id="MODY_WHY">@Model.MODY_WHY</div>
+							</td>
+						</tr>
+						<tr>
+							<th class="t_center">
+								<div>비고</div>
+							</th>
+							<td colspan="2" class="t_left">
+								<div id="RMRK1">@Model.RMRK1</div>
+							</td>
+						</tr>
+					}
+					else
+					{
+						<tr>
+							<th class="t_center" width="16%">
+								<div>작성일자</div>
+							</th>
+							<th class="t_center" width="17%">
+								<div>공급가액</div>
+							</th>
+							<th class="t_center" width="17%">
+								<div>세액</div>
+							</th>
+							<th class="t_center">
+								<div>수정사유</div>
+							</th>
+						</tr>
+						<tr>
+							<td class="t_center">
+								<div id="REGS_DATE">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.REGS_DATE
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="CHRG_AMT">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.CHRG_AMT
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="TAX_AMT">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.TAX_AMT
+								</div>
+							</td>
+							<td class="t_left">
+								<div id="MODY_WHY">@Model.MODY_WHY</div>
+							</td>
+						</tr>
+						<tr>
+							<th class="t_center">
+								<div>비고</div>
+							</th>
+							<td colspan="3" class="t_left">
+								<div id="RMRK1">@Model.RMRK1</div>
+							</td>
+						</tr>
+					}
+				</table>
+			</div>
+			<!-- //작성일자/공급가액/세액/수정사유 -->
+			<!-- 월일/품목/규격/수량.. -->
+			<div class="txbl_trans1">
+				@if (isZero)
+				{
+					<table summary="품목" cellspacing="0" cellpadding="0">
+						<colgroup>
+							<col span="2" style="width:30px;">
+							<col>
+							<col style="width:15%;">
+							<col style="width:46px;">
+							<col span="2" style="width:15%;">
+							<col style="width:10%;">
+						</colgroup>
+						<tbody id="itemRec">
+							<tr class="top">
+								<th class="t_center">
+									<div>월</div>
+								</th>
+								<th class="t_center">
+									<div>일</div>
+								</th>
+								<th class="t_center">
+									<div>품목</div>
+								</th>
+								<th class="t_center">
+									<div>규격</div>
+								</th>
+								<th class="t_center">
+									<div>수량</div>
+								</th>
+								<th class="t_center">
+									<div>단가</div>
+								</th>
+								<th class="t_center">
+									<div>공급가액</div>
+								</th>
+								<th class="t_center">
+									<div>비고</div>
+								</th>
+							</tr>
+
+							@foreach (var item in oITEMList)
+							{
+								<tr>
+									<td class="t_center">
+										<div>@item.MM</div>
+									</td>
+									<td class="t_center">
+										<div>@item.DD</div>
+									</td>
+									<td class="t_center" style="word-wrap:break-word;">
+										<div>@item.ITEM_NM</div>
+									</td>
+									<td class="t_left" style="word-wrap:break-word;">
+										<div>@item.ITEM_DESP</div>
+									</td>
+									<td class="t_right">
+										@* TO-DO DevExtreme Component 사용 *@
+										<div>@item.ITEM_QUNT</div>
+									</td>
+									<td class="t_right">
+										<div>
+											@* TO-DO DevExtreme Component 사용 *@
+											@item.UNIT_PRCE
+										</div>
+									</td>
+									<td class="t_right">
+										<div>
+											@* TO-DO DevExtreme Component 사용 *@
+											@item.ITEM_AMT
+										</div>
+									</td>
+									<td class="t_center" style="word-wrap:break-word;">
+										<div></div>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				}
+				else
+				{
+					<table summary="품목" cellspacing="0" cellpadding="0">
+						<colgroup>
+							<col span="2" style="width:30px;">
+							<col>
+							<col span="2" style="width:46px;">
+							<col span="3" style="width:15%;">
+							<col style="width:10%;">
+						</colgroup>
+						<tbody id="itemRec">
+							<tr class="top">
+								<th class="t_center">
+									<div>월</div>
+								</th>
+								<th class="t_center">
+									<div>일</div>
+								</th>
+								<th class="t_center">
+									<div>품목</div>
+								</th>
+								<th class="t_center">
+									<div>규격</div>
+								</th>
+								<th class="t_center">
+									<div>수량</div>
+								</th>
+								<th class="t_center">
+									<div>단가</div>
+								</th>
+								<th class="t_center">
+									<div>공급가액</div>
+								</th>
+								<th class="t_center">
+									<div>세액</div>
+								</th>
+								<th class="t_center">
+									<div>비고</div>
+								</th>
+							</tr>
+
+							@foreach (var item in oITEMList)
+							{
+								<tr>
+									<td class="t_center">
+										<div>@item.MM</div>
+									</td>
+									<td class="t_center">
+										<div>@item.DD</div>
+									</td>
+									<td class="t_center" style="word-wrap:break-word;">
+										<div>@item.ITEM_NM</div>
+									</td>
+									<td class="t_left" style="word-wrap:break-word;">
+										<div>@item.ITEM_DESP</div>
+									</td>
+									<td class="t_right">
+										@* TO-DO DevExtreme Component 사용 *@
+										<div>@item.ITEM_QUNT</div>
+									</td>
+									<td class="t_right">
+										<div>
+											@* TO-DO DevExtreme Component 사용 *@
+											@item.UNIT_PRCE
+										</div>
+									</td>
+									<td class="t_right">
+										<div>
+											@* TO-DO DevExtreme Component 사용 *@
+											@item.ITEM_AMT
+										</div>
+									</td>
+									<td class="t_right">
+										<div>
+											@* TO-DO DevExtreme Component 사용 *@
+											@item.ITEM_TAX
+										</div>
+									</td>
+									<td class="t_center" style="word-wrap:break-word;">
+										<div></div>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				}
+			</div>
+			<!-- //월일/품목/규격/수량.. -->
+			<!-- 합계금액/현금/수표.. -->
+			<div class="txbl_trans1">
+				<table summary="합계금액" cellspacing="0" cellpadding="0" style="border-top:1px solid #555;">
+					<colgroup>
+						<col span="5" style="width:13%;">
+						<col>
+					</colgroup>
+					<tbody>
+						<tr>
+							<th class="t_center">
+								<div>합계금액</div>
+							</th>
+							<th class="t_center">
+								<div>현금</div>
+							</th>
+							<th class="t_center">
+								<div>수표</div>
+							</th>
+							<th class="t_center">
+								<div>어음</div>
+							</th>
+							<th class="t_center">
+								<div>외상미수금</div>
+							</th>
+							<td rowspan="2" class="t_center">
+								<div><strong><span>이 금액을</span>&nbsp;&nbsp;&nbsp;(<span class="space40 t_center" id="POPS_CODE">@Model.POPS_CODE</span>)&nbsp;&nbsp;<span>함</span></strong></div>
+							</td>
+						</tr>
+						<tr>
+							<td class="t_right">
+								<div id="TOTL_AMT">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.TOTL_AMT
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="PAMT_AMT1">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.PAMT_AMT1
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="PAMT_AMT2">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.PAMT_AMT2
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="PAMT_AMT3">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.PAMT_AMT3
+								</div>
+							</td>
+							<td class="t_right">
+								<div id="PAMT_AMT4">
+									@* TO-DO DevExtreme Component 사용 *@
+									@Model.PAMT_AMT4
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<!-- //합계금액/현금/수표.. -->
+		</div>
+		<!-- //전자세금계산서 -->
+	</div>
+</div>
+
+<script type="text/javascript">
+
+	var strRetMethod = "@Model.pReturnMethod";
+
+	window.onload = function () {
+		EVS_FI0023_OnLoad();
+	}
+
+	var EVS_FI0023_OnLoad = function () {
+
+	}
+
+</script>

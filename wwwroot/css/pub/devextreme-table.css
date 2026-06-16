@@ -1,0 +1,1117 @@
+@charset "UTF-8";
+
+/* ========================================
+   DevExtreme DataGrid 커스텀 스타일 - 정리본
+   Primary 컬러 변수 적용 및 라이트/다크 테마 지원
+   ======================================== */
+
+/* 공통 오버라이드 */
+.dx-popup-bottom.dx-toolbar {
+  padding: 4px !important;
+}
+
+.dx-popup-bottom .dx-button {
+  min-width: none !important;
+}
+
+/* Prevent automatic line break in table head or body cells */
+.dx-datagrid-headers .dx-header-row .dx-datagrid-text-content,
+.dx-datagrid .dx-row>td,
+.dx-datagrid .dx-row>tr>td {
+  white-space: nowrap !important;
+  text-overflow: ellipsis;
+}
+
+.dx-checkbox-checked .dx-checkbox-icon::before,
+.dx-checkbox-indeterminate .dx-checkbox-icon::before,
+.dx-datagrid-checkbox-size.dx-checkbox-indeterminate .dx-checkbox-icon::before {
+  color: #fff;
+}
+
+.dx-datagrid-checkbox-size.dx-checkbox-indeterminate .dx-checkbox-icon::before {
+  background-color: #fff;
+}
+
+.dx-datagrid-total-footer:focus-within {
+  outline: rgba(255, 255, 255, 0.1) solid 2px !important;
+  outline-offset: -2px !important;
+}
+
+.dx-datagrid>.dx-datagrid-headers,
+.dx-datagrid>.dx-datagrid-rowsview,
+.dx-datagrid>.dx-datagrid-total-footer {
+  background-color: inherit !important;
+}
+
+.dx-button-mode-contained {
+  background-color: inherit !important;
+}
+
+.dx-calendar {
+  background: inherit !important;
+}
+
+.dx-popup-wrapper>.dx-overlay-content {
+  background: #fff !important;
+}
+
+.dark .dx-popup-wrapper>.dx-overlay-content {
+  background: #1f2937 !important;
+}
+
+.dx-widget.dx-button:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.dark .dx-widget.dx-button:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dx-datagrid-borders>.dx-datagrid-headers,
+.dx-datagrid-borders>.dx-datagrid-rowsview,
+.dx-datagrid-borders>.dx-datagrid-total-footer {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+
+.dx-datagrid-borders .dx-datagrid-rowsview,
+.dx-datagrid-headers+.dx-datagrid-rowsview,
+.dx-datagrid-rowsview.dx-datagrid-after-headers,
+.dx-datagrid-borders>.dx-datagrid-filter-panel {
+  border-top: 0 !important;
+}
+
+.dx-treelist-container .dx-treelist-header-panel .dx-toolbar {
+  padding: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.dx-datagrid-pager,
+.dx-datagrid-pager.dx-pager,
+.dx-widget.dx-datagrid-pager.dx-pager {
+  padding: 8px !important;
+}
+
+.dx-treelist .dx-link {
+  color: inherit !important;
+}
+
+.dx-treelist .dx-row-alt>td,
+.dx-treelist .dx-row-alt>tr>td,
+.dx-treelist .dx-treelist-sticky-column,
+.dx-treelist .dx-treelist-sticky-column-left,
+.dx-treelist .dx-treelist-sticky-column-right {
+  background-color: inherit !important;
+}
+
+/* 라이트 모드 */
+.dx-swatch-light,
+body.dx-swatch-light,
+html.dx-swatch-light {
+  --dx-swatch-background-color: #fff;
+  --dx-swatch-text-color: #4b5563;
+  --dx-swatch-border-color: #f3f4f6;
+  --dxgrid-fixed-boundary-color: #d1d5db;
+  --dxgrid-fixed-boundary-width: 2px;
+}
+
+.dx-widget,
+.dx-swatch-light .dx-widget {
+  color: #6b7280 !important;
+}
+
+.dx-datagrid,
+.dx-datagrid.dx-widget,
+.dx-swatch-light .dx-datagrid,
+.dx-swatch-light .dx-datagrid.dx-widget {
+  border-color: #f3f4f6 !important;
+  background-color: #fff !important;
+  color: #4b5563 !important;
+  overflow-x: auto !important;
+}
+
+/* max-width 해제 */
+.dx-datagrid[style*="max-width"],
+.custom-datagrid-container[style*="max-width"],
+#customTable[style*="max-width"] {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* 헤더 */
+.dx-datagrid-headers,
+.dx-swatch-light .dx-datagrid-headers {
+  background-color: #fff !important;
+  border-bottom-color: #f3f4f6 !important;
+}
+
+.dx-header-row,
+.dx-swatch-light .dx-header-row {
+  background-color: #fff !important;
+  border-bottom-color: #f3f4f6 !important;
+}
+
+/* 헤더 및 데이터 셀 경계선 */
+.dx-datagrid-table thead th,
+.dx-header-row .dx-datagrid-cell {
+  border-right: 1px solid #f3f4f6 !important;
+}
+
+/* 마지막 열 border 제거 — 스크롤 영역만 (좌측 fixed 패널 제외) */
+.dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-datagrid-table thead th:last-child,
+.dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-header-row .dx-datagrid-cell:last-child {
+  border-right: none !important;
+}
+
+.dx-row .dx-datagrid-cell,
+.dx-datagrid-table tbody td {
+  border-right: 1px solid #f3f4f6 !important;
+}
+
+.dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-row .dx-datagrid-cell:last-child,
+.dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-datagrid-table tbody td:last-child {
+  border-right: none !important;
+}
+
+/* 좌측 fixed 패널 오른쪽 경계 (진한 선) */
+.dx-datagrid-content-fixed .dx-datagrid-table thead th:last-child,
+.dx-datagrid-content-fixed .dx-header-row .dx-datagrid-cell:last-child,
+.dx-datagrid-content-fixed .dx-row .dx-datagrid-cell:last-child,
+.dx-datagrid-content-fixed .dx-datagrid-table tbody td:last-child {
+  border-right: var(--dxgrid-fixed-boundary-width) solid var(--dxgrid-fixed-boundary-color) !important;
+}
+
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>td:not(.dx-focused),
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>tr>td:not(.dx-focused) {
+  background-color: var(--color-primary-50) !important;
+}
+
+/* 머리말 hover */
+.dx-header-row .dx-datagrid-action:hover,
+.dx-header-row .dx-treelist-action:hover {
+  background-color: var(--color-primary-50) !important;
+}
+
+.dx-header-row .dx-datagrid-action:hover .dx-datagrid-text-content,
+.dx-header-row .dx-treelist-action:hover {
+  color: var(--color-primary-600) !important;
+}
+
+/* 행, 셀 */
+.dx-datagrid-rowsview {
+  background-color: #fff !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+.dx-row {
+  background-color: #fff !important;
+  border-bottom-color: #f3f4f6 !important;
+}
+
+.dx-row .dx-datagrid-text-content {
+  color: #4b5563 !important;
+}
+
+.dx-row-alt {
+  background-color: #f9fafb !important;
+}
+
+.dx-row-focused {
+  background-color: var(--color-primary-50) !important;
+}
+
+.dx-row-focused .dx-datagrid-text-content {
+  color: var(--color-primary-900) !important;
+}
+
+.dx-row.dx-row-inserted .dx-datagrid-text-content,
+.dx-row.dx-row-modified .dx-datagrid-text-content {
+  color: var(--color-primary-900) !important;
+}
+
+.dx-datagrid-cell {
+  background-color: transparent !important;
+}
+
+.dx-datagrid-cell .dx-datagrid-text-content {
+  color: inherit !important;
+}
+
+.dx-datagrid-focus-overlay {
+  border-color: var(--color-primary-500) !important;
+  box-shadow: 0 0 0 2px var(--color-primary-200) !important;
+}
+
+/* 체크박스 */
+.dx-checkbox-icon,
+.dx-datagrid .dx-checkbox-icon {
+  background-color: #fff !important;
+  border-color: #e5e7eb !important;
+}
+
+.dx-checkbox-checked .dx-checkbox-icon,
+.dx-datagrid .dx-checkbox-checked .dx-checkbox-icon {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+}
+
+.dx-checkbox-indeterminate .dx-checkbox-icon,
+.dx-datagrid .dx-checkbox-indeterminate .dx-checkbox-icon {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+}
+
+.dx-checkbox:hover .dx-checkbox-icon,
+.dx-datagrid .dx-checkbox:hover .dx-checkbox-icon {
+  border-color: var(--color-primary-500) !important;
+}
+
+/* 주요 버튼 스타일 (라이트, 공통) */
+.dx-button-mode-contained.dx-button-default,
+.dx-datagrid .dx-button-mode-contained.dx-button-default,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default,
+.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default,
+.dx-toolbar-button .dx-button-mode-contained.dx-button-default,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+  color: #fff !important;
+}
+
+.dx-button-mode-contained.dx-button-default:hover,
+.dx-button-mode-contained.dx-button-default.dx-state-hover,
+.dx-datagrid .dx-button-mode-contained.dx-button-default:hover,
+.dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-hover,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default:hover,
+.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default:hover,
+.dx-toolbar-button .dx-button-mode-contained.dx-button-default:hover,
+.dx-toolbar-button .dx-button-mode-contained.dx-button-default.dx-state-hover,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default:hover,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default:hover {
+  background-color: var(--color-primary-700) !important;
+  border-color: var(--color-primary-700) !important;
+}
+
+.dx-button-mode-contained.dx-button-default.dx-state-active,
+.dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dx-toolbar-button .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-active,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-active {
+  background-color: var(--color-primary-700) !important;
+  border-color: var(--color-primary-700) !important;
+}
+
+.dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dx-toolbar-button .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-200) !important;
+}
+
+.dx-button-mode-contained.dx-button-default.dx-state-disabled,
+.dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-disabled {
+  background-color: #9ca3af !important;
+  border-color: #9ca3af !important;
+  color: #fff !important;
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* 아웃라인 버튼 */
+.dx-button-mode-outlined.dx-button-default,
+.dx-datagrid .dx-button-mode-outlined.dx-button-default,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default,
+.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default,
+.dx-toolbar-button .dx-button-mode-outlined.dx-button-default,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default {
+  color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+  background-color: transparent !important;
+}
+
+.dx-button-mode-outlined.dx-button-default:hover,
+.dx-datagrid .dx-button-mode-outlined.dx-button-default:hover,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default:hover,
+.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default:hover,
+.dx-toolbar-button .dx-button-mode-outlined.dx-button-default:hover,
+.dx-toolbar-button .dx-button-mode-outlined.dx-button-default.dx-state-hover,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default:hover,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default:hover {
+  background-color: var(--color-primary-600) !important;
+  color: #fff !important;
+  border-color: var(--color-primary-600) !important;
+}
+
+.dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dx-datagrid .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dx-toolbar-button .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-200) !important;
+}
+
+/* 버튼 및 아이콘 레이아웃 */
+.dx-button-content,
+.dx-button .dx-button-content {
+  color: inherit !important;
+  background-color: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.dx-button-mode-contained.dx-button-default .dx-button-content {
+  color: #fff !important;
+}
+
+.dx-button-mode-outlined.dx-button-default .dx-button-content {
+  color: var(--color-primary-600) !important;
+}
+
+.dx-button-mode-outlined.dx-button-default:hover .dx-button-content,
+.dx-button-mode-outlined.dx-button-default.dx-state-hover .dx-button-content {
+  color: #fff !important;
+}
+
+.dx-button-mode-contained .dx-icon {
+  color: var(--color-gray-600) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+}
+
+.dx-button-mode-contained.dx-button-default:hover .dx-icon,
+.dx-button-mode-contained.dx-button-default.dx-state-hover .dx-icon,
+.dx-button-mode-contained.dx-button-default.dx-state-active .dx-icon {
+  color: #fff !important;
+}
+
+.dx-button-mode-contained.dx-button-default.dx-state-disabled .dx-icon {
+  color: #fff !important;
+  opacity: .6 !important;
+}
+
+/* dx-item 선택 상태 */
+.dx-item,
+.dx-item.dx-list-item,
+.dx-item.dx-menu-item {
+  color: #6b7280 !important;
+  background-color: transparent !important;
+}
+
+.dx-item.dx-selection,
+.dx-item.dx-state-selected,
+.dx-item.dx-list-item.dx-state-selected,
+.dx-item.dx-menu-item.dx-state-selected {
+  background-color: var(--color-primary-100) !important;
+  color: var(--color-primary-900) !important;
+}
+
+.dx-item.dx-selection:hover,
+.dx-item.dx-state-selected:hover,
+.dx-item.dx-list-item.dx-state-selected:hover,
+.dx-item.dx-menu-item.dx-state-selected:hover {
+  background-color: var(--color-primary-200) !important;
+}
+
+/* 링크 스타일 */
+.dx-datagrid .dx-link {
+  color: inherit !important;
+}
+
+.dx-datagrid .dx-link:hover,
+.dx-datagrid .dx-link.dx-state-hover {
+  color: var(--color-primary-500) !important;
+}
+
+.dx-datagrid .dx-link:active {
+  color: var(--color-primary-600) !important;
+}
+
+/* 다크 모드 */
+.dx-swatch-dark,
+body.dx-swatch-dark,
+html.dx-swatch-dark {
+  --dx-swatch-background-color: #111827;
+  --dx-swatch-text-color: #d1d5db;
+  --dx-swatch-border-color: #374151;
+  --dxgrid-fixed-boundary-color: #6b7280;
+  --dxgrid-fixed-boundary-width: 2px;
+}
+
+.dark .dx-widget,
+.dx-swatch-dark .dx-widget {
+  color: #d1d5db !important;
+}
+
+.dark .dx-datagrid,
+.dark .dx-datagrid.dx-widget {
+  border-color: #374151 !important;
+  background-color: #111827 !important;
+  color: #d1d5db !important;
+}
+
+.dark .dx-datagrid-headers {
+  background-color: #111827 !important;
+  border-bottom-color: #374151 !important;
+}
+
+.dark .dx-header-row {
+  background-color: #111827 !important;
+  border-bottom-color: #374151 !important;
+}
+
+.dark .dx-header-row .dx-datagrid-text-content {
+  color: #e5e7eb !important;
+}
+
+.dark .dx-datagrid-table thead th,
+.dark .dx-header-row .dx-datagrid-cell {
+  border-right: 1px solid #374151 !important;
+}
+
+.dark .dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-datagrid-table thead th:last-child,
+.dark .dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-header-row .dx-datagrid-cell:last-child {
+  border-right: none !important;
+}
+
+.dark .dx-row .dx-datagrid-cell,
+.dark .dx-datagrid-table tbody td {
+  border-right: 1px solid #374151 !important;
+  border-color: #374151 !important;
+  background-color: inherit !important;
+}
+
+.dark .dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-row .dx-datagrid-cell:last-child,
+.dark .dx-datagrid-content:not(.dx-datagrid-content-fixed) .dx-datagrid-table tbody td:last-child {
+  border-right: none !important;
+}
+
+.dark .dx-datagrid-content-fixed .dx-datagrid-table thead th:last-child,
+.dark .dx-datagrid-content-fixed .dx-header-row .dx-datagrid-cell:last-child,
+.dark .dx-datagrid-content-fixed .dx-row .dx-datagrid-cell:last-child,
+.dark .dx-datagrid-content-fixed .dx-datagrid-table tbody td:last-child {
+  border-right: var(--dxgrid-fixed-boundary-width) solid var(--dxgrid-fixed-boundary-color) !important;
+}
+
+.dark .dx-header-row .dx-datagrid-action:hover,
+.dark .dx-treelist-action .dx-datagrid-action:hover {
+  background-color: var(--color-primary-950) !important;
+}
+
+.dark .dx-header-row .dx-datagrid-action:hover .dx-datagrid-text-content,
+.dark .dx-header-row .dx-treelist-action:hover {
+  color: var(--color-primary-300) !important;
+  background-color: var(--color-primary-950) !important;
+}
+
+.dark .dx-datagrid-rowsview {
+  background-color: #111827 !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+.dark .dx-row {
+  background-color: #111827 !important;
+  border-bottom-color: #374151 !important;
+}
+
+.dark .dx-row .dx-datagrid-text-content {
+  color: #d1d5db !important;
+}
+
+.dark .dx-row-alt {
+  background-color: #1f2937 !important;
+}
+
+.dark .dx-row.dx-row-inserted,
+.dark .dx-row.dx-row-modified {
+  background-color: var(--color-primary-950) !important;
+}
+
+.dark .dx-row.dx-row-inserted .dx-datagrid-text-content,
+.dark .dx-row.dx-row-modified .dx-datagrid-text-content {
+  color: var(--color-primary-200) !important;
+}
+
+.dark .dx-datagrid-cell {
+  background-color: transparent !important;
+}
+
+.dark .dx-datagrid-cell .dx-datagrid-text-content {
+  color: inherit !important;
+}
+
+.dark .dx-datagrid-focus-overlay {
+  border-color: var(--color-primary-400) !important;
+  box-shadow: 0 0 0 2px var(--color-primary-900) !important;
+}
+
+/* 다크 체크박스 */
+.dark .dx-checkbox-icon,
+.dark .dx-datagrid .dx-checkbox-icon {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+}
+
+.dark .dx-checkbox-checked .dx-checkbox-icon,
+.dark .dx-datagrid .dx-checkbox-checked .dx-checkbox-icon {
+  background-color: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dark .dx-checkbox-indeterminate .dx-checkbox-icon,
+.dark .dx-datagrid .dx-checkbox-indeterminate .dx-checkbox-icon {
+  background-color: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dark .dx-checkbox:hover .dx-checkbox-icon,
+.dark .dx-datagrid .dx-checkbox:hover .dx-checkbox-icon {
+  border-color: var(--color-primary-400) !important;
+}
+
+/* 다크 주요 버튼 스타일 */
+.dark .dx-button-mode-contained.dx-button-default,
+.dark .dx-datagrid .dx-button-mode-contained.dx-button-default,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default,
+.dark .dx-toolbar-button .dx-button-mode-contained.dx-button-default,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default {
+  background-color: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+  color: #fff !important;
+}
+
+.dark .dx-button-mode-contained.dx-button-default:hover,
+.dark .dx-button-mode-contained.dx-button-default.dx-state-hover,
+.dark .dx-datagrid .dx-button-mode-contained.dx-button-default:hover,
+.dark .dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-hover,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default:hover,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default:hover,
+.dark .dx-toolbar-button .dx-button-mode-contained.dx-button-default:hover,
+.dark .dx-toolbar-button .dx-button-mode-contained.dx-button-default.dx-state-hover,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default:hover,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default:hover {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+}
+
+.dark .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dark .dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dark .dx-toolbar-button .dx-button-mode-contained.dx-button-default.dx-state-active,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-active,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-active {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+}
+
+.dark .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dark .dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dark .dx-toolbar-button .dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-focused,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-contained.dx-button-default.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-800) !important;
+}
+
+.dark .dx-button-mode-contained.dx-button-default.dx-state-disabled,
+.dark .dx-datagrid .dx-button-mode-contained.dx-button-default.dx-state-disabled {
+  background-color: #4b5563 !important;
+  border-color: #4b5563 !important;
+  color: #9ca3af !important;
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* 다크 아웃라인 버튼 */
+.dark .dx-button-mode-outlined.dx-button-default,
+.dark .dx-datagrid .dx-button-mode-outlined.dx-button-default,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default,
+.dark .dx-toolbar-button .dx-button-mode-outlined.dx-button-default,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default {
+  color: var(--color-primary-400) !important;
+  border-color: var(--color-primary-400) !important;
+  background-color: transparent !important;
+}
+
+.dark .dx-button-mode-outlined.dx-button-default:hover,
+.dark .dx-datagrid .dx-button-mode-outlined.dx-button-default:hover,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default:hover,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default:hover,
+.dark .dx-toolbar-button .dx-button-mode-outlined.dx-button-default:hover,
+.dark .dx-toolbar-button .dx-button-mode-outlined.dx-button-default.dx-state-hover,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default:hover,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default:hover {
+  background-color: var(--color-primary-500) !important;
+  color: #fff !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dark .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dark .dx-datagrid .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dark .dx-widget.dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dark .dx-datagrid-pager.dx-pager .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dark .dx-toolbar-button .dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dark .dx-toolbar .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default.dx-state-focused,
+.dark .dx-toolbar-before .dx-toolbar-item .dx-button.dx-button-mode-outlined.dx-button-default.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-800) !important;
+}
+
+/* 다크 버튼 및 아이콘 레이아웃 */
+.dark .dx-button-content,
+.dark .dx-button .dx-button-content {
+  color: inherit !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.dark .dx-button-mode-contained.dx-button-default .dx-button-content {
+  color: #fff !important;
+}
+
+.dark .dx-button-mode-outlined.dx-button-default .dx-button-content {
+  color: var(--color-primary-400) !important;
+}
+
+.dark .dx-button-mode-outlined.dx-button-default:hover .dx-button-content,
+.dark .dx-button-mode-outlined.dx-button-default.dx-state-hover .dx-button-content {
+  color: #fff !important;
+}
+
+.dark .dx-button-mode-contained .dx-icon {
+  color: #fff !important;
+}
+
+.dark .dx-button-mode-contained.dx-button-default.dx-state-disabled .dx-icon {
+  color: #9ca3af !important;
+  opacity: .6 !important;
+}
+
+/* 다크 dx-item 선택 상태 */
+.dark .dx-item,
+.dark .dx-item.dx-list-item,
+.dark .dx-item.dx-menu-item {
+  color: #d1d5db !important;
+  background-color: transparent !important;
+}
+
+.dark .dx-item.dx-selection,
+.dark .dx-item.dx-state-selected,
+.dark .dx-item.dx-list-item.dx-state-selected,
+.dark .dx-item.dx-menu-item.dx-state-selected {
+  background-color: var(--color-primary-900) !important;
+  color: var(--color-primary-200) !important;
+}
+
+.dark .dx-item.dx-selection:hover,
+.dark .dx-item.dx-state-selected:hover,
+.dark .dx-item.dx-list-item.dx-state-selected:hover,
+.dark .dx-item.dx-menu-item.dx-state-selected:hover {
+  background-color: var(--color-primary-800) !important;
+  color: var(--color-primary-200) !important;
+}
+
+/* 다크 링크 */
+.dark .dx-datagrid .dx-link {
+  color: inherit !important;
+}
+
+.dark .dx-datagrid .dx-link:hover,
+.dark .dx-datagrid .dx-link.dx-state-hover {
+  color: var(--color-primary-300) !important;
+}
+
+.dark .dx-datagrid .dx-link:active {
+  color: var(--color-primary-400) !important;
+}
+
+/* 스크롤러 및 부가 스타일, treelist */
+.dx-treelist-container .dx-treelist-header-panel .dx-toolbar {
+  border-bottom: none !important;
+}
+
+.dx-treelist-container {
+  background-color: #fff !important;
+  color: #111827 !important;
+}
+
+.dark .dx-treelist-container {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+/* 테이블 오버레이 스타일 */
+.dx-overlay-shader {
+  background: none !important;
+}
+
+.dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after,
+.dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
+  display: none !important;
+}
+
+.dx-checkbox-indeterminate .dx-checkbox-icon,
+.dx-datagrid .dx-link {
+  color: var(--color-primary-600) !important;
+}
+
+.dx-datagrid-total-footer .dx-datagrid-table tbody td {
+  border-right: none !important;
+}
+
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit:not(.dx-focused) .dx-link,
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>td:not(.dx-focused),
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>td:not(.dx-focused):hover,
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>tr>td:not(.dx-focused),
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>tr>td:not(.dx-focused):hover,
+.dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused):hover>td,
+.dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused):hover>tr>td,
+.dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused)>td,
+.dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused)>tr>td {
+  color: #000 !important;
+}
+
+.dark .dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit:not(.dx-focused) .dx-link,
+.dark .dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit:not(.dx-focused) .dx-link:hover,
+.dark .dx-datagrid-rowsview .dx-row-focused.dx-data-row>td:not(.dx-focused),
+.dark .dx-datagrid-rowsview .dx-row-focused.dx-data-row>td:not(.dx-focused):hover,
+.dark .dx-datagrid-rowsview .dx-row-focused.dx-data-row>tr>td:not(.dx-focused),
+.dark .dx-datagrid-rowsview .dx-row-focused.dx-data-row>tr>td:not(.dx-focused):hover,
+.dark .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused):hover>td,
+.dark .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused):hover>tr>td,
+.dark .dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused)>td,
+.dx-datagrid-rowsview .dx-selection.dx-row:not(.dx-row-focused)>tr>td,
+.dark .dx-datagrid-table .dx-data-row.dx-state-hover:not(.dx-selection):not(.dx-row-inserted):not(.dx-row-removed):not(.dx-edit-row):not(.dx-row-focused)>td:not(.dx-focused) {
+  color: #fff !important;
+}
+
+.dx-datagrid-borders>.dx-datagrid-filter-panel,
+.dx-datagrid-borders>.dx-datagrid-headers {
+  border-top: 1px solid #ddd;
+}
+
+.dark .dx-datagrid-borders>.dx-datagrid-filter-panel,
+.dark .dx-datagrid-borders>.dx-datagrid-headers {
+  border-top: 1px solid #374151;
+}
+
+.dx-datagrid-borders>.dx-datagrid-rowsview,
+.dx-datagrid-borders>.dx-datagrid-total-footer {
+  border-bottom: 1px solid #ddd
+}
+
+.dark .dx-datagrid-borders>.dx-datagrid-rowsview,
+.dark .dx-datagrid-borders>.dx-datagrid-total-footer {
+  border-bottom: 1px solid #374151
+}
+
+/* DevExtreme 헤더 필터 아이콘 표시 - 깔대기 모양으로 변경 */
+.dx-datagrid .dx-header-filter {
+  display: inline-block !important;
+  position: relative !important;
+  cursor: pointer !important;
+  font-family: 'DXIcons' !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 기존 아이콘을 깔대기 모양으로 변경 */
+.dx-datagrid .dx-header-filter .dx-icon {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-family: 'DXIcons' !important;
+}
+
+.dx-datagrid .dx-header-filter .dx-icon::before {
+  content: '\e952' !important;
+  /* DevExtreme 필터(깔때기) 아이콘 유니코드 */
+  font-family: 'DXIcons' !important;
+}
+
+/* 헤더 필터가 비활성화되어 있거나 아이콘이 숨겨진 경우 */
+.dx-datagrid .dx-header-filter.dx-state-disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+.dx-datagrid .dx-row-alt>td {
+  background-color: inherit;
+}
+
+.dx-popup-content {
+  padding: 4px !important;
+}
+
+/* 헤더 필터 메뉴 제목 스타일 */
+.dx-header-filter-menu-title {
+  padding: 8px 12px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  margin-bottom: 4px !important;
+  color: var(--foreground, #333) !important;
+  background-color: var(--background, #fff) !important;
+}
+
+.dark .dx-header-filter-menu-title {
+  border-bottom-color: #374151 !important;
+  color: var(--foreground, #f3f4f6) !important;
+  background-color: var(--background, #1f2937) !important;
+}
+
+.dx-datagrid-column-chooser.dx-datagrid-column-chooser-mode-select .dx-popup-content {
+  padding: 0;
+}
+
+/* 페이저 현재 페이지 버튼 스타일 (dx-selection) */
+.dx-pager .dx-selection,
+.dx-datagrid-pager .dx-selection,
+.dx-widget.dx-datagrid-pager .dx-selection {
+  border-radius: 1rem !important;
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+  color: #fff !important;
+}
+
+.dx-pager .dx-selection .dx-button-content,
+.dx-datagrid-pager .dx-selection .dx-button-content,
+.dx-widget.dx-datagrid-pager .dx-selection .dx-button-content {
+  color: #fff !important;
+}
+
+.dx-pager .dx-selection:hover,
+.dx-datagrid-pager .dx-selection:hover,
+.dx-widget.dx-datagrid-pager .dx-selection:hover {
+  background-color: var(--color-primary-700) !important;
+  border-color: var(--color-primary-700) !important;
+}
+
+.dx-pager .dx-selection.dx-state-focused,
+.dx-datagrid-pager .dx-selection.dx-state-focused,
+.dx-widget.dx-datagrid-pager .dx-selection.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-200) !important;
+}
+
+/* 다크 모드 - 중복 최소화 */
+.dark .dx-pager .dx-selection,
+.dark .dx-datagrid-pager .dx-selection,
+.dark .dx-widget.dx-datagrid-pager .dx-selection {
+  background-color: var(--color-primary-600) !important;
+  border-color: var(--color-primary-600) !important;
+  color: #fff !important;
+}
+
+.dark .dx-pager .dx-selection .dx-button-content,
+.dark .dx-datagrid-pager .dx-selection .dx-button-content,
+.dark .dx-widget.dx-datagrid-pager .dx-selection .dx-button-content {
+  color: #fff !important;
+}
+
+.dark .dx-pager .dx-selection:hover,
+.dark .dx-datagrid-pager .dx-selection:hover,
+.dark .dx-widget.dx-datagrid-pager .dx-selection:hover {
+  background-color: var(--color-primary-500) !important;
+  border-color: var(--color-primary-500) !important;
+}
+
+.dark .dx-pager .dx-selection.dx-state-focused,
+.dark .dx-datagrid-pager .dx-selection.dx-state-focused,
+.dark .dx-widget.dx-datagrid-pager .dx-selection.dx-state-focused {
+  box-shadow: 0 0 0 0.25rem var(--color-primary-300) !important;
+}
+
+.dx-datagrid-filter-row .dx-menu-item.dx-state-focused::after {
+  border: none !important;
+}
+
+.dx-datagrid .dx-column-indicators.dx-visibility-hidden {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+
+/* dx-editor-with-menu 하위에 dx-menu와 dx-editor-container가 둘 다 있을 때만 padding 적용 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container {
+  padding-left: 35px !important;
+}
+
+/* dx-editor-container 내부의 입력 필드와 placeholder 스타일 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-datebox-input,
+.dx-datagrid-filter-row .dx-editor-cell .dx-editor-with-menu .dx-placeholder::before,
+.dx-datagrid-filter-row .dx-editor-cell .dx-editor-with-menu .dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container input.dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container input.dx-datebox-input {
+  padding-left: 0 !important;
+}
+
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-placeholder {
+  left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* 검색 버튼이 입력 필드 앞에 표시되도록 조정 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu {
+  left: 0 !important;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu .dx-button {
+  pointer-events: auto;
+}
+
+/* 검색 아이콘 버튼 스타일 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu .dx-button.dx-button-mode-contained {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 8px !important;
+}
+
+/* dx-editor-with-menu 하위에 dx-menu와 dx-editor-container가 둘 다 있을 때만 padding 적용 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container {
+  padding-left: 30px !important;
+}
+
+/* dx-editor-container 내부의 입력 필드와 placeholder 스타일 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-datebox-input,
+.dx-datagrid-filter-row .dx-editor-cell .dx-editor-with-menu .dx-placeholder::before,
+.dx-datagrid-filter-row .dx-editor-cell .dx-editor-with-menu .dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container input.dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container input.dx-datebox-input {
+  padding-left: 0 !important;
+}
+
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-placeholder {
+  left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* 검색 버튼이 입력 필드 앞에 표시되도록 조정 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu {
+  left: 2px !important;
+  top: 2px !important;
+  z-index: 1;
+  pointer-events: none;
+  height: 28px;
+}
+
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu .dx-button {
+  pointer-events: auto;
+}
+
+/* 검색 아이콘 버튼 스타일 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu .dx-button.dx-button-mode-contained {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 8px !important;
+}
+
+/* dx-editor-with-menu 하위에 dx-menu와 dx-editor-container가 둘 다 있을 때만 padding 적용 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container {
+  padding-left: 30px !important;
+}
+
+/* dx-editor-container 내부의 입력 필드와 placeholder 스타일 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-datebox-input,
+.dx-datagrid-filter-row .dx-editor-cell .dx-editor-with-menu .dx-placeholder::before,
+.dx-datagrid-filter-row .dx-editor-cell .dx-editor-with-menu .dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container input.dx-texteditor-input,
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container input.dx-datebox-input {
+  padding-left: 0 !important;
+}
+
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-editor-container .dx-placeholder {
+  left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* 검색 버튼이 입력 필드 앞에 표시되도록 조정 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu {
+  left: 2px !important;
+  top: 2px !important;
+  z-index: 1;
+  pointer-events: none;
+  height: 28px;
+}
+
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu .dx-button {
+  pointer-events: auto;
+}
+
+/* 검색 아이콘 버튼 스타일 */
+.dx-datagrid-filter-row .dx-editor-with-menu:has(.dx-menu):has(.dx-editor-container) .dx-menu .dx-button.dx-button-mode-contained {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 8px !important;
+}
+
+.dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after,
+.dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
+  border: none !important;
+}
+
+.dx-datagrid-header-panel .dx-toolbar {
+  margin-bottom: 0px !important
+}
+
+.dx-datagrid-header-panel {
+  padding: 8px !important
+}
+
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>td:not(.dx-focused),
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row>tr>td:not(.dx-focused) {
+  background: var(--color-primary-50) !important;
+}
+
+.dx-treelist .dx-row-lines>td {
+  border-bottom: 1px solid rgb(221, 221, 221);
+}
+
+.dx-treelist .dx-column-lines>td {
+  border-left: 1px solid rgb(221, 221, 221);
+  border-right: 1px solid rgb(221, 221, 221);
+}
+/* 커스텀 다크모드 변수 대응 (예: :root에 --color-border-dark 설정 시) */
+.dark .dx-treelist .dx-row-lines>td {
+  border-bottom: 1px solid var(--color-border-dark, #444444) !important;
+}
+.dark .dx-treelist .dx-column-lines>td {
+  border-left: 1px solid var(--color-border-dark, #444444) !important;
+  border-right: 1px solid var(--color-border-dark, #444444) !important;
+}
+
+.dx-filter-menu.dx-menu .dx-menu-item .dx-menu-item-content {
+  padding: 3px 5px 3px;
+}
+.dx-popup-bottom.dx-toolbar .dx-toolbar-item {
+  padding-inline-end: 4px;
+}
+.dx-datagrid-search-panel {
+  margin: 0;
+}
+
+.dx-datagrid-sticky-column-left.dx-datagrid-sticky-column-border-right {border-right: 1px solid var(--dxgrid-fixed-boundary-color) !important;}
+.dx-datagrid-sticky-column-right.dx-datagrid-sticky-column-border-left {border-right: 1px solid var(--dxgrid-fixed-boundary-color) !important;}

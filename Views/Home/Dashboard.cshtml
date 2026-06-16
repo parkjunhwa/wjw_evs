@@ -1,0 +1,1328 @@
+﻿@*
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : DASHBOARD
+    //  FORM NAME  :
+    //  CREATOR    : 장현주
+    //  CREATED    : 2023.12.25
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    ///////////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using Microsoft.AspNetCore.Html
+@using WJW_DTO.Entities.Common
+@using WJW_EVS
+
+@model WJW_EVS.Models.Home.Dashboard
+
+@{
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+
+    string usernm = Model.USERNM ?? "";
+
+    OADM oOADM = new OADM();
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.OADM != null) oOADM = Model.AUTH.OADM;
+
+    }
+
+    int iFIICNT = 0;
+    int iFIECNT = 0;
+    int iFITCNT = 0;
+    int iMMICNT = 0;
+    int iMMECNT = 0;
+    int iMMTCNT = 0;
+    int iETCICNT = 0;
+    int iETCECNT = 0;
+    int iETCTCNT = 0;
+
+    if (Model.DASHBOARD_CHART01 != null)
+    {
+        if (Model.DASHBOARD_CHART01.Count > 0)
+        {
+            iFIICNT = Utils.ToInt(Model.DASHBOARD_CHART01[0].FIICNT.Value);
+            iFIECNT = Utils.ToInt(Model.DASHBOARD_CHART01[0].FIECNT.Value);
+            iMMICNT = Utils.ToInt(Model.DASHBOARD_CHART01[0].MMICNT.Value);
+            iMMECNT = Utils.ToInt(Model.DASHBOARD_CHART01[0].MMECNT.Value);
+            iETCICNT = Utils.ToInt(Model.DASHBOARD_CHART01[0].ETCICNT.Value);
+            iETCECNT = Utils.ToInt(Model.DASHBOARD_CHART01[0].ETCECNT.Value);
+
+            iFITCNT = (iFIICNT + iFIECNT);
+            iMMTCNT = (iMMICNT + iMMECNT);
+            iETCTCNT = (iETCICNT + iETCECNT);
+        }
+    }
+
+    var splitResult = Model.DASHBOARD_DATA.DDAY.Split('D');
+    var strDAYMM = "";
+    var strDAYDD = "D";
+    var strCLOSEMONTH = "";
+
+    if (splitResult.Length > 1)
+    {
+        strDAYMM = splitResult[0].Trim();
+        strDAYDD = "D" + splitResult[1].Replace("--", "-").Trim();
+        strCLOSEMONTH = Model.DASHBOARD_DATA.CLOSEMONTH;
+        // 처리 로직
+    }
+}
+<script src="/js/tailwind-3.4.17.js"></script>
+<style>
+    body {
+        overflow: auto;
+    }
+
+    .tooltip-header {
+        margin-bottom: 5px;
+        font-size: 16px;
+        font-weight: 500;
+        padding-bottom: 5px;
+        text-align: center;
+        border-bottom: 1px solid #c5c5c5;
+    }
+
+    .tooltip-body {
+        width: 120px;
+    }
+
+        .tooltip-body .series-name {
+            font-weight: normal;
+            opacity: 0.8;
+            display: inline-block;
+            line-height: 1.5;
+            padding-right: 5px;
+            width: 60px;
+        }
+
+        .tooltip-body .value-text {
+            display: inline-block;
+            line-height: 1.5;
+            width: 54px;
+            text-align: right;
+        }
+
+    .px-14 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        justify-content: center;
+    }
+
+    .notice-pop .modal-dialog {
+        max-width: 700px; /* 사이즈 */
+    }
+
+    .notice-pop .modal-title {
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+    .circle-currdate {
+        border-radius: 50%;
+        border: 1px solid var(--evs-ctrl-backcolor);
+        display: inline-block;
+        height: 2rem;
+        width: 2rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin-left: calc((100% - 2.3rem) / 2);
+        margin-top: -2px;
+    }
+
+    .panel .panel-cont .dx-scheduler-all-day-table-cell.dx-state-focused, .dx-scheduler-date-table-cell.dx-state-focused {
+        background-color: transparent !important;
+    }
+
+    
+        /* 다크 모드 스타일 - 대시보드 헤더 */
+        .dark body {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+
+        .dark .tooltip-header {
+            color: #f9fafb;
+            border-bottom-color: #4b5563;
+        }
+
+        .dark .tooltip-body {
+            color: #d1d5db;
+        }
+
+        .dark .circle-currdate {
+            border-color: var(--color-primary-400, #60a5fa);
+        }
+
+        .dark h1.text-3xl,
+        .dark h1.text-gray-800 {
+            color: #f9fafb !important;
+        }
+
+        .dark p.text-gray-600 {
+            color: #d1d5db !important;
+        }
+
+        .dark .bg-white.rounded-lg {
+            background-color: #1f2937 !important;
+        }
+
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) !important;
+        }
+
+
+        /* 미결 현황 테이블 스타일 */
+        .pending-status-table th {
+            background-color: #f3f4f6;
+            color: #333;
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .pending-status-label {
+            background-color: #f8fafc;
+            color: #2563eb;
+        }
+
+        .pending-status-wait {
+            background-color: #eef2ff;
+            color: #2563eb;
+        }
+
+        .pending-status-progress {
+            background-color: #fff3e0;
+            color: #FF5724;
+        }
+
+        .dark .items-right tr td:first-child {
+            background-color: #23272f !important;
+            color: #ffffff !important;
+        }
+
+        .dark .items-right tr td:nth-child(2) {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+
+        .dark .items-right tr td:nth-child(3) {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+
+        .dark .pending-status-table td {
+            background-color: transparent !important;
+        }
+
+        /* 요약 카드 스타일 */
+        .summary-card {
+            border-radius: 0.5rem;
+            border: 1px solid var(--summary-card-border, #e5e7eb);
+            padding: 1.25rem;
+            background: var(--summary-card-bg, #fff);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 104px;
+            transition: background 0.2s, border 0.2s, color 0.2s;
+        }
+
+        .summary-card-header {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.35rem;
+            color: var(--summary-card-header, #6b7280);
+        }
+
+        .summary-card-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0;
+            color: var(--summary-card-amount, #111827);
+        }
+
+        .summary-card-light {
+            --summary-card-bg: #f8fafc;
+            --summary-card-border: #e5e7eb;
+            --summary-card-header: #6b7280;
+            --summary-card-amount: #111827;
+        }
+
+        .summary-card-purple {
+            --summary-card-bg: #faf5ff;
+            --summary-card-border: #c084fc;
+            --summary-card-header: #9333ea;
+            --summary-card-amount: #7e22ce;
+        }
+
+        .summary-card-primary {
+            --summary-card-bg: #e0e7ff;
+            --summary-card-border: #2563eb;
+            --summary-card-header: #2563eb;
+            --summary-card-amount: #2563eb;
+        }
+
+        /* 요약 카드 다크 모드 */
+        .dark .summary-card-light {
+            --summary-card-bg: #15191e;
+            --summary-card-border: #374151;
+            --summary-card-header: #b0b4ba;
+            --summary-card-amount: #f3f4f6;
+        }
+
+        .dark .summary-card-purple {
+            --summary-card-bg: #231636;
+            --summary-card-border: #7c3aed;
+            --summary-card-header: #c084fc;
+            --summary-card-amount: #e9d5ff;
+        }
+
+        .dark .summary-card-primary {
+            --summary-card-bg: #10234c;
+            --summary-card-border: #60a5fa;
+            --summary-card-header: #60a5fa;
+            --summary-card-amount: #c7d9f7;
+        }
+
+        /* 결산 공지 하위 부분 다크 모드 */
+        .dark .bg-orange-500 {
+            background-color: var(--evs-ctrl-backcolor) !important;
+        }
+
+        .dark .bg-blue-50 {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .border-blue-500 {
+            border-color: #60a5fa !important;
+        }
+
+        .dark .text-evs-blue,
+        .dark .text-blue-600 {
+            color: #93c5fd !important;
+        }
+
+        .dark .text-blue-800 {
+            color: #bfdbfe !important;
+        }
+
+        .dark .text-purple-600 {
+            color: #c084fc !important;
+        }
+
+        .dark .text-purple-800 {
+            color: #e9d5ff !important;
+        }
+
+        .dark .border-purple-200 {
+            border-color: #7c3aed !important;
+        }
+
+        .dark .bg-white.rounded-lg.px-3.py-2 {
+            background-color: #1f2937 !important;
+        }
+
+        .dark .bg-white.rounded-lg.px-3.py-2 span {
+            color: var(--evs-ctrl-backcolor) !important;
+        }
+
+        /* 미결 현황 하위 부분 다크 모드 */
+        .dark .pending-status-table th.text-gray-700 {
+            color: #e5e7eb !important;
+        }
+
+        /* 미결현황 테이블 헤더 텍스트 화이트 */
+        .dark .bg-white.rounded-lg.shadow-sm.p-6.mb-3 table th {
+            color: #ffffff !important;
+        }
+
+        /* 미결현황 테이블 셀 내부 텍스트 화이트 (구분, 결재대기, 결재진행중) */
+        .dark .bg-white.rounded-lg.shadow-sm.p-6.mb-3 table td div {
+            color: #ffffff !important;
+        }
+
+        /* 결재진행중 셀 다크 모드 스타일 - 인라인 스타일 덮어쓰기 */
+        .dark .bg-white.rounded-lg.shadow-sm.p-6.mb-3 table td:nth-child(3) div {
+            background-color: #3d2817 !important;
+            color: #ff8a65 !important;
+        }
+
+        /* 법인카드 사용요약 하위 부분 다크 모드 */
+        .dark .bg-gray-50 {
+            background-color: #111827 !important;
+        }
+
+        .dark .border-gray-200 {
+            border-color: #374151 !important;
+        }
+
+        .dark .text-gray-600 {
+            color: #9ca3af !important;
+        }
+
+        .dark .text-gray-800 {
+            color: #f3f4f6 !important;
+        }
+
+        .dark .text-gray-900 {
+            color: #f9fafb !important;
+        }
+
+        .dark .bg-purple-50,
+        .dark [style*="background-color: #faf5ff"] {
+            background-color: #231636 !important;
+        }
+
+        .dark [style*="background-color: ##fff3e0"] {
+            background-color: #231636 !important;
+        }
+
+
+        .dark select.bg-gray-50 {
+            background-color: #1f2937 !important;
+            border-color: #374151 !important;
+            color: #f9fafb !important;
+        }
+
+        .dark select.bg-gray-50 option {
+            background-color: #1f2937 !important;
+            color: #f9fafb !important;
+        }
+
+        /* 결산 공지 안내사항 박스 다크 모드 */
+        .dark .color-layer[data-hex="#eff6ff"] {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .text-gray-700 {
+            color: #d1d5db !important;
+        }
+
+        .dark .bg-blue-50.p-3.rounded-lg {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .bg-blue-50.p-3.rounded-lg p {
+            color: #d1d5db !important;
+        }
+
+        /* 법인카드 사용요약 카드 다크 모드 */
+        .dark [style*="background-color: #f9f9f9"] {
+            background-color: #111827 !important;
+        }
+
+        .dark [style*="background-color: #faf5ff"] {
+            background-color: #231636 !important;
+        }
+
+        .dark .border.border-purple-200 {
+            border-color: #7c3aed !important;
+        }
+
+        .dark .bg-blue-50 {
+            background-color: #1e3a5f !important;
+        }
+
+        .dark .border-blue-200 {
+            border-color: #3b82f6 !important;
+        }
+
+        .dark .text-blue-600 {
+            color: #93c5fd !important;
+        }
+
+        .dark .text-blue-800 {
+            color: #bfdbfe !important;
+        }
+
+        /* 결산 공지 마감일 박스 내부 다크 모드 */
+        .dark .bg-orange-500 .text-white {
+            color: white !important;
+        }
+
+        .dark .bg-orange-500 .bg-white {
+            background-color: #1f2937 !important;
+        }
+
+        .dark .bg-orange-500 .bg-white span {
+            color: var(--evs-ctrl-backcolor) !important;
+        }
+
+        /* 법인카드 사용요약 제목 다크 모드 */
+        .dark .flex.items-center.mb-3 h3 {
+            color: #f3f4f6 !important;
+        }
+
+        .dark .flex.items-center.mb-3 span {
+            color: #f3f4f6 !important;
+        }
+
+    .dx-scheduler-container,
+    .dx-scheduler-work-space {background:none !important;}
+
+    .dark .bg-white.rounded-lg.shadow-sm.p-6.mb-3 table td.text-center:nth-child(3) div {
+        background-color: #3d2817 !important;
+        color: #ff8a65 !important;
+    }
+
+    .dx-scheduler-header-panel-cell {color: #666666;}
+    .dx-scheduler-header {
+        height: 80px;
+    }
+    .dx-scheduler-date-table-scrollable-content {margin-top:12px;}
+</style>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'evs-gray': '#f8f9fa',    // 메인 배경색
+                    'evs-blue': '#3b82f6',    // 파란색 (진행률 바, 제목)
+                    'evs-green': '#10b981',   // 초록색 (정산 예정액 테두리)
+                    'evs-yellow': '#f59e0b',  // 노란색 (미정산 금액 테두리)
+                    'evs-red': '#ef4444',     // 빨간색 (D-24 텍스트)
+                    'evs-purple': '#8b5cf6',  // 보라색 (사용되지 않음)
+                    'evs-indigo': '#6366f1'   // 인디고색 (사용되지 않음)
+                }
+            }
+        }
+    }
+</script>
+<!-- Header Section -->
+<div class="mb-3">
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2 color-tooltip" data-color="#1f2937">EVS 대시보드</h1> <!-- #1f2937 - 제목 텍스트 -->
+            <p class="text-gray-600 color-tooltip" data-color="#4b5563">안녕하세요, @(usernm)님! 처리해야 할 업무 현황입니다.</p> <!-- #4b5563 - 부제목 텍스트 -->
+        </div>
+        <div style="margin-bottom: -2.24rem;">
+            <button id="btn_refrsh" class='btn bg-aqua-active' onclick="RefreshBtn()">
+                <i class="fas fa-sync mr-1"></i>
+                <span data-lang="BTN_00012">새로고침</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Top Row Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <!-- 결산 공지 -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-3 flex flex-col border border-gray-200">
+            <div class="flex items-left mb-3">
+                <!-- 결산 공지 -->
+                <span class="text-md mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937">📅</span>
+                <h3 class="text-lg font-semibold text-gray-800 color-tooltip" data-color="#1f2937">결산 공지</h3>
+            </div>
+            <div>
+                <div class="bg-orange-500 rounded-lg p-3 mb-2" style="background-color: var(--evs-ctrl-backcolor) !important;">
+                    <div class="flex items-center justify-between">
+                        <div class="text-white" style="color: white !important;">
+                            <div class="text-sm mb-1" style="color: white !important;">@(strCLOSEMONTH)&nbsp;결산 마감일</div>
+                            <div class="text-2xl font-bold mb-1" style="color: white !important;" id="DDAY_F">@(strDAYMM)</div>
+                        </div>
+                        <div class="bg-white rounded-lg px-3 py-2">
+                            <span class="text-xl font-bold" style="color: var(--evs-ctrl-backcolor) !important;" id="DDAY_L">@(strDAYDD)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-50 p-3 rounded-lg color-layer border-l-4 border-blue-500" data-hex="#eff6ff" style="border-left: 4px solid #3b82f6 !important;">
+                    <div class="flex items-center mb-2">
+                        <span class="text-md mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937">📢</span>
+                        <h4 class="font-semibold text-evs-blue color-tooltip" data-color="#3b82f6">결산 관련 안내사항</h4>
+                    </div>
+                    <p class="text-sm text-gray-700 color-tooltip" data-color="#374151" id="NOTICE_TITLE" style="cursor: pointer;" onclick="popup_notice_text(this);">
+                        @(new HtmlString(Model.DASHBOARD_DATA.TITLE))
+                    </p>
+                    <div class="d-none" style="height: 0px; width :0px; position: fixed; top: 16000px; left: 16000px;">
+                        @(new HtmlString(Model.DASHBOARD_DATA.CONTENTS))
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- 정기 자금 집행일 -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-3 flex flex-col border border-gray-200">
+            <div class="flex items-center mb-3">
+                <!--일정-->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" style="width: 100%">
+                    <div class="flex items-left">
+                        <span class="text-md mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937">🗓️</span>
+                        <h3 class="text-lg font-semibold text-gray-800 color-tooltip" data-color="#1f2937">정기 자금 집행일</h3>
+                    </div>
+                    <div class="flex items-right" style="padding-right: 15px;">
+                        <div id="Dashboard_Today" class="dx-button dx-button-normal dx-button-mode-contained dx-widget dx-button-has-text"
+                             aria-label="Today" tabindex="0" role="button" onclick="btnToday_Click();" style="left: 100%; position: sticky; background-color: var(--evs-ctrl-backcolor); color: #fff; padding-left: 5.4px; height: 30px;">
+                            <div class="dx-button-content">
+                                <span class="dx-button-text">Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="calendar panel-cont">
+                    @(Html.DevExtreme().Scheduler()
+                        .ID("scheduler")
+                        .TimeZone("Asia/Seoul")
+                        .DataSource(Model.DASHBOARD_APPOINT_CALENDAR)
+                        .Views(new[] {
+                           SchedulerViewType.Month
+                        })
+                        .UseDropDownViewSwitcher(false)
+                        .AppointmentTemplate(new JS("function (model, index, element) { schedler_appointSet(model, index, element); }"))
+                        //.MaxAppointmentsPerCell(2)
+                        .CurrentView(SchedulerViewType.Month)
+                        .CurrentDate(DateTime.Now)
+                        .StartDayHour(0)
+                        .TextExpr("TITLE")
+                        .ShowCurrentTimeIndicator(false)
+                        .StartDateExpr("START_DT")
+                        .EndDateExpr("END_DT")
+                        .AdaptivityEnabled(false)
+                        .Editing(e => e
+                            .AllowAdding(false)
+                            .AllowUpdating(false)
+                            .AllowDeleting(false)
+                        )
+                        .OnCellClick("function(e) { Main_CalendarClick(e); }")
+                        .OnAppointmentClick("function(e) { e.cancel = true; }")
+                        .OnAppointmentDblClick("function(e) { e.cancel = true; } ")
+                        .OnInitialized("function(e) { sceduler_obj = e.component; }")
+                        .OnOptionChanged("function(e) { Calendar_changed(e); }")
+                        .OnContentReady("function(e) { scheduler_set(e); }")
+                    )
+                </div>
+            </div>
+        </div>
+    <!-- 미결 현황 -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-3 flex flex-col border border-gray-200">
+            <div class="flex items-right mb-3">
+                <!-- 미결 현황 -->
+                <span class="text-md mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937">⏳</span>
+                <h3 class="text-lg font-semibold text-gray-800 color-tooltip" data-color="#1f2937">미결 현황</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full rounded-lg" style="border-spacing: 4px; border-collapse: separate;">
+                    <thead>
+                        <tr>
+                            <th class="text-center py-2 px-4 text-sm font-medium text-gray-700">구분</th>
+                            <th class="text-center py-2 px-4 text-sm font-medium text-gray-700">결재대기</th>
+                            <th class="text-center py-2 px-4 text-sm font-medium text-gray-700">결재진행중</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center">
+                                <div class="w-full bg-gray-50 text-blue-700 py-2 px-4 text-sm font-semibold" style="border-radius: 8px;">법인카드</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="w-full bg-blue-50 text-blue-700 py-2 px-4 text-sm font-semibold" style="border-radius: 8px;" id="CARD_P">@(Model.DASHBOARD_DATA.CARD_P)건</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="w-full bg-orange-50 text-orange-700 py-2 px-4 text-sm font-semibold" style="background-color: #fff3e0; color: var(--evs-ctrl-backcolor); border-radius: 8px;" id="CARD_C">@(Model.DASHBOARD_DATA.CARD_C)건</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">
+                                <div class="w-full bg-gray-50 text-blue-700 py-2 px-4 text-sm font-semibold" style="border-radius: 8px;">세금계산서</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="w-full bg-blue-50 text-blue-700 py-2 px-4 text-sm font-semibold" style="border-radius: 8px;" id="TAX_P">@(Model.DASHBOARD_DATA.TAX_P)건</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="w-full bg-orange-50 text-orange-700 py-2 px-4 text-sm font-semibold" style="background-color: #fff3e0; color: var(--evs-ctrl-backcolor); border-radius: 8px;" id="TAX_C">@(Model.DASHBOARD_DATA.TAX_C)건</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">
+                                <div class="w-full bg-gray-50 text-blue-700 py-2 px-4 text-sm font-semibold" style="border-radius: 8px;">실물증빙</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="w-full bg-blue-50 text-blue-700 py-2 px-4 text-sm font-semibold" style="border-radius: 8px;" id="ETC_P">@(Model.DASHBOARD_DATA.ETC_P)건</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="w-full bg-orange-50 text-orange-700 py-2 px-4 text-sm font-semibold" style="background-color: #fff3e0; color: var(--evs-ctrl-backcolor); border-radius: 8px;" id="ETC_C">@(Model.DASHBOARD_DATA.ETC_C)건</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</div>
+
+    <!-- Middle Row - 법인카드 사용 요약 -->
+<div class="bg-white rounded-lg shadow-sm p-6 mb-3 border border-gray-200">
+    <!-- 제목과 선택 박스를 좌우로 배치 (md 이상), 상하 배치 (md 이하) -->
+        <div class="flex flex-col md:flex-row items-start md:items-center mb-3 gap-4">
+            <!-- 제목 부분 (2/3 너비) -->
+            <div class="flex items-center w-full md:flex-[2]">
+                <span class="text-md mr-3" style="color: #1f2937;">💳</span>
+                <h3 class="text-lg font-semibold text-gray-800">법인카드 사용 요약</h3>
+            </div>
+            <!-- 선택 박스들 (1/3 너비) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end w-full md:flex-1 gap-2">
+                     <select id="Dash_CARDLIST" class="form-select form-select-sm corporate-card-summary-select w-full sm:flex-1" onchange="SelectOptionFW(this, 'CARD')">
+                        <option value="0">카드선택</option>
+                        @foreach (var cd in Model.DASHBOARD_DATA.CARDLIST)
+                        {
+                            if (Model.DASHBOARD_DATA.CARDLIST.Count == 1)
+                            {
+                                <option value="@(cd.CODE)" selected>@(cd.NAME)</option>
+                            }
+                            else
+                            {
+                                <option value="@(cd.CODE)">@(cd.NAME)</option>
+                            }
+                        }
+                    </select>
+                    @{
+                        string start_year = "2025";
+                        string current_dat_year = DateTime.Now.ToString("yyyy");
+                        string current_dat_month = DateTime.Now.ToString("MM");
+                    }
+                    <select id="Dash_YLIST" class="form-select form-select-sm corporate-card-summary-select w-full sm:w-auto" onchange="SelectOptionFW(this, 'Y')">
+                        @for (var i = 0; i <= 15; i++)
+                        {
+                            if (current_dat_year == start_year)
+                            {
+                                <option value="@(start_year)" selected>@(start_year)년</option>
+                            }
+                            else
+                            {
+                                <option value="@(start_year)">@(start_year)년</option>
+                            }
+                            start_year = (int.Parse(start_year) + 1) + "";
+                        }
+                    </select>
+                    <select id="Dash_MLIST" class="form-select form-select-sm corporate-card-summary-select w-full sm:w-auto" onchange="SelectOptionFW(this, 'M')">
+                        @for (var i = 0; i < 12; i++)
+                        {
+                            if (current_dat_month == (i + 1).ToString().PadLeft(2, '0'))
+                            {
+                                <option value="@((i + 1).ToString().PadLeft(2, '0'))" selected>@((i + 1).ToString())월</option>
+                            }
+                            else
+                            {
+                                <option value="@((i + 1).ToString().PadLeft(2, '0'))">@((i + 1).ToString())월</option>
+                            }
+                        }
+                    </select>
+            </div>
+        </div>
+    <!-- 카드들 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- 이달 사용금액 -->
+            <div class="bg-gray-50 border border-gray-200 p-4 rounded-lg w-full"
+                style="background-color: #f9f9f9;">
+                <p class="text-sm text-gray-600 mb-2">이달 사용금액</p>
+                <p class="text-2xl font-bold text-gray-800 color-tooltip" id="Dash_USEAMT" data-color="#1f2937">@(string.Format("{0:#,###}", Model.DASHBOARD_DATA.USEAMT).Trim() == "" ? "0" : string.Format("{0:#,###}", Model.DASHBOARD_DATA.USEAMT)) 원</p>
+            </div>
+            <!-- 미정산 금액 -->
+            <div class="border border-purple-200 p-4 rounded-lg w-full" style="background-color: #faf5ff;">
+                <p class="text-sm text-purple-600 mb-2">미정산 금액</p>
+                <p class="text-2xl font-bold text-purple-800 color-tooltip" id="Dash_NOTREG">@(string.Format("{0:#,###}", Model.DASHBOARD_DATA.NOTREG).Trim() == "" ? "0" : string.Format("{0:#,###}", Model.DASHBOARD_DATA.NOTREG)) 원</p>
+            </div>
+            
+            <!-- 정산 예정액 -->
+            <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg w-full">
+                <p class="text-sm mb-2 text-blue-600">정산 예정액</p>
+                <p class="text-2xl font-bold text-blue-800 color-tooltip" id="Dash_REG">@(string.Format("{0:#,###}", Model.DASHBOARD_DATA.REG).Trim() == "" ? "0" : string.Format("{0:#,###}", Model.DASHBOARD_DATA.REG)) 원</p>
+            </div>
+        </div>
+</div>
+
+<!-- Bottom Row Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    <!-- 선급금 미정산 현황 -->
+    <div class="bg-white rounded-lg shadow-sm p-6 color-layer border border-gray-200" data-hex="#ffffff">
+        <div class="flex items-center mb-3">
+            <span class="text-md mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937">💰</span>
+            <!-- #1f2937 - 아이콘 색상 (제목과 동일) -->
+            <h3 class="text-lg font-semibold text-gray-800 color-tooltip" data-color="#1f2937">
+                선급금 미정산 현황
+            </h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-gray-200">
+                        <th class="text-left py-2 text-sm font-medium text-gray-600 color-tooltip" data-color="#4b5563">거래처</th>
+                        <th class="text-center py-2 text-sm font-medium text-gray-600 color-tooltip" data-color="#4b5563">건수</th>
+                        <th class="text-right py-2 text-sm font-medium text-gray-600 color-tooltip" data-color="#4b5563">잔액</th>
+                    </tr>
+                </thead>
+                <tbody id="NOTWMT_LIST">
+                    @if (Model.DASHBOARD_DATA.CARDLISTEN.Count <= 0)
+                    {
+                        <tr class="border-b border-gray-100 text-center">
+                            <td colspan="3" class="py-2 text-sm text-lightgray-800 color-tooltip" data-color="#1f2937">No Data</td>
+                        </tr>
+                    }
+                    @foreach (var data in Model.DASHBOARD_DATA.CARDLISTEN)
+                    {
+                        <tr class="border-b border-gray-100">
+                            <td class="py-2 text-sm text-gray-800 color-tooltip" data-color="#1f2937">
+                                @(data.BPNM)
+                            </td>
+                            <td class="py-2 text-center text-sm text-gray-800 color-tooltip" data-color="#1f2937">@(string.Format("{0:#,###}", data.CNT))</td>
+                            <td class="py-2 text-right text-sm text-gray-800 color-tooltip" data-color="#1f2937">@(string.Format("{0:#,###}", data.AMT)) 원</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 자산 등록 진행 현황 -->
+    <div class="bg-white rounded-lg shadow-sm p-6 color-layer border border-gray-200" data-hex="#ffffff">
+        <div class="flex items-center mb-3">
+            <span class="text-md mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937">📦</span>
+            <!-- #1f2937 - 아이콘 색상 (제목과 동일) -->
+            <h3 class="text-lg font-semibold text-gray-800 color-tooltip" data-color="#1f2937">
+                등록대기중인 자산
+            </h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-gray-200">
+                        <th class="text-left py-2 text-sm font-medium text-gray-600 color-tooltip" data-color="#4b5563">처리 현황</th>
+                        <th class="text-right py-2 text-sm font-medium text-gray-600 color-tooltip" data-color="#4b5563">금액</th>
+                    </tr>
+                </thead>
+                <tbody id="FA_LIST">
+                    @if (Model.DASHBOARD_DATA.FALISTEN.Count <= 0)
+                    {
+                        <tr class="border-b border-gray-100 text-center">
+                            <td colspan="2" class="py-2 text-sm text-lightgray-800 color-tooltip" data-color="#1f2937">No Data</td>
+                        </tr>
+                    }
+                    @foreach (var data in Model.DASHBOARD_DATA.FALISTEN)
+                    {
+                        <tr class="border-b border-gray-100">
+                            <td class="py-2 text-sm text-gray-800 color-tooltip" data-color="#1f2937">
+                                @(data.FANM)
+                            </td>
+                            <td class="py-2 text-right text-sm text-gray-800 color-tooltip" data-color="#1f2937">@(string.Format("{0:#,###}", data.LCAMT)) 원</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 예산 현황 -->
+    <div class="bg-white rounded-lg shadow-sm p-6 color-layer d-none" data-hex="#ffffff">
+        <div class="flex items-center mb-3">
+            <i class="fa-solid fa-chart-pie text-xl mr-3 color-tooltip" style="color: #1f2937;" data-color="#1f2937"></i> <!-- #1f2937 - 아이콘 색상 (제목과 동일) -->
+            <h3 class="text-lg font-semibold text-gray-800 color-tooltip" data-color="#1f2937">예산 현황</h3>
+        </div>
+        <div class="flex items-center justify-center h-32 text-gray-400">
+            <p class="text-sm color-tooltip" data-color="#9ca3af">데이터 없음</p>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    var Dashboard_Chart01;
+    var Dashboard_Chart02;
+    var Dashboard_Chart03;
+    var Dashboard_Chart04;
+    var Dashboard_Chart05;
+
+    var EVS_AD0200_HTO_grd;
+
+    window.onload = function () {
+        Dashboard_OnLoad();
+        Chart_Resize();
+	}
+
+    var Dashboard_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+        }
+
+        /* jQueryKnob */
+
+        $('.knob').knob({
+            /*change : function (value) {
+             
+             },
+             release : function (value) {
+             
+             },
+             cancel : function () {
+             
+             },*/
+            draw: function () {
+
+                // "tron" case
+                if (this.$.data('skin') == 'tron') {
+
+                    var a = this.angle(this.cv)  // Angle
+                        ,
+                        sa = this.startAngle          // Previous start angle
+                        ,
+                        sat = this.startAngle         // Start angle
+                        ,
+                        ea                            // Previous end angle
+                        ,
+                        eat = sat + a                 // End angle
+                        ,
+                        r = true
+
+                    this.g.lineWidth = this.lineWidth
+
+                    this.o.cursor
+                        && (sat = eat - 0.3)
+                        && (eat = eat + 0.3)
+
+                    if (this.o.displayPrevious) {
+                        ea = this.startAngle + this.angle(this.value)
+                        this.o.cursor
+                            && (sa = ea - 0.3)
+                            && (ea = ea + 0.3)
+                        this.g.beginPath()
+                        this.g.strokeStyle = this.previousColor
+                        this.g.arc(this.xy, this.xy, this.radius - this.lineWidth, sa, ea, false)
+                        this.g.stroke()
+                    }
+
+                    this.g.beginPath()
+                    this.g.strokeStyle = r ? this.o.fgColor : this.fgColor
+                    this.g.arc(this.xy, this.xy, this.radius - this.lineWidth, sat, eat, false)
+                    this.g.stroke()
+
+                    this.g.lineWidth = 2
+                    this.g.beginPath()
+                    this.g.strokeStyle = this.o.fgColor
+                    this.g.arc(this.xy, this.xy, this.radius - this.lineWidth + 1 + this.lineWidth * 2 / 3, 0, 2 * Math.PI, false)
+                    this.g.stroke()
+
+                    return false
+                }
+            }
+        })
+        /* END JQUERY KNOB */
+    }
+
+    var Chart_Resize = function () {
+
+        var reHeight = getPageHeight("pageBody", "10", "");
+
+        reHeight = reHeight / 2;
+
+        $("#Dashboard_Chart02").dxChart({
+            size: {
+                height: reHeight
+            }
+        });
+
+        $("#Dashboard_Chart03").dxChart({
+                size: {
+                    height: reHeight
+                }
+        });
+
+        $("#Dashboard_Chart04").dxChart({
+            size: {
+                height: reHeight
+            }
+        });
+
+        $("#Dashboard_Chart05").dxChart({
+            size: {
+                height: reHeight
+            }
+        });
+    }
+
+    // chart Init
+    var Dashboard_Chart01_Init = function (e) {
+        Dashboard_Chart01 = e.component;
+    }
+
+    var Dashboard_Chart02_Init = function (e) {
+        Dashboard_Chart02 = e.component;
+    }
+
+    var Dashboard_Chart03_Init = function (e) {
+        Dashboard_Chart03 = e.component;
+    }
+
+    var Dashboard_Chart04_Init = function (e) {
+        Dashboard_Chart04 = e.component;
+    }
+
+    var Dashboard_Chart05_Init = function (e) {
+        Dashboard_Chart05 = e.component;
+    }
+
+    //
+    var OnSearching_Dashboard_Chart02 = function () {
+        var objChart02 = $("#Dashboard_Chart02").dxChart("instance");
+        var objChart04 = $("#Dashboard_Chart04").dxChart("instance");
+
+        var frmData = CreateHeaderElement("divDashboard");
+        var objData = frmData.serialize();
+        objData = objData + "&QRYTP=CHART02&";
+
+        $.ajax({
+            type: 'POST',
+            url: '/HOME/GetChart02',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //데이터 로드
+                    objChart02.option("dataSource", result.DASHBOARD_CHART02);
+                    objChart04.option("dataSource", result.DASHBOARD_CHART04);
+
+                    //Chart refresh
+                    objChart02.refresh();
+                    objChart04.refresh();
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    var Dashboard_sbYYYYChart02_ValueChanged = function (e) {
+        OnSearching_Dashboard_Chart02();
+    }
+
+    var Dashboard_sbSDKDChart02_ValueChanged = function (e) {
+        OnSearching_Dashboard_Chart02();
+    }
+
+    var Dashboard_sbDOChart02_ValueChanged = function (e) {
+        OnSearching_Dashboard_Chart02();
+    }
+
+    //
+    var OnSearching_Dashboard_Chart03 = function () {
+        var objChart03 = $("#Dashboard_Chart03").dxChart("instance");
+        var objChart05 = $("#Dashboard_Chart05").dxChart("instance");
+
+        var frmData = CreateHeaderElement("divDashboard");
+        var objData = frmData.serialize();
+        objData = objData + "&QRYTP=CHART03&";
+
+        $.ajax({
+            type: 'POST',
+            url: '/HOME/GetChart03',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //데이터 로드
+                    objChart03.option("dataSource", result.DASHBOARD_CHART03);
+                    objChart05.option("dataSource", result.DASHBOARD_CHART05);
+
+                    //Chart refresh
+                    objChart03.refresh();
+                    objChart05.refresh();
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    var Dashboard_sbYYYYChart03_ValueChanged = function (e) {
+        OnSearching_Dashboard_Chart03();
+    }
+
+    var Dashboard_sbSDKDChart03_ValueChanged = function (e) {
+        OnSearching_Dashboard_Chart03();
+    }
+
+    var Dashboard_sbDOChart03_ValueChanged = function (e) {
+        OnSearching_Dashboard_Chart03();
+    }
+
+    function DashBoard_chart_CustomizeTooltip(info) {
+        return {
+            html: "<div><div class='tooltip-header'>" + info.argumentText + "</div>" +
+                "<div class='tooltip-body'>" +
+                "<div class='series-name'><span class='bottom-series-name'>" + info.points[0].seriesName + "</span> : </div>" +
+                "<div class='value-text'><span class='bottom-series-value'>" + SetCommaValue(info.points[0].originalValue) + "</span></div>" +
+                "<div class='series-name'><span class='bottom-series-name'>" + info.points[1].seriesName + "</span> : </div>" +
+                "<div class='value-text'><span class='bottom-series-value'>" + SetCommaValue(info.points[1].originalValue) + "</span></div>" +
+                "<div class='series-name'><span class='bottom-series-name'>" + info.points[2].seriesName + "</span> : </div>" +
+                "<div class='value-text'><span class='bottom-series-value'>" + SetCommaValue(info.points[2].originalValue) + "</span></div>" +
+                "</div></div>"
+        };
+    }
+
+    // 대시보드 카드 사용요약 select 선택 이벤트
+    function SelectOptionFW(obj, type) {
+        var frmData = CreateHeaderElement("divDashboard");
+        var objData = frmData.serialize();
+
+        if (type == 'CARD') {
+            var card_code = obj.value;
+            var ym = $("#Dash_YLIST").val() + $("#Dash_MLIST").val();
+
+            objData += '&CARDNO=' + card_code + '&CARD_YM=' + ym + '&v=1';
+
+
+        }
+        else {
+            var ym = $("#Dash_YLIST").delay(10).val() + $("#Dash_MLIST").delay(10).val();
+            var card_code = $("#Dash_CARDLIST").val();
+
+            objData += '&CARDNO=' + card_code + '&CARD_YM=' + ym + '&v=1';
+        }
+
+        $.ajax({
+            url: '/Home/DashboardData',
+            cache: false,
+            async: true,
+            type: "POST",
+            dataType: 'json',
+            data: JSON.stringify(objData),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (data) {
+                if (!data.ResponseCode && data.DASHBOARD_DATA) {
+                    $("#Dash_USEAMT").html(SetCommaValue(data.DASHBOARD_DATA.USEAMT) + ' 원');
+                    $("#Dash_NOTREG").html(SetCommaValue(data.DASHBOARD_DATA.NOTREG) + ' 원');
+                    $("#Dash_REG").html(SetCommaValue(data.DASHBOARD_DATA.REG) + ' 원');
+                }
+            }
+        });
+    }
+
+    // 대시보드 새로고침
+    function RefreshBtn() {
+        gLoadPanelInstance().show();
+
+        var frmData = CreateHeaderElement("divDashboard");
+        var objData = frmData.serialize();
+        objData += '&CARDNO=&CARD_YM=@(DateTime.Now.ToString("yyyyMM"))&CL_YM=' + fnDateToString1(sceduler_obj.option('currentDate')).substr(0, 6) +'&v=1';
+
+        $.ajax({
+            url: '/Home/DashboardData',
+            cache: false,
+            async: true,
+            type: "POST",
+            dataType: 'json',
+            data: JSON.stringify(objData),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (data) {
+                if (!data.ResponseCode && data.DASHBOARD_DATA) {
+                    if (data.DASHBOARD_DATA.DDAY) {
+                        $("#DDAY_F").html(data.DASHBOARD_DATA.DDAY.split('D')[0]);
+                        $("#DDAY_L").html('D' + data.DASHBOARD_DATA.DDAY.split('D')[1].replace('--', '-'));
+                    }
+                    else {
+                        $("#DDAY_F").html("");
+                        $("#DDAY_L").html("D");
+                    }
+
+                    $("#NOTICE_TITLE").html(data.DASHBOARD_DATA.TITLE ? data.DASHBOARD_DATA.TITLE : "");
+
+                    $("#CARD_P").html(SetCommaValue(data.DASHBOARD_DATA.CARD_P) + '건');
+                    $("#CARD_C").html(SetCommaValue(data.DASHBOARD_DATA.CARD_C) + '건');
+                    $("#TAX_P").html(SetCommaValue(data.DASHBOARD_DATA.TAX_P) + '건');
+                    $("#TAX_C").html(SetCommaValue(data.DASHBOARD_DATA.TAX_C) + '건');
+                    $("#ETC_P").html(SetCommaValue(data.DASHBOARD_DATA.ETC_P) + '건');
+                    $("#ETC_C").html(SetCommaValue(data.DASHBOARD_DATA.ETC_C) + '건');
+
+                    $("#Dash_CARDLIST").val("0");
+                    $("#Dash_YLIST").val("@(DateTime.Now.ToString("yyyy"))");
+                    $("#Dash_MLIST").val("@(DateTime.Now.ToString("MM"))");
+
+                    $("#Dash_USEAMT").html((data.DASHBOARD_DATA.USEAMT ? SetCommaValue(data.DASHBOARD_DATA.USEAMT) : 0) + ' 원');
+                    $("#Dash_NOTREG").html((data.DASHBOARD_DATA.NOTREG ? SetCommaValue(data.DASHBOARD_DATA.NOTREG) : 0)+ ' 원');
+                    $("#Dash_REG").html((data.DASHBOARD_DATA.REG ? SetCommaValue(data.DASHBOARD_DATA.REG) : 0) + ' 원');
+
+                    $("#NOTWMT_LIST").html("");
+                    if (!data.DASHBOARD_DATA.CARDLISTEN) {
+                        data.DASHBOARD_DATA.CARDLISTEN = [];
+                    }
+                    if (data.DASHBOARD_DATA.CARDLISTEN.length <= 0) {
+                        $("#NOTWMT_LIST").append('<tr class="border-b border-gray-100 text-center"><td colspan="3" class="py-2 text-sm text-lightgray-800 color-tooltip" data-color="#1f2937">No Data</td></tr>');
+                    }
+                    else {
+                        for (var i = 0; i < data.DASHBOARD_DATA.CARDLISTEN.length; i++) {
+                            var dat = data.DASHBOARD_DATA.CARDLISTEN[i];
+
+                            var tr = document.createElement("tr");
+                            $(tr).attr("class", "border-b border-gray-100");
+                            var td1 = document.createElement("td");
+                            $(td1).attr("class", "py-2 text-sm text-gray-800 color-tooltip");
+                            $(td1).html(dat.BPNM);
+                            var td2 = document.createElement("td");
+                            $(td2).attr("class", "py-2 text-center text-sm text-gray-800 color-tooltip");
+                            $(td2).html(SetCommaValue(dat.CNT));
+                            var td3 = document.createElement("td");
+                            $(td3).attr("class", "py-2 text-right text-sm text-gray-800 color-tooltip");
+                            $(td3).html(SetCommaValue(dat.AMT) + ' 원');
+                            $(tr).append(td1).append(td2).append(td3);
+
+                            $("#NOTWMT_LIST").append($(tr));
+                        }
+                    }
+
+                    $("#FA_LIST").html("");
+                    if (!data.DASHBOARD_DATA.FALISTEN) {
+                        data.DASHBOARD_DATA.FALISTEN = [];
+                    }
+                    if (data.DASHBOARD_DATA.FALISTEN.length <= 0) {
+                        $("#FA_LIST").append('<tr class="border-b border-gray-100 text-center"><td colspan="3" class="py-2 text-sm text-lightgray-800 color-tooltip" data-color="#1f2937">No Data</td></tr>');
+                    }
+                    else {
+                        for (var i = 0; i < data.DASHBOARD_DATA.FALISTEN.length; i++) {
+                            var dat = data.DASHBOARD_DATA.FALISTEN[i];
+
+                            var tr = document.createElement("tr");
+                            $(tr).attr("class", "border-b border-gray-100");
+                            var td1 = document.createElement("td");
+                            $(td1).attr("class", "py-2 text-sm text-gray-800 color-tooltip");
+                            $(td1).html(dat.FANM);
+                            var td2 = document.createElement("td");
+                            $(td2).attr("class", "py-2 text-right text-sm text-gray-800 color-tooltip");
+                            $(td2).html(SetCommaValue(dat.LCAMT) + ' 원');
+                            $(tr).append(td1).append(td2);
+
+                            $("#FA_LIST").append($(tr));
+                        }
+                    }
+
+                    setTimeout(function() {
+                        gLoadPanelInstance().hide();
+                    }, 600);
+                }
+            }
+        });
+
+        var frmData_sub = CreateHeaderElement("divDashboard");
+        var objData_sub = frmData_sub.serialize();
+        objData_sub += '&CL_YM=@(DateTime.Now.ToString("yyyyMM"))&v=1';
+
+        $.ajax({
+            url: '/Home/Dashboard_Calendar',
+            cache: false,
+            async: true,
+            type: "POST",
+            dataType: 'json',
+            data: JSON.stringify(objData_sub),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (data) {
+                btnToday_Click();
+
+                sceduler_obj.option('dataSource', data.DASHBOARD_APPOINT_CALENDAR);
+                sceduler_obj.repaint();
+            }
+        });
+    }
+
+    // 대시보드 결산 공지 내용 확인.
+    function popup_notice_text(obj) {
+        if (obj) {
+            showMessage($(obj).text(), $(obj).next().html(), 'info', function () { }, 'notice-pop');
+        }
+    }
+
+    // 캘린더 일자 클릭 이벤트
+    function Main_CalendarClick(e) {
+        /*
+        schedule_list_obj.option('dataSource', filter_schedule_list_data);
+        schedule_list_obj.repaint();
+        */
+    }
+
+    // 캘린더 일자 아래에 감색점이 있는 경우 이벤트.
+    function Main_CalendarActivateClick(e) {
+    }
+
+    // 현재일 리다이렉트 이벤트
+    function btnToday_Click() {
+        var c_dat = new Date('@(DateTime.Now.ToString("yyyy-MM-dd"))');
+        sceduler_obj.option('currentDate', c_dat);
+    }
+
+    // 캘린더 날짜 바뀔때 이벤트 호출
+    function Calendar_changed(e) {
+        if (e.name == "currentDate") { //debugger;
+           // gLoadPanelInstance().show();
+
+            const date = e.value;
+            const ym = `${date.getFullYear()}${date.getMonth() + 1}`;
+
+            var frmData = CreateHeaderElement("divDashboard");
+            var objData = frmData.serialize();
+            objData += '&CL_YM=' + ym + '&v=1';
+
+            $.ajax({
+                url: '/Home/Dashboard_Calendar',
+                cache: false,
+                async: true,
+                type: "POST",
+                dataType: 'json',
+                data: JSON.stringify(objData),
+                error: function (html) {
+                    alert(html);
+                },
+                success: function (data) {
+                    sceduler_obj.option('dataSource', data.DASHBOARD_APPOINT_CALENDAR);
+                    sceduler_obj.repaint();
+                }
+            });
+        }
+    }
+
+    function schedler_appointSet(data, idx, element) {
+        var backColor = 'transparent';
+        if (data.appointmentData.START_DT.indexOf('T') > 0) {
+            var stdt = data.appointmentData.START_DT.match(/08\:00/i) ? 'CLDD' : 'FUNDDT';
+            if (stdt == 'FUNDDT') {
+                backColor = 'rgb(255, 87, 36, .37)';
+            }
+        }
+
+        $(element).parent().css('background', 'transparent').css('box-shadow', 'unset');
+        $(element).css('background', backColor);
+        $(element).css('margin-top', '-9px').css('margin-left', '-6px');
+        //if (backColor != 'transparent') {
+        //    $(element).css('margin-top', '-8.7rem');
+        //}
+    }
+
+    function scheduler_set(e) {
+        e.element.find('.dx-scheduler .dx-scheduler-a11y-status-container').hide();
+        e.element.find('.dx-scheduler-date-table-row > .dx-scheduler-date-table-cell.dx-scheduler-date-table-current-date').append('<div class="circle-currdate"></div>');
+        if ($('.dx-scheduler-navigator-next').prev().is('.dx-scheduler-navigator-previous') == true) {
+            $('.dx-scheduler-navigator-next').parent().append($('.dx-scheduler-navigator-next'));
+        }
+    }
+</script>

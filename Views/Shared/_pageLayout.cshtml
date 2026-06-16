@@ -1,0 +1,195 @@
+﻿@using WJW_EVS
+@{
+    LoginResult auth = CFL.SessionGet<LoginResult>(Context.Session, CFL.Session_USER_INFO);
+
+    WJW_DTO.AuthResult authsession = CFL.SessionGet<WJW_DTO.AuthResult>(Context.Session, CFL.Session_AuthInfo);
+
+    // 테마 코드
+    string LayoutTheme = authsession.THEMECSS ?? "default";
+
+    string ScriptTimeStamp = DateTime.Now.ToString("yyMMdd") + Guid.NewGuid().ToString("N").Substring(0, 12);
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="~/js/pub/theme.js?v=@ScriptTimeStamp"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>@(auth.COMPANYNM) EVS</title>
+    <style data-defcolor='ctrl'>
+        :root {
+            --evs-ctrl-backcolor: #009Bff;
+            --evs-ctrl-fontcolor: #ffffff;
+        }
+    </style>
+    <link href="~/css/pub/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/pub/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/css/pub/themes.css?v=@ScriptTimeStamp" rel="stylesheet">
+    <link id="dx-theme-css" href="~/css/devextreme/dx.light.compact.css" rel="stylesheet">
+    <link href="~/css/pub/devextreme-form.css?v=@ScriptTimeStamp" rel="stylesheet">
+    <link href="~/css/pub/devextreme-table.css?v=@ScriptTimeStamp" rel="stylesheet">
+    <link href="~/css/pub/custom.css?v=@ScriptTimeStamp" rel="stylesheet">
+    <link href="/fontawesome-free/css/all.css" rel="stylesheet">
+
+    <script src="~/lucide/lucide.min.js"></script>
+
+    <!-- 웅진 표준 및 사이트 JS -->
+
+    <script src="~/js/common.js?v=@ScriptTimeStamp"></script>
+    <script src="~/js/Site.js"></script>
+    @*
+        <!-- 언어변환 js 파일 -->
+        <script src="~/js/language/lang.common.js"></script>
+        <script src="~/js/language/lang.function.js" asp-append-version="true"></script>
+    *@
+
+    @* Excel Export 관련 참조 라이브러리 *@
+    <script src="~/js/exceljs.min.js"></script>
+    <script src="~/js/FileSaver.min.js"></script>
+    <script src="~/js/polyfill.min.js"></script>
+
+    @*접속자 표시*@
+    <script>
+        window['defaultConfig'] = {
+            userName: '@(auth.USERNM)'
+        };
+        if (localStorage.getItem('tabsEnabled') == undefined) {
+            localStorage.setItem('tabsEnabled', 'true');
+        }
+        window['theme_cnt'] = 1; // 테마 CSS 두어번 변경 이슈로 인한 처리.
+        setTimeout(function() { if (window.HeaderManager) { window.HeaderManager.updateTabsToggleButton(); } }, 500);
+
+        // 테마 코드 세팅.
+        if (window.ThemeManager) {
+            window.ThemeManager.setColorTheme("@LayoutTheme");
+        }
+    </script>
+</head>
+<body>
+    <!-- DevExtreme Drawer 레이아웃 -->
+    <div id="drawer">
+        <!-- 메인 콘텐츠 영역 -->
+        <div class="main-wrapper">
+            <!-- 헤더 -->
+            <!--header id="header" class="main-header"-->
+            <!-- 헤더 내용은 JavaScript로 렌더링 -->
+            <!--/header>
+
+            <!-- 탭 바: 초기 진입부터 영역 확보, TabManager가 내용 채움 -->
+            <div id="tabs-container" class="tabs-container tabs-bar-always-visible" role="tablist" aria-label="탭 네비게이션"></div>
+
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- 토스트 컨테이너 -->
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <script src="~/js/devextreme/jquery.min.js"></script>
+    <script src="~/js/pub/bootstrap.bundle.min.js"></script>
+    <script src="~/js/devextreme/dx.all.js"></script>
+    <script src="~/js/devextreme/aspnet/dx.aspnet.mvc.js"></script>
+    <script src="/js/vendor.js" asp-append-version="true"></script>
+
+    <!-- 커스텀 JS -->
+    <script src="/js/pub/page-utils.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/devextreme-manager.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/router.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/sidebar.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/tab-manager.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/header.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/iframe-bridge.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/app-initializer.js?v=@ScriptTimeStamp"></script>
+    <script src="/js/pub/main.js?v=@ScriptTimeStamp"></script>
+
+    <!-- iframe 기반이므로 부모 창에서는 페이지별 초기화 스크립트 제거 -->
+    <!-- 각 페이지 파일에서 자체적으로 초기화됨 -->
+    <!-- loadPanel -->
+    @(Html.DevExtreme().LoadPanel()
+        .ID("loadPanel")
+        .ShadingColor("rgba(0,0,0,0.4)")
+        .Visible(false)
+        .ShowIndicator(true)
+        .ShowPane(true)
+        .Shading(true)
+        )
+
+    <style>
+        #loadPanel:has(.ring-panel) {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            background-color: rgba(0,0,0,.4);
+            z-index: 4900;
+        }
+        #loadPanel > .ring-panel {
+            display: block;
+            width: 2.5rem;
+            height: 2.5rem;
+            margin: auto;
+            margin-top: calc((100dvh - 2.5rem) / 2);
+            background: url(/Images/loading-ring.png) center center no-repeat;
+            background-size: contain;
+            animation: lucid-spinner-rotate 0.9s linear infinite;
+        }
+    </style>
+    <script>
+        //LoadPanel
+        function gLoadPanelInstance() {
+            try {
+                if ($("#loadPanel").dxLoadPanel("instance")) {
+                    $("#loadPanel").dxLoadPanel("instance").dispose();
+                    $("#loadPanel").html('');
+
+                    $("#loadPanel").addClass('d-none');
+                    $("#loadPanel").html('<div class="text-center ring-panel"></div><div class="text-center" style="color: #f2f2f2; margin-top: 6px;">Loading..</div>');
+                }
+            }
+            catch(nn) { }
+
+            function show() {
+                $("#loadPanel").removeClass('d-none');
+            }
+
+            function hide() {
+                $("#loadPanel").addClass('d-none');
+            }
+
+            return {
+                show, hide
+            };
+        }
+
+        // 메인 외의 다른페이지의 닫기 버튼
+        function closeTab(tab_iframe_id) {
+            if (window.TabManager && tab_iframe_id) {
+                tab_iframe_id = tab_iframe_id.replace(/tab\-|\-iframe/gi, '');
+                window.TabManager.removeTab(tab_iframe_id);
+            }
+        }
+
+        // 사이드바 열기
+        function openSidebar() {
+            // .toggle-collapse
+            var sidebar_btn = document.querySelector('#sidebarToggle');
+            if (sidebar_btn.querySelector('.toggle-collapse').style.display == 'none') {
+                sidebar_btn.click();
+            }
+        }
+
+        // 사이드바 닫기
+        function closeSidebar() {
+            // .toggle-collapse
+            var sidebar_btn = document.querySelector('#sidebarToggle');
+            if (sidebar_btn.querySelector('.toggle-collapse').style.display != 'none') {
+                sidebar_btn.click();
+            }
+        }
+    </script>
+</body>
+</html>

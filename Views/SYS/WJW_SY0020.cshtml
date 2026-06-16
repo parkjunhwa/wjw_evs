@@ -1,0 +1,263 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : WJW_SY0020
+    //  FORM NAME  : 시스템별 메뉴 관리
+    //  CREATOR    : 김정환
+    //  CREATED    : 2021.03.02
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities.SYS
+
+@model WJW_SY0020
+
+@{
+	string strResponseCode = Model.ResponseCode ?? string.Empty;
+	string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+<div id="divWJW_SY0020">
+	<!-- Content Header (Page header) -->
+	 
+
+	<section class="content">
+		<div class="container-fluid">
+			<div class="searchWrap">
+				<div class="row">
+					<div class="col-md-4 col-lg-4">
+						<div class="form-group form-inline">
+							<div class="costom_label" data-lang="LBL_00018">시스템코드/명</div>
+							<div class="flex-fill">
+								@(Html.DevExtreme().SelectBoxFor(m => m.SYSCD)
+									.ID("WJW_SY0020_cboSYSCD")
+									.DataSource(d => d
+										.Mvc()
+										.Controller("ControlBase")
+										.LoadAction("GetSelectBoxBase")
+										.LoadParams(new { _QRYTP = "SYSTEM_LIST", _LANG = new JS("gLangCode") })
+										.Key("CODE")
+										.LoadMode(DataSourceLoadMode.Processed)
+									)
+									.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+									.DeferRendering(false)
+									.DisplayExpr("NAME")
+									.ValueExpr("CODE")
+									.OnContentReady("function(e) { WJW_SY0020_cboSYSCD_OnContentReady(e); }")
+									.OnValueChanged("function(e) { WJW_SY0020_cboSYSCD_OnValueChanged(e); }")
+									)
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>			
+			<div class="row">
+				<div class="col-12">
+					@(Html.DevExtreme().TreeList<WJW_EVS_SYSMENU>()
+						.ID("WJW_SY0020_tree1")
+						.DataSource(Model.WJW_EVS_SYSMENU, "MENUID")
+						.KeyExpr("MENUID")
+						.ParentIdExpr("PARENT")
+
+						.AutoExpandAll(true)
+						.ColumnAutoWidth(true)
+						.WordWrapEnabled(true)
+						.ShowBorders(true)
+						.FocusedRowEnabled(true)
+						.RowAlternationEnabled(true)
+						.HoverStateEnabled(true)
+
+						.Editing(editing => editing
+						.Mode(GridEditMode.Batch)
+						.AllowAdding(true)
+						.AllowUpdating(true)
+						.AllowDeleting(true)
+						)
+
+						.Columns(columns =>
+						{
+							columns.Add().Type(TreeListCommandColumnType.Buttons).Width(60).Buttons(btn =>
+							{
+								btn.Add().Name(TreeListColumnButtonName.Add).Icon("add");
+								btn.Add().Name(TreeListColumnButtonName.Cancel).Icon("revert");
+								btn.Add().Name(TreeListColumnButtonName.Delete).Icon("trash");
+								btn.Add().Name(TreeListColumnButtonName.Undelete).Icon("revert");
+							}).Fixed(true).FixedPosition(FixedPosition.Left);
+							columns.AddFor(m => m.MENUNM).Caption(new JS("setDxCaption('LBL_00019')")).MinWidth(250).ValidationRules(vr => vr.AddRequired().Message(new JS("getMessage('메뉴명을 입력 하십시오.')"))).Fixed(true);  //메뉴명
+							columns.AddFor(m => m.MENUID).Caption(new JS("setDxCaption('LBL_00020')")).MinWidth(120).ValidationRules(vr => vr.AddRequired().Message(new JS("getMessage('메뉴ID를 입력 하십시오.')"))).Fixed(true);    //메뉴ID
+							columns.AddFor(m => m.MENUTYPE).Width(100).MinWidth(100).Caption(new JS("setDxCaption('LBL_00245')"))   //구분
+									.Lookup(lookup => lookup
+										.DataSource(new[] {
+											"GROUP",
+											"FORM"
+										})
+									);
+							columns.AddFor(m => m.MENUICON).Caption(new JS("setDxCaption('LBL_00021')")).MinWidth(120); //메뉴아이콘
+							columns.AddFor(m => m.PAGENAME).Caption(new JS("setDxCaption('LBL_00022')")).MinWidth(250);  //메뉴경로
+							columns.AddFor(m => m.SORTKEY).Caption(new JS("setDxCaption('LBL_00023')")).Width(60).MinWidth(40).ValidationRules(vr => vr.AddRequired().Message(new JS("getMessage('정렬순서를 입력 하십시오.')"))).DataType(GridColumnDataType.Number);  //정렬순서
+							columns.AddFor(m => m.USEYN).Caption(new JS("setDxCaption('LBL_00014')")).Width(60).MinWidth(40);   //사용여부
+							columns.AddFor(m => m.EXTFIELD1).Caption(new JS("setDxCaption('LBL_00024')")).MinWidth(250);    //추가필드1
+							columns.AddFor(m => m.EXTFIELD2).Caption(new JS("setDxCaption('LBL_00025')")).MinWidth(250);    //추가필드2
+							columns.AddFor(m => m.EXTFIELD3).Caption(new JS("setDxCaption('LBL_00026')")).MinWidth(250);    //추가필드3
+							columns.AddFor(m => m.MEMO).Caption(new JS("setDxCaption('LBL_00015')")).MinWidth(250); //비고
+						})
+						.ColumnAutoWidth(true)
+						.OnInitialized("function(e) { WJW_SY0020_tree1_Init(e); }")
+						.OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e, TreetoolbarCustom(e, 'WJW_SY0020_tree1')); }")
+						.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+						.OnEditorPreparing("function (e) { WJW_SY0020_tree1_OnEditorPreparing(e); }")
+						)
+				</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<script type="text/javascript">
+	//TreeList 인스턴스
+	var WJW_SY0020_tree1;
+
+	window.onload = function () {
+		WJW_SY0020_OnLoad();
+	}
+
+	var WJW_SY0020_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+
+		WJW_SY0020_AdjustSize();
+	}
+
+    var WJW_SY0020_AdjustSize = function () {
+        var reHeight = getPageHeight("pageBody", "0", "");
+
+        if (reHeight > 0) {
+            WJW_SY0020_tree1.option("height", reHeight);
+        }
+	}
+
+	//조회버튼 클릭
+	var btn_Search_OnClick_WJW_SY0020 = function () {
+		//조회할 헤더 Model 객체 생성
+		var frmData = CreateHeaderElement("divWJW_SY0020");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0020/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					setTimeout(function () {
+						expandAll("WJW_SY0020_tree1");
+					}, LoadDataSource(WJW_SY0020_tree1, result.WJW_EVS_SYSMENU));
+
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//저장버튼 클릭
+	var btn_Save_OnClick_WJW_SY0020 = function () {
+
+		//그리드 필수입력 체크
+		if (!isGridValid(WJW_SY0020_tree1)) return;
+
+		//저장 확인
+		YesNoMsg(getMessage('저장 하시겠습니까?'), function () { OnSaving_WJW_SY0020(); });
+	}
+
+	//데이터 저장
+	var OnSaving_WJW_SY0020 = function () {
+		let inputArray = [];
+
+		inputArray.push({
+			frmDivID: "divWJW_SY0020",
+			Details: [
+				{ gridType: WJW_SY0020_tree1.NAME, gridId: "WJW_SY0020_tree1", listId: "WJW_EVS_SYSMENU" }
+			]
+		});
+
+		//저장 Model 객체 생성
+		var frmData = CreateSaveElement(inputArray);
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/WJW_SY0020/Post',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(WJW_SY0020_tree1, result.WJW_EVS_SYSMENU);
+
+					//처리메세지(success, warning, info)
+					MsgBox("success", getMessage('저장 되었습니다.'));
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+
+	}
+
+	//SelectBox Render
+	var firstRender_WJW_SY0020 = true;
+
+	//SelectBox onContentReady
+	function WJW_SY0020_cboSYSCD_OnContentReady (e) {
+		if (firstRender_WJW_SY0020) {
+			e.component.getDataSource().load().done(function (res) {
+				e.component.option("value", eval('res[0].' + e.component.option('valueExpr')));
+			});
+
+			firstRender_WJW_SY0020 = false;
+		}
+	}
+
+	//SelectBox OnValueChanged
+	var WJW_SY0020_cboSYSCD_OnValueChanged = function (e) {
+		//조회버튼 클릭
+		btn_Search_OnClick_WJW_SY0020();
+	}
+
+	//TreeList Init
+	var WJW_SY0020_tree1_Init = function (e) {
+		WJW_SY0020_tree1 = e.component;
+	}
+
+	//Tree Preparing
+	var WJW_SY0020_tree1_OnEditorPreparing = function (e) {
+		if (e.row.rowType === "data" && e.dataField == "MENUID") {
+			e.editorOptions.disabled = !e.row.isNewRow;
+		}
+	}
+
+</script>

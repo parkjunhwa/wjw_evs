@@ -1,0 +1,609 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : EVS_AD0201
+    //  FORM NAME  : 공지사항 등록
+    //  CREATOR    : 안수진
+    //  CREATED    : 2023.12.14
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+@using WJW_DTO.Entities.Common
+@using WJW_EVS.Entities;
+@using WJW_EVS.DTO.AD;
+@using WJW_EVS
+
+@model EVS_AD0201
+
+@{
+    OADM oOADM = new OADM();
+    ODIM oODIM = new ODIM();
+
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.OADM != null) oOADM = Model.AUTH.OADM;
+        if (Model.AUTH.ODIM != null) oODIM = Model.AUTH.ODIM;
+    }
+
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+<style>
+    #EVS_AD0201_txtANNOUNCECONTENT > .ql-container {
+        background-color: #fff;
+    }
+</style>
+<div id="divEVS_AD0201">
+    <!-- Content Header (Page header) -->
+
+    <div class="modal-header">
+        <h5 class="modal-title" id="title_EVS_AD0201"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+    </div>
+    <div class="modal-body" id="ModalBody">
+        <!--입력 폼 -->
+        <div class="dashboard-card mb-2 p-2 py-md-2">
+            <div class="row gy-2 gx-4 align-items-end">
+                <div class="col-12 col-md-4">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_01034">공지ID</label>
+                        </div>
+                        <div class="col">
+                            @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSNOTICE_H.ANNOUNCEID)
+                                .ID("EVS_AD0201_txtANNOUNCEID")
+                                .ShowClearButton(false)
+                                .Disabled(true)
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_01035">공지기간</label>
+                        </div>
+                        <div class="col d-flex gap-1">
+                            @(Html.DevExtreme().DateBoxFor(m => m.WJW_EVS_SYSNOTICE_H.FROMDT)
+                                .ID("EVS_AD0201_dtFROMDT")
+                                .ShowClearButton(false)
+                                .Type(DateBoxType.Date)
+                                .CalendarOptions(opt => opt.MaxZoomLevel(CalendarZoomLevel.Month))
+                                .DisplayFormat(oOADM.DATE_FORMAT)
+                                .UseMaskBehavior(true)
+                                .ValidationMessageMode(ValidationMessageMode.Always)
+                                .Width("49%")
+                            )
+                            @(Html.DevExtreme().DateBoxFor(m => m.WJW_EVS_SYSNOTICE_H.TODT)
+                                .ID("EVS_AD0201_dtTODT")
+                                .ShowClearButton(false)
+                                .Type(DateBoxType.Date)
+                                .CalendarOptions(opt => opt.MaxZoomLevel(CalendarZoomLevel.Month))
+                                .DisplayFormat(oOADM.DATE_FORMAT)
+                                .UseMaskBehavior(true)
+                                .ValidationMessageMode(ValidationMessageMode.Always)
+                                .Width("50%")
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-2">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_01273">결산공지</label>
+                        </div>
+                        <div class="col">
+                            @(Html.DevExtreme().CheckBoxFor(m => m.WJW_EVS_SYSNOTICE_H.CLYN)
+                                .ID("EVS_AD0201_chkCLYN")
+                                .Width("20px")
+                                .OnValueChanged("function(e) { OnNoticeCLYN(e); }")
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-2">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_01303">익월 자금집행일</label>
+                        </div>
+                        <div class="col">
+                            @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSNOTICE_H.FUNDDT)
+                                .ID("EVS_AD0201_txtFUNDDT")
+                                .Width("100%")
+                                .ShowClearButton(true)
+                                //.OnValueChanged("function(e) { EVS_AD02H_FUNDDT_Changed(e); }")
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_00650">제목</label>
+                        </div>
+                        <div class="col">
+                            @(Html.DevExtreme().TextBoxFor(m => m.WJW_EVS_SYSNOTICE_H.ANNOUNCETITLE)
+                                .ID("EVS_AD0201_txtANNOUNCETITLE")
+                                .ShowClearButton(false)
+                                .ValidationMessageMode(ValidationMessageMode.Always)
+                                .MaxLength(100)
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-2">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_01274">결산 년/월</label>
+                        </div>
+                        <div class="col">
+                            @(Html.DevExtreme().DateBoxFor(m => m.WJW_EVS_SYSNOTICE_H.CLPD)
+                            .ID("EVS_AD0201_dtCLPD")
+                            .ShowClearButton(false)
+                            .CalendarOptions(opt => opt.MaxZoomLevel(CalendarZoomLevel.Year))
+                            .DisplayFormat("yyyy-MM")
+                            .UseMaskBehavior(true)
+                            .Width("100%")
+							)
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-2">
+                    <div class="row g-1 g-md-2 align-items-center">
+                        <div class="col-auto" style="min-width: 100px;">
+                            <label for="modalControlTitle" class="form-label mb-0 small text-muted d-block text-start"
+                                   style="width: 100%;" data-lang="LBL_01275">익월 마감일</label>
+                        </div>
+                        <div class="col">
+                            @(Html.DevExtreme().NumberBoxFor(m => m.WJW_EVS_SYSNOTICE_H.CLDD)
+                                .ID("EVS_AD0201_txtCLDD")
+                                .Width("100%")
+                                .Max(31)
+                                .Min(1)
+                                .ShowClearButton(false)
+                                .ShowSpinButtons(false)
+                                .Mode(NumberBoxMode.Text)
+                            )
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-card p-0 m-0">
+            @(Html.DevExtreme().HtmlEditorFor(m => m.WJW_EVS_SYSNOTICE_H.ANNOUNCECONTENT)
+               .ID("EVS_AD0201_txtANNOUNCECONTENT")
+               .Height(400)
+               .ValidationMessageMode(ValidationMessageMode.Always)
+               .Toolbar(toolbar => toolbar.Items(
+               items => {
+                   items.Add().Name(HtmlEditorToolbarItem.Undo);
+                   items.Add().Name(HtmlEditorToolbarItem.Redo);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add()
+                       .Name("size")
+                       .AcceptedValues(new[] { "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" });
+                   items.Add()
+                       .Name("font")
+                       .AcceptedValues(new[] { "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" });
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.Bold);
+                   items.Add().Name(HtmlEditorToolbarItem.Italic);
+                   items.Add().Name(HtmlEditorToolbarItem.Strike);
+                   items.Add().Name(HtmlEditorToolbarItem.Underline);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.AlignLeft);
+                   items.Add().Name(HtmlEditorToolbarItem.AlignCenter);
+                   items.Add().Name(HtmlEditorToolbarItem.AlignRight);
+                   items.Add().Name(HtmlEditorToolbarItem.AlignJustify);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.OrderedList);
+                   items.Add().Name(HtmlEditorToolbarItem.BulletList);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add()
+                       .Name("header")
+                       .AcceptedValues(new JS("[false, 1, 2, 3, 4, 5]"));
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.Color);
+                   items.Add().Name(HtmlEditorToolbarItem.Background);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.Link);
+                   items.Add().Name(HtmlEditorToolbarItem.Image);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.Clear);
+                   items.Add().Name(HtmlEditorToolbarItem.CodeBlock);
+                   items.Add().Name(HtmlEditorToolbarItem.Blockquote);
+                   items.Add().Name(HtmlEditorToolbarItem.Separator);
+                   items.Add().Name(HtmlEditorToolbarItem.InsertTable);
+                   items.Add().Name(HtmlEditorToolbarItem.DeleteTable);
+                   items.Add().Name(HtmlEditorToolbarItem.InsertRowAbove);
+                   items.Add().Name(HtmlEditorToolbarItem.InsertRowBelow);
+                   items.Add().Name(HtmlEditorToolbarItem.DeleteRow);
+                   items.Add().Name(HtmlEditorToolbarItem.InsertColumnLeft);
+                   items.Add().Name(HtmlEditorToolbarItem.InsertColumnRight);
+                   items.Add().Name(HtmlEditorToolbarItem.DeleteColumn);
+                    })
+                    .Multiline(false)
+                )
+                .MediaResizing(m => m.Enabled(true))
+            )
+        </div>
+        <div class="row d-none">
+            <div class="col-md-12 col-lg-12">
+                <div class="form-group form-inline">
+                    @(Html.DevExtreme().FileUploader()
+                        .ID("EVS_AD0201_upFile")
+                        .Multiple(false)
+                        .Accept("*")
+                        .UploadMode(FileUploadMode.Instantly)
+                        .UploadUrl("/EVS_AD0201/FileUpload")
+                        .OnUploaded("upFile_Uploaded")
+                        .ShowFileList(false)
+                        .SelectButtonText(new JS("setDxCaption('BTN_00022')"))
+                        .LabelText(new JS("setDxCaption('업로드 대상 파일을 선택하세요...')"))
+                    )
+                </div>
+            </div>
+        </div>
+        <div class="row d-none">
+            <div class="col-md-12 col-lg-12">
+                @(Html.DevExtreme().DataGrid<WJW_EVS_SYSNOTICE_ATT>()
+                        .ID("EVS_AD0201_grd1")
+                        .DataSource(Model.WJW_EVS_SYSNOTICE_ATT, new[] { "ROWNB", "ANNOUNCEID", "LINEID" })
+                        .KeyExpr(new[] { "ROWNB", "ANNOUNCEID", "LINEID" })
+                        .Height(200)
+                        .ShowBorders(true)
+                        //.RemoteOperations(true)
+                        .RepaintChangesOnly(true)
+                        .FocusedRowEnabled(true)
+                        .RowAlternationEnabled(true)
+                        .HoverStateEnabled(true)
+                        .ColumnAutoWidth(true)
+
+                        .Editing(e => e
+                            .Mode(GridEditMode.Batch)
+                            .AllowAdding(false)
+                            .AllowDeleting(true)
+                            .AllowUpdating(true)
+                        )
+
+                        .Columns(columns =>
+                        {
+                            columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+                            {
+                                btn.Add().Name(GridColumnButtonName.Delete).Icon("trash").Hint("행 삭제");
+                                btn.Add().Name(GridColumnButtonName.Undelete).Icon("revert").Hint("행 삭제취소");
+                            });
+                            columns.AddFor(m => m.ROWNB).Caption("#").Width(40).AllowEditing(false).Alignment(HorizontalAlignment.Center);
+                            columns.AddFor(m => m.ORGFILE)
+                                .Caption(new JS("setDxCaption('LBL_00223')"))   // 파일명
+                                .MinWidth(300)
+                                .AllowEditing(false)
+                                .CellTemplate(@<text><a href="#" onclick="EVS_AD0201_OpenFileURL('<%- data.CMPID %>','<%- data.FILEPATH %>');"><%= data.ORGFILE %></a></text>)
+                               // .CellTemplate(@<text><a href="<%- data.FILEPATH %>" download="<%= data.FILEPATH %>"><%= data.ORGFILE %></a></text>)
+                                .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+                            columns.AddFor(m => m.FILEPATH).Visible(false);
+                            columns.AddFor(m => m.FILESIZE)
+                                .Caption(new JS("setDxCaption('LBL_00198')"))   // 파일사이즈
+                                .Width(150)
+                                .AllowEditing(false)
+                                .DataType(GridColumnDataType.Number)
+                                .Format(oOADM.FORMAT_NUMBER)
+                                .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_NUMBER));
+                            columns.AddFor(m => m.FILETP)
+                                .Caption(new JS("setDxCaption('LBL_00199')"))   // 파일유형
+                                .Width(150)
+                                .AllowEditing(false)
+                                .Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE));
+                            columns.AddFor(m => m.ANNOUNCEID).Visible(false);
+                            columns.AddFor(m => m.LINEID).Visible(false);
+                        })
+                        .Scrolling(s =>
+                        {
+                            s.Mode(GridScrollingMode.Standard);
+                            s.ShowScrollbar(ShowScrollbarMode.OnHover);
+                        })
+                        .OnInitialized("function(e) { EVS_AD0201_grd1_Init(e); }")
+                        .OnToolbarPreparing("function(e) { OnStdToolbarPreparing(e); }")
+                        .OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center'); OnDisabledColumnColor(e); }")
+                    )
+            </div>
+        </div>
+    </div>
+    @*디테일 팝업 페이지 버튼*@
+    @await Html.PartialAsync("_DetailBtnLayout", Model)
+
+</div>
+
+<script type="text/javascript">
+
+    var EVS_AD0201_grd1;
+
+    //화면 로드 후 데이터 조회
+    window.onload = function () {
+        EVS_AD0201_OnLoad();
+    }
+
+    var EVS_AD0201_OnLoad = function () {
+        var Message = decodeURIComponent('@strResponseMessage');
+
+        if (Message) {
+            ErrorMsg('@strResponseCode', Message);
+        }
+
+        if (getEditorValue("EVS_AD0201_txtANNOUNCEID") == "") {
+            const today = new Date();
+            const oneYearLater = new Date();
+            oneYearLater.setFullYear(today.getFullYear() + 1);
+
+            setEditorValue("EVS_AD0201_dtFROMDT", today);
+            setEditorValue("EVS_AD0201_dtTODT", oneYearLater);
+
+            // 공지 신규 일때 기본값 세팅. (체크 N, 비활성)
+            $("#EVS_AD0201_chkCLYN").dxCheckBox("instance").option("value", false);
+            $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("value", "");
+            $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("disabled", true);
+            $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("value", null);
+            $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("disabled", true);
+            $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("value", null);
+            $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("disabled", true);
+        }
+        else {
+            if (!$("#EVS_AD0201_chkCLYN").dxCheckBox("instance").option("value")) {
+                // 공지 신규 아닐때 기본값 세팅. (체크 N, 비활성)
+                $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("value", "");
+                $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("disabled", true);
+                $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("value", null);
+                $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("disabled", true);
+                $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("value", null);
+                $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("disabled", true);
+            }
+        }
+
+        EVS_AD0201_AdjustSize();
+    }
+
+    //Grid Init
+    var EVS_AD0201_grd1_Init = function (e) {
+        EVS_AD0201_grd1 = e.component;
+    }
+
+    // 신규버튼 클릭
+    var btn_New_OnClick_EVS_AD0201 = function () {
+        if (typeof (EVS_AD0200_HTO_ShowDetail) == 'function') {
+            EVS_AD0200_HTO_ShowDetail("");
+        }
+    }
+
+    var EVS_AD0201_AdjustSize = function () {
+
+        var reHeight = getPageHeight("pageBody", "4", "");
+
+        if (reHeight > 0) {
+            $("#EVS_AD0201_txtANNOUNCECONTENT").dxHtmlEditor('instance').option('height', reHeight);
+        }
+	}
+
+    //저장 버튼 클릭
+    var btn_Save_OnClick_EVS_AD0201 = function () {
+
+        //필수입력 컨트롤 메세지 처리
+        setEditorValidator("EVS_AD0201_txtANNOUNCEID", _vrRequired, getMessage('제목을 입력 하십시오.'));
+        setEditorValidator("EVS_AD0201_dtFROMDT", _vrRequired, getMessage('공지시작일을 입력 하십시오.'));
+        setEditorValidator("EVS_AD0201_dtTODT", _vrRequired, getMessage('공지종료일을 입력 하십시오.'));
+        setEditorValidator("EVS_AD0201_txtANNOUNCECONTENT", _vrRequired, getMessage('내용을 입력 하십시오.'));
+
+        //필수입력 체크
+        if (!isEditorValid("EVS_AD0201_txtANNOUNCEID")) {
+            ErrorMsg("-1", getMessage("제목을 입력 하십시오."));
+            return;
+        }
+        if (!isEditorValid("EVS_AD0201_dtFROMDT")) {
+            ErrorMsg("-1", getMessage("공지시작일을 입력 하십시오."));
+            return;
+        }
+        if (!isEditorValid("EVS_AD0201_dtTODT")) {
+            ErrorMsg("-1", getMessage("공지종료일을 입력 하십시오."));
+            return;
+        }
+        if (!isEditorValid("EVS_AD0201_txtANNOUNCECONTENT")) {
+            ErrorMsg("-1", getMessage("내용을 입력 하십시오."));
+            return;
+        }
+
+        //저장 확인
+        YesNoMsg(getMessage('저장 하시겠습니까?'), function () { OnSaving(); });
+    }
+
+    //삭제 버튼 클릭
+    function btn_Delete_OnClick_EVS_AD0201() {
+        //삭제 확인
+        YesNoMsg(getMessage('삭제 하시겠습니까?'), function () { OnDeleting(); });
+    }
+
+    //저장
+    var OnSaving = function () {
+
+        let inputArray = [];
+
+        inputArray.push({
+            frmDivID: "divEVS_AD0201",
+            Details: [
+                { gridType: EVS_AD0201_grd1.NAME, gridId: "EVS_AD0201_grd1", listId: "WJW_EVS_SYSNOTICE_ATT" }
+            ]
+        });
+
+        //저장 Model 객체 생성
+        var frmData = CreateSaveElement(inputArray);
+        var objData = frmData.serialize();
+
+        // 결산년월 값 재세팅. (날짜가 들어간 경우에 적용.)
+        if (objData.match(/\.CLPD\=([0-9,._-]+)\&/gi)) {
+            var dat_CLPD = objData.match(/\.CLPD\=([0-9,._-]+)\&/gi)[0].replace(/([^0-9]+)/gi, '').substr(0, 6);
+            objData = objData.replace(/\.CLPD\=([0-9,._-]+)\&/gi, '.CLPD=' + dat_CLPD + '&');
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: '/EVS_AD0201/Post',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    setEditorValue("EVS_AD0201_txtANNOUNCEID", result.WJW_EVS_SYSNOTICE_H.ANNOUNCEID);
+                    //데이터 로드
+                    LoadDataSource(EVS_AD0201_grd1, result.WJW_EVS_SYSNOTICE_ATT); // Grid
+
+                    //처리메세지(success, warning, info)
+                    MsgBox("success", getMessage('저장 되었습니다.'));
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    //삭제
+    var OnDeleting = function () {
+
+        //삭제할 헤더 Model 객체 생성
+        var frmData = CreateHeaderElement("divEVS_AD0201");
+        var objData = frmData.serialize();
+
+        // 결산년월 값 재세팅. (날짜가 들어간 경우에 적용.)
+        if (objData.match(/\.CLPD\=([0-9,._-]+)\&/gi)) {
+            var dat_CLPD = objData.match(/\.CLPD\=([0-9,._-]+)\&/gi)[0].replace(/([^0-9]+)/gi, '').substr(0, 6);
+            objData = objData.replace(/\.CLPD\=([0-9,._-]+)\&/gi, '.CLPD=' + dat_CLPD + '&');
+        }
+
+        $.ajax({
+            type: "POST",
+            url: '/EVS_AD0201/Delete',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //신규 버튼 클릭
+                    btn_New_OnClick_EVS_AD0201();
+
+                    //처리메세지(success, warning, info)
+                    MsgBox("success", getMessage('삭제 되었습니다.'));
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    function upFile_Uploaded(e) {
+        var vResonse = JSON.parse(e.request.response);
+
+        EVS_AD0201_grd1.addRow();
+        EVS_AD0201_grd1.cellValue(0, "FILEPATH", vResonse.FILEPATH);
+        EVS_AD0201_grd1.cellValue(0, "FILESIZE", vResonse.FILESIZE);
+        EVS_AD0201_grd1.cellValue(0, "ORGFILE", vResonse.ORGFILE);
+        EVS_AD0201_grd1.cellValue(0, "FILETP", vResonse.FILETP);
+    }
+
+    // URL OPEN
+    var EVS_AD0201_OpenFileURL = function (strCMPID, strFILEURL) {
+        window.open(strFILEURL, '_blank');
+    }
+
+    // 결산공지 체크 여부
+    function OnNoticeCLYN(e) {
+        if(window.event) {
+            if (window.event.type != 'click') { return; }
+
+            if (e.value) {
+                $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("disabled", false);
+                $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("disabled", false);
+                $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("value", 1);
+                $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("disabled", false);
+                $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("value", null);
+            }
+            else {
+                $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("value", "");
+                $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("disabled", true);
+                $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("value", null);
+                $("#EVS_AD0201_txtCLDD").dxNumberBox("instance").option("disabled", true);
+                $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("value", null);
+                $("#EVS_AD0201_txtFUNDDT").dxTextBox("instance").option("disabled", true);
+            }
+        }
+    }
+
+    // 자금집행일 유효성 검사 및 입력 이벤트
+    function EVS_AD02H_FUNDDT_Changed(e) {
+        // 허용 문자 = 숫자, 콤마
+        // 숫자 허용 = 1 ~ 31 범위에서, 결산년월의 익월 기준 날짜만 허용.
+
+        var CLPD = $("#EVS_AD0201_dtCLPD").dxDateBox("instance").option("value");
+        if (!CLPD) {
+            MsgBox("warning", getMessage('결산 년/월 입력 후 입력해야 합니다.'));
+            setEditorValue("EVS_AD0201_txtFUNDDT", '');
+            return;
+        }
+
+        // 익월 말일
+        var next_month = wjs_isDate(CLPD) == false ? new Date(CLPD + '-01') : new Date(CLPD);
+        next_month.setMonth(next_month.getMonth() + 1);
+        next_month = next_month.toJSON().split('T')[0];
+        var next_month_endDay = new Date(next_month.split(/\-/i)[0], next_month.split(/\-/i)[1], 0);
+        next_month_endDay = next_month_endDay.getDate() + '';
+
+        // 입력한 일자 유효성..
+        var FUNDDT = getEditorValue("EVS_AD0201_txtFUNDDT");
+        if (isEmpty(FUNDDT) == false) {
+
+            // 콤마 외의 다른 문자 제거.
+            if (FUNDDT.match(/[^0-9\,]/gi)) {
+                //setEditorValue("EVS_AD0201_txtFUNDDT", FUNDDT.replace(/[^0-9\,]/gi, ''));
+                MsgBox("warning", getMessage('일자수, 콤마 외의 다른문자는 허용되지 않습니다.'));
+                setEditorValue("EVS_AD0201_txtFUNDDT", '');
+                return;
+            }
+
+            // 익월 말일보다 큰 숫자가 있으면 내용 제거 및 메세지
+            var days = FUNDDT.split(/\,/gi);
+            if (days.filter(x => parseInt(x) > parseInt(next_month_endDay)).length > 0) {
+                MsgBox("warning", getMessage('익월 말일은 ' + next_month_endDay + '일 입니다.'));
+                setEditorValue("EVS_AD0201_txtFUNDDT", '');
+                return;
+            }
+            if (days.filter(x => parseInt(x) <= 0).length > 0) {
+                MsgBox("warning", getMessage('1일 보다 작은 일자는 입력 할 수 없습니다.'));
+                setEditorValue("EVS_AD0201_txtFUNDDT", '');
+                return;
+            }
+
+            // 유효성 끝난 뒤, trim
+            if (FUNDDT.match(/^[\,| |\r|\t|\n]|[\,| |\r|\t|\n]$/gi)) {
+                setEditorValue("EVS_AD0201_txtFUNDDT", FUNDDT.replace(/^[\,| ]|[\,| ]$/gi, ''));
+            }
+        }
+    }
+</script>

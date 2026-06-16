@@ -1,0 +1,547 @@
+.tWrap {
+    width: 100%;
+    border-top: 1px solid #d9d9d9;
+    margin-bottom: 10px;
+    clear: both;
+}
+
+.tWrapPOS {
+    width: 100%;
+    margin: 1px;
+    clear: both;
+    justify-content: center;
+}
+
+.notvisible {
+    display: none;
+}
+
+th.wTh {
+    /*width: 139px;*/
+    background: #f7f7f7;
+    text-align: left;
+    color: #444;
+    letter-spacing: -0.5px;
+    height: 41px;
+    border-right: 1px solid #d9d9d9;
+    border-bottom: 1px solid #d9d9d9;
+    padding-left: 10px;
+    padding-right: 10px;
+    word-wrap: normal;
+    word-break: break-all;
+    font-size: 14px;
+    font-family: 'Noto Sans KR', Verdana;
+}
+
+.require::before {
+    content: '* ';
+    color: #dc3545;
+    font-weight: bold;
+}
+
+td.wTd {
+    height: 41px;
+    border-right: 1px solid #d9d9d9;
+    border-bottom: 1px solid #d9d9d9;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #666;
+}
+
+th.wTh:first-child {
+    border-left: 1px solid #d9d9d9;
+}
+
+th.wThWide:first-child {
+    border-left: 1px solid #d9d9d9;
+}
+
+/* Table 안에 Table th, td 추가할때 */
+td.addTable {
+    padding: 0;
+}
+
+th.addTh {
+    width: 139px;
+    background: #f7f7f7;
+    text-align: left;
+    padding-left: 10px;
+    color: #555;
+    letter-spacing: -0.5px;
+    height: 41px;
+    border-right: 1px solid #d9d9d9;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+td.addTd {
+    height: 41px;
+    border-right: 1px solid #d9d9d9;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #666;
+}
+
+    td.addTd:last-child {
+        border-right: 0px;
+    }
+
+/* Table 안에 Table td만 있는것을 추가할때 */
+td.onlyTd {
+    height: 41px;
+    padding-right: 5px;
+    color: #666;
+}
+
+    td.onlyTd:first-child {
+        padding-left: 10px;
+    }
+
+    td.onlyTd:last-child {
+        padding-right: 10px;
+    }
+
+tr.topBorder {
+    border-top: 1px solid #d9d9d9;
+}
+
+.wd6p {
+    width: 6% !important;
+}
+
+.wd10p {
+    width: 10% !important;
+}
+
+.wd15p {
+    width: 15% !important;
+}
+
+.wd20p {
+    width: 20% !important;
+}
+
+.wd25p {
+    width: 25% !important;
+}
+
+.wd30p {
+    width: 30% !important;
+}
+
+.wd35p {
+    width: 35% !important;
+}
+
+.wd40p {
+    width: 40% !important;
+}
+
+.wd45p {
+    width: 45% !important;
+}
+
+.wd47p {
+    width: 47% !important;
+}
+
+.wd50p {
+    width: 50% !important;
+}
+
+.wd55p {
+    width: 55% !important;
+}
+
+.wd60p {
+    width: 60% !important;
+}
+
+.wd65p {
+    width: 65% !important;
+}
+
+.wd70p {
+    width: 70% !important;
+}
+
+.wd75p {
+    width: 75% !important;
+}
+
+.wd78p {
+    width: 78% !important;
+}
+
+.wd79p {
+    width: 79.5% !important;
+}
+
+.wd80p {
+    width: 80% !important;
+}
+
+.wd85p {
+    width: 85% !important;
+}
+
+.wd90p {
+    width: 90% !important;
+}
+
+.wd95p {
+    width: 95% !important;
+}
+
+.wd100p {
+    width: 100% !important;
+}
+
+.disabled_column {
+    background-color: #ebebeb;
+}
+
+.dx-revert-button {
+    display: none !important;
+}
+
+.dashboardWrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.dashboardWrap .dashboardBox {
+    flex: 0 1 calc(50% - 5px);
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dashboardWrap .dashboardBox2 {
+    flex: 0 1 calc(66.1% );
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader {
+    padding: 14px 16px 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dashboardWrap .dashboardBox2 .dashboardBoxHeader2 {
+    padding: 14px 16px 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader strong {
+    font-weight: 500;
+    font-size: 16px;
+    color: #313535;
+}
+
+.dashboardWrap .dashboardBox2 .dashboardBoxHeader2 strong {
+    font-weight: 500;
+    font-size: 16px;
+    color: #313535;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap {
+    display: flex;
+    align-items: center;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap .radioGroupWrap {
+    display: flex;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap .radioGroupWrap .radioWrap {
+    margin-right: 15px;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap .radioGroupWrap .radioWrap input {
+    display: none;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap .radioGroupWrap .radioWrap input + label {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    cursor: pointer;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap .radioGroupWrap .radioWrap input + label::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 100%;
+    border: 1px solid #abb5be;
+    margin-right: 3px;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxHeader .optionWrap .radioGroupWrap .radioWrap input:checked + label::before {
+    border: 1px solid #fff;
+    background-image: url(../images/input_checkbox_checked.png);
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxBody {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 20px 30px;
+}
+
+.dashboardWrap .dashboardBox .dashboardBoxBody > div {
+    flex: 0 1 50%;
+}
+
+.paddingZeroBox {
+    padding-left: 15px;
+    padding-right: 0px;
+}
+
+.paddingZeroBoxMid {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.paddingZeroBoxLast {
+    padding-left: 0px;
+    padding-right: 15px;
+}
+
+.chart-body {
+    padding: 8px 16px;
+}
+
+.detail-margin {
+    margin-left: 0px;
+    margin-right: auto;
+}
+
+.grid_color_red {
+    color: red;
+}
+
+
+
+.dashboardBox .dx-datagrid {
+    border-radius: 0
+}
+.dashboardBox .dx-datagrid.dx-datagrid-borders {
+    border-width: 1px 0;
+}
+.dashboardBox .dx-datagrid-headers .dx-header-row td:nth-child(1) {
+    border-radius: 0;
+}
+
+.db_title {
+    padding: 14px 0 8px;
+    display: flex;
+    justify-content: flex-end;
+}
+.db_title .form-group {
+    margin: 0;
+}
+.db_title .costom_label{
+    font-size: 15px;
+    text-align: right;
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.dashboardWrap .dashboardBox.wrapper {
+    background-color: transparent;
+    border: 0;
+}
+.dashboardBox.wrapper .dashboardBox + .dashboardBox{
+    margin-top: 8px;
+}
+
+
+.panel .panel-cont .dx-scheduler-container {
+    padding: 0 12px;
+    height: auto;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-scheduler-navigator {
+    float: none;
+    min-width: auto;
+    max-width: 100%;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-toolbar .dx-toolbar-after {
+    display: none;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-toolbar .dx-toolbar-before {
+    width: 100%;
+    padding: 0;
+    position: static;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-buttongroup-wrapper .dx-button-mode-contained,
+.panel .panel-cont .dx-scheduler-container .dx-buttongroup-wrapper .dx-button-mode-contained .dx-icon {
+    color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+    border: 0;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-scheduler-navigator .dx-button-text {
+    font-size: 16px;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-toolbar-item {
+    display: block;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-buttongroup {
+    width: 100%;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-buttongroup-wrapper {
+    justify-content: space-between;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-scheduler-navigator-caption {
+    text-align: center;
+}
+
+.panel .panel-cont .dx-scheduler-container .dx-scheduler-header {
+    background: none;
+    border: 0
+}
+
+.panel .panel-cont .dx-scheduler-work-space,
+.panel .panel-cont .dx-scheduler-date-table-cell,
+.panel .panel-cont .dx-scheduler-header-panel-cell,
+.panel .panel-cont .dx-scheduler-header-panel {
+    border: 0;
+}
+
+.panel .panel-cont .dx-scheduler-header-panel {
+    margin: 0;
+}
+
+.panel .panel-cont .dx-scheduler-date-table {
+    border-collapse: separate;
+    border-spacing: 2px 0;
+}
+
+.panel .panel-cont .dx-scheduler-date-table-cell {
+    text-align: center;
+    vertical-align: middle;
+    color: #303640;
+    border-radius: 6px;
+    height: 36px;
+    position: relative;
+    font-size: 14px;
+}
+
+.panel .panel-cont .dx-scheduler-all-day-table-cell.dx-scheduler-focused-cell,
+.panel .panel-cont .dx-scheduler-date-table-cell.dx-scheduler-focused-cell {
+    color: var(--evs-ctrl-backcolor);
+    font-weight: 600;
+    box-shadow: unset;
+}
+
+.panel .panel-cont .dx-button-has-text.dx-scheduler-navigator-caption > .dx-button-content {
+    display: inline;
+}
+
+.panel .panel-cont .dx-scheduler-work-space-month:not(.dx-scheduler-work-space-vertical-grouped) .dx-scrollable.dx-scheduler-date-table-scrollable,
+.panel .panel-cont .dx-scheduler-work-space-month:not(.dx-scheduler-work-space-vertical-grouped) .dx-scrollable.dx-scheduler-sidebar-scrollable {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.panel .panel-cont .dx-scheduler-work-space-month:not(.dx-scheduler-work-space-vertical-grouped) .dx-scrollable.dx-scheduler-date-table-scrollable .dx-scrollable-content,
+.panel .panel-cont .dx-scheduler-work-space-month:not(.dx-scheduler-work-space-vertical-grouped) .dx-scrollable.dx-scheduler-sidebar-scrollable .dx-scrollable-content {
+    min-height: max-content;
+}
+
+.panel .panel-cont .dx-scheduler-all-day-table-cell.dx-state-focused, .dx-scheduler-date-table-cell.dx-state-focused {
+    background-color: transparent;
+}
+
+.panel .panel-cont .dx-scheduler-all-day-table-cell.dx-state-hover.dx-state-focused, .dx-scheduler-date-table-cell.dx-state-hover.dx-state-focused {
+    background-color: rgba(255,97,20,.1);
+}
+
+.panel .panel-cont .dx-scheduler-date-table-other-month {
+    opacity: 0;
+}
+
+.panel .panel-cont .dx-scheduler-date-table-cell-text {
+    padding: 0 0 7px;
+}
+
+.panel .panel-cont .dx-scheduler-first-group-cell {
+    color: tomato;
+}
+
+.panel .panel-cont .dx-scheduler-last-group-cell {
+    color: #0172E1;
+}
+
+.panel .panel-cont .dx-scheduler-date-table-current-date {
+    background: unset;
+    font-weight: 600;
+    color: var(--evs-ctrl-backcolor);
+}
+
+.panel .panel-cont .dx-scheduler-date-table-cell.event {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.panel .panel-cont .dx-scheduler-date-table-cell.event:after {
+    content: "";
+    display: inline-flex;
+    border-bottom: 4px solid orange;
+    width: 16px;
+    position: absolute;
+    bottom: 3px;
+    left: calc(50% - 8px);
+}
+
+.dx-scheduler-work-space-month:not(.dx-scheduler-work-space-count):not(.dx-scheduler-work-space-vertical-grouped) .dx-scheduler-date-table-scrollable-content {
+    height: auto;
+}
+
+.dx-scheduler-appointment.dx-scheduler-appointment-empty.dx-state-focused:before {
+    background: unset !important;
+}
+
+.dx-scheduler-date-table-row > .dx-scheduler-date-table-cell {
+    position: relative;
+    z-index: 2;
+}
+
+.dx-scheduler-date-table-row > .dx-scheduler-date-table-cell.dx-state-hover {
+    background-color: unset;
+}
+
+.dx-scheduler-scrollable-appointments .dx-scheduler-appointment.dx-scheduler-appointment-empty > .dx-scheduler-appointment-content {
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+}
+
+.dx-scheduler-scrollable-appointments .dx-scheduler-appointment.dx-scheduler-appointment-empty {
+    position: absolute;
+    z-index: 1;
+    bottom: .54rem;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.dx-scheduler-all-day-table-cell.dx-state-focused, .dx-scheduler-date-table-cell.dx-state-focused {
+    background-color:  transparent !important;
+}

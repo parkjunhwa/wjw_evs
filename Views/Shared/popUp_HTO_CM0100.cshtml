@@ -1,0 +1,194 @@
+﻿@using WJW_EVS.DTO.Common;
+@using WJW_EVS
+
+@(Html.DevExtreme().Popup()
+    .ID("popHTO_CM0100")
+    .Visible(false)
+    .Title("연락정보") // 교수 선택
+    .ShowCloseButton(false)
+    .MaxWidth(600)
+    .MaxHeight(520)
+    .MinWidth(CFL.Popup_MinWidth)
+    .MinHeight(CFL.Popup_MinHeight)
+    .Width(CFL.Popup_Width)
+    .Height(CFL.Popup_Height)
+    .ContentTemplate(new TemplateName("popup-HTO_CM0100"))
+)
+
+@using (Html.DevExtreme().NamedTemplate("popup-HTO_CM0100"))
+{
+    <div id="divPopupHTO_CM0100" style="height: 100%;">
+        @{
+            await Html.RenderPartialAsync("~/Views/Common/HTO_CM0100.cshtml", new HTO_CM0100());
+        }
+    </div>
+}
+
+<script type="text/javascript">
+    var CUSENO;
+    var ShowPopUp_HTO_CM0100 = function (objData) {
+       
+        CUSENO = objData.conCUSENO;
+
+        
+       
+        $.ajax({
+            url: '/HTO_CM0100/Index',
+            cache: false,
+            async: true,
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(objData),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (data) {
+                
+                $("#popHTO_CM0100").dxPopup("show");
+
+                $("#divPopupHTO_CM0100").html(data); //replace our form content
+
+                if (wbLangCode !== 'ko' || gLangCode !== wbLangCode) setLanguageForTag('div');
+
+                if (typeof (HTO_CM0100_OnLoad) == 'function') {
+                    HTO_CM0100_OnLoad(CUSENO);
+                }
+            }
+        });
+    }
+
+    // 공통팝업 닫기
+    var HidePopUp_HTO_CM0100 = function () {
+        $("#popHTO_CM0100").dxPopup("hide");
+    }
+
+    var HTO_CM0100_OnLoad = function (strCUSENO) {
+        // btn_Search_OnClick_HTO_CM0100_HTO(strCUSENO);
+    }
+
+
+    var HTO_CM0100_grd_InitNewRow = function (e) {
+
+        var rows = HTO_CM0100_grd.getVisibleRows();
+        var rowCnt = rows.length;
+        var vMaxRow = 0;
+        var vCurSeq = 0;
+        var addRowCk = "";
+
+
+        for (var iLoop = 0; iLoop < rowCnt; iLoop++) {
+            vCurSeq = toInt(HTO_CM0100_grd.cellValue(iLoop, "ROWNB"));
+
+
+            if (vCurSeq > vMaxRow) {
+                vMaxRow = vCurSeq;
+            }
+        }
+        e.data.ROWNB = vMaxRow + 1;
+        //    e.data.SEQ = vMaxRow + 1;
+
+
+    }
+
+    // Grid Init
+    var HTO_CM0100_grd_Init = function (e) {
+        HTO_CM0100_grd = e.component;
+
+    }
+
+    var btn_Search_OnClick_HTO_CM0100_HTO = function (strCUSENO) {
+        var frmData = CreateHeaderElement("divHTO_CM0100_HTO");
+        var objData = frmData.serialize();
+        objData = objData + "&conCUSENO=" + strCUSENO + "&";
+        CUSENO = strCUSENO;
+        
+        $.ajax({
+            type: 'POST',
+            url: '/HTO_CM0100/Get',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            success: function (result) {
+
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                    ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                }
+                else {
+                    //데이터 로드
+
+                    LoadDataSource(HTO_CM0100_grd, result.WJW_HTO_CM0100_GRID);
+
+                    // 변수 초기화
+                    strItemCD = "";
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+
+    // 저장 Button
+    var HTO_CM0100_btnSave_Click = function (e) {
+        
+        //YesNoMsg(getMessage('저장 하시겠습니까?'), function () { OnSaving_HTO_CM0100_HTO(); });
+        OnSaving_HTO_CM0100_HTO();
+        //저장 확인
+    }
+
+    // 저장
+    var OnSaving_HTO_CM0100_HTO = function () {
+
+        
+
+        let inputArray = [];
+        var frmData = CreateHeaderElement("divHTO_CM0100_HTO");
+
+        inputArray.push({
+            frmDivID: "divHTO_CM0100_HTO",
+            Details: [
+                { gridType: HTO_CM0100_grd.NAME, gridId: "HTO_CM0100_grd", listId: "WJW_HTO_CM0100_GRID" }
+            ]
+        });
+
+
+        var frmData = CreateSaveElement(inputArray);
+        var objData = frmData.serialize();
+        objData = objData + "&conCUSENO=" + CUSENO + "&";
+
+        $.ajax({
+            type: 'POST',
+            url: '/HTO_CM0100/Post',
+            dataType: 'json',
+            beforeSend: function () {
+                gLoadPanelInstance().show();
+            },
+            data: JSON.stringify(objData),
+            error: function (html) {
+                alert(html);
+            },
+            success: function (result) {
+                if (!isEmpty(result.ResponseCode)) {
+                    //에러메세지
+                   // ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+                    DevExpress.ui.notify(result.ResponseMessage, "error", 1500);
+                }
+                else {
+                    //데이터 로드
+                    //MsgBox("success", getMessage('저장 되었습니다.'));
+                    btn_Search_OnClick_HTO_CM0100_HTO(CUSENO);
+                    btn_Search_OnClick_EVS_TR0010_HTO();
+
+                    DevExpress.ui.notify("저장 되었습니다", "success", 1500);
+                    //  $("#HTO_TR0011_Modal").modal("hide");
+                }
+            },
+            complete: function () {
+                gLoadPanelInstance().hide();
+            }
+        });
+    }
+</script>

@@ -1,0 +1,41 @@
+@using WJW_EVS.Models
+
+<style>
+    .iframe100 {
+        position: absolute;
+        top: 40px;
+        left: 0;
+        display: block;
+        border: none;
+        height: 100%;
+        width: 100%;
+    }
+</style>
+
+<script>
+
+    function Login() {
+        window.location = "/Account/Login";
+    }
+
+</script>
+
+<div style="overflow: hidden;">
+    <div style="float: right; padding-top: 5px;">
+        <table>
+            <tr>
+                <td>
+                    <button type="button" class="btn btn-block btn-outline-primary btn-sm" onclick="Login()" data-lang="BTN_00017">로그인</button>
+                </td>
+                <td>
+                    <select id="selectLang" onchange="javascript:changeLanguage(this);" style="border: none;">
+                        <option value="ko" data-lang="ko">한국어</option>
+                        <option value="en" data-lang="en">영어</option>
+                        <option value="zh" data-lang="zh">중국어</option>
+                        <option value="ja" data-lang="ja">일본어</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,246 @@
+﻿@using WJW_DTO.Entities.Common
+
+@model OADM
+
+<div class="modal fade" id="EVS_FI0042_Modal" tabindex="-1" aria-labelledby="EVS_FI0042_ModalLabel"
+     aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-lg modal-dialog-centered" style="max-width:540px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EVS_FI0042_Modal_title">카드사용상세내역</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divPopupEVS_FI0042">
+                <div class="modal-body" id="divEVS_FI0042Form">
+                    <div class="dashboard-card mb-2 p-2 py-md-2">
+                        <div class="row gy-2 gx-4 align-items-end">
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00231">카드번호</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_CARDNO")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00287">승인번호</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_APPROVALNUM")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00288">가맹점 이름</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_COMPANYNAME")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00298">사업자번호</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_COMPANYNUM")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00204">매출유형</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_STATE_YN")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00290">공급가액</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().NumberBox()
+                                        .ID("EVS_FI0042_SUPPLYAMOUNT")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        .Format(Model.FORMAT_SUM)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00183">부가세</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().NumberBox()
+                                        .ID("EVS_FI0042_ADDITIONALTAXAMOUNT")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        .Format(Model.FORMAT_SUM)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00221">봉사료</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().NumberBox()
+                                        .ID("EVS_FI0042_SERVICECHARGE")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        .Format(Model.FORMAT_SUM)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00291">통화구분</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_CURRENCYCODE")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00292">사용일시</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_USEDT")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00293">대표자</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_COMPANYOWNER")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00048">업종</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_MCCODENAME")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00294">과세구분</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_TAXATIONTYPECODE")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 mt-2">
+                                <div class="row g-1 g-md-2 align-items-center">
+                                    <div class="col-auto" style="min-width: 120px;">
+                                        <label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+                                               style="width: 100%;" data-lang="LBL_00053">주소</label>
+                                    </div>
+                                    <div class="col">
+                                        @(Html.DevExtreme().TextBox()
+                                        .ID("EVS_FI0042_COMPANYADDRESS")
+                                        .Disabled(true)
+                                        .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary p-cancel" data-bs-dismiss="modal">확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var EVS_FI0042_btnClose_Click = function () {
+        $("#EVS_FI0042_Modal").modal("hide");
+        gLoadPanelInstance().hide();
+    }
+</script>

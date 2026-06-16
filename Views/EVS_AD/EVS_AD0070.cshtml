@@ -1,0 +1,253 @@
+﻿@*
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : EVS_AD0070
+    //  FORM NAME  : 항목 계정과목 매핑
+    //  CREATOR    : 이여라
+    //  CREATED    : 2025.08.19
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    ///////////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_DTO.Entities.Common
+@using WJW_EVS.Entities;
+@using WJW_EVS.DTO.AD;
+@using WJW_EVS
+
+@model EVS_AD0070
+
+@{
+    string strResponseCode = Model.ResponseCode ?? string.Empty;
+    string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+
+    OADM oOADM = new OADM();
+    if (Model.AUTH != null)
+    {
+        if (Model.AUTH.OADM != null) oOADM = Model.AUTH.OADM;
+    }
+}
+
+<div id="divEVS_AD0070">
+    <!-- Content Header (Page header) -->
+
+	<div class="dashboard-card mb-2 p-2 py-md-2">
+		<div class="row gy-1 gx-4 align-items-end">
+			<div class="col-12 col-md-4">
+				<div class="row g-1 g-md-2 align-items-center">
+					<div class="col-auto" style="min-width: 120px;">
+						<label for="searchSystem" class="form-label mb-0 small text-muted d-block text-start" data-lang="LBL_00083"
+							   style="width: 100%;">사용자 유형</label>
+					</div>
+					<div class="col">
+						@(Html.DevExtreme().SelectBoxFor(m => m.conUTYPECD)
+						.ID("EVS_AD0070_cboUTYPECD")
+						.DataSource(Model.UTYPECD_LIST)
+						.DataSourceOptions(dso => dso.OnLoadError("function(e) { DataSource_onLoadError(e); }"))
+						.DeferRendering(false)
+						.DisplayExpr("NAME")
+						.ValueExpr("CODE")
+						)
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="dashboard-card p-0 m-0">
+		@(Html.DevExtreme().DataGrid<WJW_EVS_AD07H>()
+		.ID("EVS_AD0070_grd1")
+		.DataSource(Model.EVS_AD0070_grd1, new[] { "ROWNB", "CMPID", "UTYPECD" })
+		.KeyExpr(new[] { "ROWNB", "CMPID", "UTYPECD" })
+		.ShowBorders(true) // DataGrid Border
+		.RepaintChangesOnly(true)
+		.FocusedRowEnabled(true)
+		.RowAlternationEnabled(true) // 짝수 row 음영
+		.HoverStateEnabled(true)
+		.ColumnAutoWidth(true) // 컬럼 width -> Grid Width
+		.AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget) // column 조정 가능
+
+		.Paging(paging => paging.PageSize(20))
+		.Pager(pager =>
+		{
+			pager.ShowPageSizeSelector(true);
+			pager.AllowedPageSizes(new[] { 5, 10, 15, 20 });
+			pager.ShowInfo(true);
+			pager.ShowNavigationButtons(true);
+		})
+
+		.Columns(columns =>
+		{
+			columns.Add().Type(GridCommandColumnType.Buttons).Width(40).Buttons(btn =>
+			{
+				btn.Add().Name(GridColumnButtonName.Edit).Visible(true).Icon("edit").OnClick("function(e) { EVS_AD0070_ShowDetail(e.row.data.CMPID,e.row.data.UTYPECD); }");
+			});
+			columns.AddFor(m => m.ROWNB)
+				.Caption("#")
+				.Width(40);
+			columns.AddFor(m => m.UTYPECD)
+				.Caption(new JS("setDxCaption('LBL_01183')"))   // 사용자 유형코드
+				.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE))
+				.CellTemplate(@<text><a href="#" onclick="EVS_AD0070_ShowDetail('<%- data.CMPID %>','<%- data.UTYPECD %>');"><%= data.UTYPECD %></a></text>);
+			columns.AddFor(m => m.UTYPENM)
+				.Caption(new JS("setDxCaption('LBL_01182')"))   // 사용자 유형명
+				.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+			columns.AddFor(m => m.RMK)
+				.Caption(new JS("setDxCaption('LBL_00015')"))   // 비고
+				.Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));
+			columns.Add();
+			columns.AddFor(m => m.CMPID).Visible(false);
+		})
+		.OnInitialized("function(e) { EVS_AD0070_grd1_Init(e); }")
+		.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+		.OnRowDblClick("function(e) { EVS_AD0070_grd1_RowDblClick(e); }")
+		)
+	</div>
+
+</div>
+
+<!-- 팝업 상세화면 -->
+<div class="modal fade" id="EVS_AD0071_Modal" tabindex="-1"
+	 aria-labelledby="ModalLabel" aria-hidden="true" data-bs-backdrop="static"
+	 data-bs-keyboard="false">
+	<div class="modal-dialog modal-dialog-centered modal-xl">
+		<div id="divEVS_AD0071Modal" class="modal-content">
+			@{
+				await Html.RenderPartialAsync("~/Views/EVS_AD/EVS_AD0071.cshtml", new EVS_AD0071());
+			}
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	var EVS_AD0070_grd1;
+
+	window.onload = function () {
+		EVS_AD0070_OnLoad();
+		EVS_AD0070_AdjustSize();
+	}
+
+	var EVS_AD0070_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+	}
+
+    var EVS_AD0070_AdjustSize = function () {
+        var reHeight = getPageHeight("pageBody", "-2", "");
+
+        if (reHeight > 0) {
+            EVS_AD0070_grd1.option("height", reHeight + 12);
+        }
+	}
+
+	// 신규 Button
+	var btn_New_OnClick_EVS_AD0070 = function () {
+		EVS_AD0070_ShowDetail("", "");
+	}
+
+	// 조회 Button
+	var btn_Search_OnClick_EVS_AD0070 = function () {
+		var frmData = CreateHeaderElement("divEVS_AD0070");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/EVS_AD0070/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+                    LoadDataSource(EVS_AD0070_grd1, result.EVS_AD0070_grd1);
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	//Grid Init
+	var EVS_AD0070_grd1_Init = function (e) {
+		EVS_AD0070_grd1 = e.component;
+	}
+
+	//그리드 Row 더블클릭
+	var EVS_AD0070_grd1_RowDblClick = function (e) {
+		//상세화면 Open
+		EVS_AD0070_ShowDetail(e.data.CMPID, e.data.UTYPECD);
+	}
+
+	// 모달 초기화 함수 (공통 유틸리티 사용)
+	function EVS_AD0070_ShowDetailModal() {
+	  PageUtils.initModal({
+		modalId: 'EVS_AD0071_Modal',
+		buttonSelector: '[data-bs-target="#EVS_AD0071_Modal"]',
+		titleId: 'title_EVS_AD0071',
+		titleText: '항목 계정과목 매핑 설정',
+		onShow: function (modal) {
+
+		},
+		onShown: function (modal) {
+		  setTimeout(() => {
+
+		  }, 100);
+		},
+		onHidden: function (modal) {
+
+		}
+	  });
+	}
+
+	//상세화면 Open
+    var EVS_AD0070_ShowDetail = function (strCMPID, strUTYPECD) {
+		if (isEmpty(strCMPID)) strCMPID = "";
+        if (isEmpty(strUTYPECD)) strUTYPECD = "";
+
+		var objData = new Object();
+		objData.LANG = gLangCode;
+		objData.conCMPID = strCMPID;
+        objData.conUTYPECD = strUTYPECD;
+
+		$.ajax({
+			url: '/EVS_AD0071/Get',
+			cache: false,
+			async: true,
+			type: "POST",
+			contentType: "application/json; charset=utf-8",
+			data: JSON.stringify(objData),
+			error: function (html) {
+				alert(html);
+			},
+			success: function (data) {
+				$("#EVS_AD0071_Modal").modal("show");
+
+				$("#divEVS_AD0071Modal").html(data); //replace our form content
+
+				EVS_AD0070_ShowDetailModal();
+
+				if (typeof (EVS_AD0071_OnLoad) == 'function') {
+					EVS_AD0071_OnLoad();
+				}
+			}
+		});
+	}
+
+	//모달창 Hide
+	$("#EVS_AD0071_Modal").on('hide.bs.modal', function () {
+		// 조회
+		btn_Search_OnClick_EVS_AD0070();
+	});
+
+</script>

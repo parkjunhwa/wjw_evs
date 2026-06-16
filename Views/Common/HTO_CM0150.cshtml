@@ -1,0 +1,196 @@
+﻿@*
+    //////////////////////////////////////////////////////////////////////////////////
+    //  FORM ID    : HTO_CM0150
+    //  FORM NAME  : 예산통제 프로젝트 팝업
+    //  CREATOR    : 이여라
+    //  CREATED    : 2026.01.23
+    //  MODIFIER   :
+    //  MODIFIED   :
+    //  COMMENTS   :
+    //////////////////////////////////////////////////////////////////////////////////
+*@
+
+@using WJW_EVS.Entities.Common
+@using WJW_EVS.DTO.Common
+@using WJW_EVS.Entities
+@using WJW_EVS
+
+@model HTO_CM0150
+
+@{
+	WJW_DTO.Entities.Common.OADM oOADM = new WJW_DTO.Entities.Common.OADM();
+	
+	if (Model.AUTH != null) oOADM = Model.AUTH.OADM;
+
+	string strResponseCode = Model.ResponseCode ?? string.Empty;
+	string strResponseMessage = Model.ResponseMessage ?? string.Empty;
+}
+
+<div id="divHTO_CM0150Form">
+	
+	<div class="modal-body" id="divHTO_CM0150Form">
+		<!-- 예산통제 프로젝트 입력 폼 -->
+		<div class="dashboard-card mb-2 p-2 py-md-2">
+			<div class="row gy-2 gx-4 align-items-end">
+				<div class="col-12 col-md-6 mt-2">
+					<div class="row g-1 g-md-2 align-items-center">
+						<div class="col-auto" style="min-width: 120px;">
+							<label for="searchCustomer" class="form-label mb-0 small text-muted d-block text-start"
+								   style="width: 100%;" data-lang="LBL_00147">코드/이름</label>
+						</div>
+						<div class="col">
+							@(Html.DevExtreme().TextBoxFor(m => m.conPRJCD)
+							.ID("HTO_CM0150_txt_PRJCD")
+							.ShowClearButton(false)
+							.MaxLength(100)
+							.OnFocusIn("function (e) { HTO_CM0150_txt_PRJCD_OnFocusIn(e); }")
+							.OnFocusOut("function (e) { HTO_CM0150_txt_PRJCD_OnFocusOut(e); }")
+							.OnEnterKey("function (e) { HTO_CM0150_btn_Search_Click(null); }")
+							.OnInitialized("function(e) { setTimeout (function() { e.component.focus(); }, 500); }")
+							)
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- 예산통제 프로젝트 선택 테이블 -->
+		<div class="dashboard-card p-0 m-0">
+			@(Html.DevExtreme().DataGrid<OPRJ>()
+			.ID("HTO_CM0150_grd1")
+			.DataSource(Model.POPUP_RESULT_LIST, new[] { "ROWNB", "CMPID", "PRJCD" })
+			.KeyExpr(new[] { "ROWNB", "CMPID", "PRJCD" })
+
+			.ShowBorders(true)
+				   			//.RemoteOperations(true)
+			.RepaintChangesOnly(true)
+			.FocusedRowEnabled(true)
+			.RowAlternationEnabled(true)
+			.HoverStateEnabled(true)
+			.ColumnAutoWidth(true)
+			.AllowColumnResizing(true).ColumnResizingMode(ColumnResizingMode.Widget)
+			.ColumnResizingMode(ColumnResizingMode.Widget)
+			.ColumnMinWidth(CFL.Popup_Col_MinWidth)
+
+			.Paging(paging => paging.PageSize(10))
+			.Pager(pager =>
+			{
+				pager.ShowPageSizeSelector(false);
+									   			//pager.AllowedPageSizes(new[] { 5, 10, 15, 20 });
+				pager.ShowInfo(true);
+				pager.ShowNavigationButtons(true);
+			})
+
+			.Columns(columns =>
+			{
+				columns.AddFor(m => m.ROWNB).Caption("#").Width(30);
+				columns.AddFor(m => m.PRJCD).Caption(new JS("setDxCaption('LBL_00151')")).Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_CODE));   // 프로젝트 코드
+				columns.AddFor(m => m.PRJNM).Caption(new JS("setDxCaption('LBL_00152')")).Alignment(Utils.ToHorizontalAlignment(oOADM.DALIGN_TEXT));   // 프로젝트 이름
+			})
+			.OnInitialized("function(e) { HTO_CM0150_grd1_Init(e); }")
+			.OnCellPrepared("function (e) { OnStdHeaderAlign(e, 'center', 'middle'); }")
+			.OnRowClick("function(e) { HTO_CM0150_grd1_RowClick(e); }")
+			.OnRowDblClick("function(e) { HTO_CM0150_grd1_RowDblClick(e); }")
+			)
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-outline-secondary p-search" onclick="HTO_CM0150_btn_Search_Click(null);">조회</button>
+		<button type="button" class="btn btn-primary p-ok" onclick="HTO_CM0150_btn_Confirm_Click(null);">확인</button>
+		<button type="button" class="btn btn-secondary p-cancel" data-bs-dismiss="modal">취소</button>
+	</div>
+
+</div>
+
+<script type="text/javascript">
+	var HTO_CM0150_grd1;
+	var HTO_CM0150_txt_PRJCD;
+	var selctedROW_HTO_CM0150_grd1 = null;
+	var strRetMethod = "@Model.pReturnMethod";
+
+	window.onload = function () {
+		HTO_CM0150_OnLoad();
+	}
+
+	var HTO_CM0150_OnLoad = function () {
+		var Message = decodeURIComponent('@strResponseMessage');
+
+		if (Message) {
+			ErrorMsg('@strResponseCode', Message);
+		}
+	}
+
+	var HTO_CM0150_grd1_Init = function (e) {
+		HTO_CM0150_grd1 = e.component;
+	}
+
+	var HTO_CM0150_txt_PRJCD_OnFocusIn = function (e) {
+
+		HTO_CM0150_txt_PRJCD = e.component;
+		HTO_CM0150_txt_PRJCD._$element[0].classList.add("dx-state-hover");
+		HTO_CM0150_txt_PRJCD._$element[0].classList.add("dx-state-focused");
+		//HTO_CM0150_txt_PRJCD._$element.addClass("dx-state-hover");
+		//HTO_CM0150_txt_PRJCD._$element.addClass("dx-state-focused");
+	}
+
+	var HTO_CM0150_txt_PRJCD_OnFocusOut = function (e) {
+
+		HTO_CM0150_txt_PRJCD = e.component;
+		HTO_CM0150_txt_PRJCD._$element[0].classList.remove("dx-state-hover");
+		HTO_CM0150_txt_PRJCD._$element[0].classList.remove("dx-state-focused");
+		//HTO_CM0150_txt_PRJCD._$element.removeClass("dx-state-hover");
+		//HTO_CM0150_txt_PRJCD._$element.removeClass("dx-state-focused");
+	}
+
+	var HTO_CM0150_grd1_RowClick = function (e) {
+		selctedROW_HTO_CM0150_grd1 = e.data;
+	}
+
+	var HTO_CM0150_grd1_RowDblClick = function (e) {
+		eval(strRetMethod)("@Model.pCodeCtrlName", e.data, "@Model.pCodeColumn", @Model.pCodeRow);
+		HidePopUp_HTO_CM0150();
+	}
+
+	var HTO_CM0150_btn_Search_Click = function (e) {
+
+		var frmData = CreateHeaderElement("divHTO_CM0150Form");
+		var objData = frmData.serialize();
+
+		$.ajax({
+			type: 'POST',
+			url: '/HTO_CM0150/Get',
+			dataType: 'json',
+			beforeSend: function () {
+				gLoadPanelInstance().show();
+			},
+			data: JSON.stringify(objData),
+			success: function (result) {
+
+				if (!isEmpty(result.ResponseCode)) {
+					//에러메세지
+					ErrorMsg(result.ResponseCode, getMessage(result.ResponseMessage));
+				}
+				else {
+					//데이터 로드
+					LoadDataSource(HTO_CM0150_grd1, result.POPUP_RESULT_LIST);
+				}
+			},
+			complete: function () {
+				gLoadPanelInstance().hide();
+			}
+		});
+	}
+
+	var HTO_CM0150_btn_Confirm_Click = function (e) {
+		// 선택된 행이 없으면 깂을 리턴하지 않고 그냥 닫음
+		if (selctedROW_HTO_CM0150_grd1 != null && selctedROW_HTO_CM0150_grd1 != undefined) {
+			eval(strRetMethod)("@Model.pCodeCtrlName", selctedROW_HTO_CM0150_grd1, "@Model.pCodeColumn", @Model.pCodeRow);
+		}
+        HidePopUp_HTO_CM0150();
+	}
+
+	var HTO_CM0150_btn_Cancel_Click = function (e) {
+        HidePopUp_HTO_CM0150();
+	}
+
+</script>

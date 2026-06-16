@@ -1,0 +1,242 @@
+﻿@using WJW_DTO.Entities.Common
+@model OADM
+
+<div class="modal fade" id="EVS_FI0044_Modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-full" role="document" style="max-width:700px; max-height:400px;">
+        <div class="modal-content modal-content-full">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    <!--
+                    <img src="~/Content/Images/MessageBox/info.png" />
+                    -->
+                    <span data-lang="LBL_00286">카드사용상세내역</span>
+                </h5>
+                @*<button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>*@
+            </div>
+            <div id="divEVS_FI0044Modal" class="modal-body">
+                <section>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00231">
+                                        카드번호
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_CARDNO")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00287">
+                                        승인번호
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_APPROVALNUM")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-lg-12">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00288">
+                                        가맹점 이름
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_COMPANYNAME")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00298">
+                                        사업자번호
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_COMPANYNUM")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00204">
+                                        매출유형
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_STATE_YN")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00290">
+                                        공급가액
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().NumberBox()
+                                            .ID("EVS_FI0044_SUPPLYAMOUNT")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                            .Format(Model.FORMAT_SUM)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00183">
+                                        부가세
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().NumberBox()
+                                            .ID("EVS_FI0044_ADDITIONALTAXAMOUNT")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                            .Format(Model.FORMAT_SUM)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00221">
+                                        봉사료
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().NumberBox()
+                                            .ID("EVS_FI0044_SERVICECHARGE")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                            .Format(Model.FORMAT_SUM)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00291">
+                                        통화구분
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_CURRENCYCODE")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00292">
+                                        사용일시
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_USEDT")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00293">
+                                        대표자
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_COMPANYOWNER")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00048">
+                                        업종
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_MCCODENAME")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-6">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00294">
+                                        과세구분
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_TAXATIONTYPECODE")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-lg-12">
+                                <div class="form-group form-inline">
+                                    <div class="costom_label" data-lang="LBL_00053">
+                                        주소
+                                    </div>
+                                    <div class="flex-fill">
+                                        @(Html.DevExtreme().TextBox()
+                                            .ID("EVS_FI0044_COMPANYADDRESS")
+                                            .Disabled(true)
+                                            .ShowClearButton(false)
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <div class="form-group form-inline" style="float:right !important">
+                    <button id="EVS_FI0044_btnClose" class="btn btnBlue" style="width:100px" type="button" onclick="EVS_FI0044_btnClose_Click();">
+                        <i class="fa fa-times mr-1"></i>
+                        <span data-lang="BTN_00007">창 닫기</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var EVS_FI0044_btnClose_Click = function () {
+        $("#EVS_FI0044_Modal").modal("hide");
+        gLoadPanelInstance().hide();
+    }
+</script>
