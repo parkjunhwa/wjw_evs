@@ -681,16 +681,14 @@ const SidebarManager = (function () {
     // 나머지 모든 사이드바 링크의 active를 제거한다. 비동기 경쟁/잔존 active로 여러 개가 파래지는 문제를 결정적으로 차단.
     function enforceSingleActive(targetPage) {
         if (!targetPage) return;
-        const norm = (u) => (window.Router && window.Router.normalizeUrl)
-            ? window.Router.normalizeUrl(u) : normalizeUrlForMatch(u);
-        const target = norm(targetPage);
+        const target = resolveNormalizedUrl(targetPage);
         const allLinks = Array.from(document.querySelectorAll('.sidebar-menu-link'));
         const keep = new Set();
         allLinks.forEach(link => {
             if (link.tagName !== 'A') return;
             const href = link.getAttribute('href');
             if (!href || href === '#') return;
-            if (norm(href) === target) {
+            if (resolveNormalizedUrl(href) === target) {
                 keep.add(link);
                 // 상위 부모 체인 링크도 유지(has-active-child 표시) — while 반복(재귀 미사용)
                 let parentItem = link.closest('.dx-menu-item-has-submenu');
@@ -717,45 +715,20 @@ const SidebarManager = (function () {
     }
 
     function updateMenuActiveStateCore(url) {
-        // Router의 normalizeUrl 함수 사용 (동일한 정규화 로직 보장)
-        function normalizeUrl(urlStr) {
-            if (window.Router && window.Router.normalizeUrl) {
-                return window.Router.normalizeUrl(urlStr);
-            }
-            // Router가 없으면 fallback
-            return normalizeUrlForMatch(urlStr);
-        }
-
-        // 탭이 활성화되어 있으면 활성화된 탭의 페이지를 우선 사용 (현재 보고 있는 1개만 active)
+        const normalizeUrl = resolveNormalizedUrl;
         let targetPage;
         if (url) {
-            // 전달된 URL이 있으면 사용 (Router에서 정규화된 URL 전달)
-            targetPage = normalizeUrl(url);
+            targetPage = resolveNormalizedUrl(url);
+        } else if (window.TabManager && window.TabManager.isTabsEnabled && window.TabManager.isTabsEnabled()) {
+            const debugState = window.TabManager.getDebugState ? window.TabManager.getDebugState() : null;
+            const activeTab = debugState && debugState.tabs
+                ? debugState.tabs.find(t => t.id === debugState.activeTabId)
+                : null;
+            targetPage = activeTab && activeTab.href
+                ? resolveNormalizedUrl(activeTab.href)
+                : resolveNormalizedUrl(getCurrentPageFromRouter());
         } else {
-            // 탭이 활성화되어 있으면 활성화된 탭의 페이지를 가져오기
-            if (window.TabManager && window.TabManager.isTabsEnabled && window.TabManager.isTabsEnabled()) {
-                const debugState = window.TabManager.getDebugState ? window.TabManager.getDebugState() : null;
-                if (debugState && debugState.activeTabId && debugState.tabs) {
-                    const activeTab = debugState.tabs.find(t => t.id === debugState.activeTabId);
-                    if (activeTab && activeTab.href) {
-                        // 활성화된 탭의 href에서 페이지 추출
-                        const filename = activeTab.href;
-                        targetPage = normalizeUrl(filename === '/Main/Index' || filename === '/Home/Index' ? '/Home/Dashboard' : filename);
-                    } else {
-                        // 활성화된 탭이 없으면 Router에서 현재 페이지 가져오기
-                        const currentPageFromRouter = getCurrentPageFromRouter();
-                        targetPage = normalizeUrl(currentPageFromRouter);
-                    }
-                } else {
-                    // 탭 정보를 가져올 수 없으면 Router에서 현재 페이지 가져오기
-                    const currentPageFromRouter = getCurrentPageFromRouter();
-                    targetPage = normalizeUrl(currentPageFromRouter);
-                }
-            } else {
-                // 탭이 비활성화되어 있으면 Router에서 현재 페이지 가져오기
-                const currentPageFromRouter = getCurrentPageFromRouter();
-                targetPage = normalizeUrl(currentPageFromRouter);
-            }
+            targetPage = resolveNormalizedUrl(getCurrentPageFromRouter());
         }
 
         // 모드(접힘/펼침) 전환에도 active 유지: 현재 라우트 key 저장
@@ -1669,19 +1642,18 @@ const SidebarManager = (function () {
     }
 
     /**
-     * URL 정규화 함수 (공통 사용)
+     * URL 정규화 함수 (Router 미로드 시 폴백)
      */
     function normalizeUrlForMatch(urlStr) {
-        if (window.Router && window.Router.normalizeUrl) {
-            return window.Router.normalizeUrl(urlStr);
-        }
         if (!urlStr) return '/Home/Dashboard';
         let normalized = urlStr.trim().split('?')[0].split('#')[0];
         if (normalized.includes('/') && !/\.html$/i.test(normalized.replace(/\/+$/, ''))) {
             if (!normalized.startsWith('/')) normalized = '/' + normalized;
             normalized = normalized.replace(/\/+$/, '') || '/';
             const lower = normalized.toLowerCase();
-            if (lower === '/main/index' || lower === '/home/index') return '/Home/Dashboard';
+            if (lower === '/main/index' || lower === '/home/index' || lower === '/home/main') {
+                return '/Home/Dashboard';
+            }
             return normalized;
         }
         normalized = normalized.replace(/^\/+|\/+$/g, '');
@@ -1692,6 +1664,14 @@ const SidebarManager = (function () {
             normalized = 'main.html';
         }
         return normalized;
+    }
+
+    /** Router 우선 URL 정규화 (모듈 공용 — 인라인 중복 제거) */
+    function resolveNormalizedUrl(urlStr) {
+        if (window.Router && window.Router.normalizeUrl) {
+            return window.Router.normalizeUrl(urlStr);
+        }
+        return normalizeUrlForMatch(urlStr);
     }
 
     function ensureActivePathSubmenusRendered(targetNormalized) {
@@ -4675,26 +4655,14 @@ const SidebarManager = (function () {
             const { route } = e.detail;
             if (!route) return;
 
-            function normalizePage(urlStr) {
-                if (window.Router && window.Router.normalizeUrl) {
-                    return window.Router.normalizeUrl(urlStr);
-                }
-                return normalizeUrlForMatch(urlStr);
-            }
-
-            const pageToUse = normalizePage(route);
+            const pageToUse = resolveNormalizedUrl(route);
             setLastActiveRouteKey(pageToUse);
 
             if (!menuInstance) {
                 renderMenu(pageToUse);
-                setTimeout(() => {
-                    updateMenuActiveState(pageToUse);
-                }, 150);
-            } else {
-                setTimeout(() => {
-                    updateMenuActiveState(pageToUse);
-                }, 100);
             }
+            // updateMenuActiveState는 rAF 디바운스 — setTimeout(100) 중복 제거
+            updateMenuActiveState(pageToUse);
         };
 
         document.addEventListener('routeChangeComplete', routeChangeCompleteHandler);

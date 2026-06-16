@@ -17,6 +17,7 @@ const Router = (function() {
   let navigationQueue = []; // 네비게이션 큐 (연속 네비게이션 처리용)
   /** index 쉘 첫 iframe 로드 1회만 (appShellReady 전에 load 완료되면 본문 높이 0·탭 미동기화) */
   let shellInitialLoadExecuted = false;
+  const HOME_DASHBOARD_ROUTE = '/Home/Dashboard';
 
   /** MVC 서버 경로(/Home/Dashboard 등) — .html 없는 슬래시 경로 */
   function isMvcRoutePath(path) {
@@ -34,9 +35,8 @@ const Router = (function() {
     if (isMvcRoutePath(normalized)) {
       if (!normalized.startsWith('/')) normalized = '/' + normalized;
       normalized = normalized.replace(/\/+$/, '') || '/';
-      const lower = normalized.toLowerCase();
-      if (lower === '/main/index' || lower === '/home/index') {
-        return '/Home/Dashboard';
+      if (isMvcHomeRoute(normalized.toLowerCase())) {
+        return HOME_DASHBOARD_ROUTE;
       }
       return normalized;
     }
@@ -72,15 +72,23 @@ const Router = (function() {
     }
   }
 
+  function isMvcHomeRoute(lowerPath) {
+    return lowerPath === '/main/index' ||
+      lowerPath === '/home/index' ||
+      lowerPath === '/home/main';
+  }
+
+  function isHomeShellRoute(route) {
+    const normalized = normalizeUrl(route || 'main.html');
+    return normalized === HOME_DASHBOARD_ROUTE || normalized === 'main.html';
+  }
+
   function isDefaultHomeTabId(tabId) {
-    if (!tabId) return true;
-    if (tabId === 'home' || tabId === 'Dashboard') return true;
+    if (!tabId || tabId === 'home' || tabId === 'Dashboard') return true;
     if (window.TabManager && typeof window.TabManager.resolveTabId === 'function') {
-      const homeId = window.TabManager.resolveTabId('main.html');
-      const mvcHomeId = window.TabManager.resolveTabId('/Home/Dashboard');
-      return tabId === homeId || tabId === mvcHomeId;
+      return tabId === window.TabManager.resolveTabId('main.html');
     }
-    return tabId === 'home';
+    return false;
   }
 
   function getShellUrlForRoute(route) {
@@ -102,6 +110,47 @@ const Router = (function() {
       if (p) return normalizeUrl(p);
     } catch (e) {}
     return null;
+  }
+
+  /** 쉘 최초 진입 시 브라우저 경로 → iframe 라우트 (중복 로직 단일화) */
+  function resolveInitialShellRoute() {
+    const requested = getRequestedRouteFromLocation();
+    if (requested) return requested;
+    return normalizeUrl(window.location.pathname || 'main.html');
+  }
+
+  function scheduleMenuActiveState(page, delayMs = 200) {
+    let retryCount = 0;
+    const maxRetries = 20;
+    function ensureMenuActiveState() {
+      if (window.SidebarManager && window.SidebarManager.updateMenuActiveState) {
+        if (window.SidebarManager.hasRenderedMenu && window.SidebarManager.hasRenderedMenu()) {
+          window.SidebarManager.updateMenuActiveState(page);
+        } else if (retryCount < maxRetries) {
+          retryCount++;
+          setTimeout(ensureMenuActiveState, 100);
+        } else {
+          window.SidebarManager.updateMenuActiveState(page);
+        }
+      } else if (retryCount < maxRetries) {
+        retryCount++;
+        setTimeout(ensureMenuActiveState, 100);
+      }
+    }
+    setTimeout(ensureMenuActiveState, delayMs);
+  }
+
+  function revealActiveTabIframeOnce() {
+    if (!window.TabManager || typeof window.TabManager.showTabIframe !== 'function') return;
+    const st = window.TabManager.getDebugState && window.TabManager.getDebugState();
+    const tid = (st && st.activeTabId) || 'Dashboard';
+    requestAnimationFrame(function() {
+      try {
+        window.TabManager.showTabIframe(tid);
+      } catch (e) {
+        /* ignore */
+      }
+    });
   }
 
   // 현재 페이지 가져오기 (iframe 기반에서는 iframe의 src에서 가져오기)
@@ -258,46 +307,16 @@ const Router = (function() {
           window.history.pushState({ url }, '', getShellUrlForRoute(url));
         }
 
-        // 탭 관리 - 페이지 이동 시 탭 상태 복원 보장
-        if (window.TabManager) {
-          if (isTabsFeatureEnabled()) {
-            if (window.TabManager.ensureTabsBarVisible) {
-              window.TabManager.ensureTabsBarVisible();
-            }
+        // 탭 관리 — routeChangeStart에서 탭 추가/활성화 완료, iframe load 후 표시만 보장
+        if (window.TabManager && isTabsFeatureEnabled()) {
+          if (window.TabManager.ensureTabsBarVisible) {
+            window.TabManager.ensureTabsBarVisible();
           }
-          
-          // 탭이 활성화되어 있으면 탭 추가 및 표시
-          if (isTabsFeatureEnabled()) {
-            if (window.TabManager.handlePageNavigation) {
-              window.TabManager.handlePageNavigation(url);
-            }
-            if (window.TabManager?.ensureTabsBarVisible) {
-              window.TabManager.ensureTabsBarVisible();
-            }
-            
-            // 활성 탭의 iframe 표시 (페이지 로드 후 iframe이 보이도록 보장)
-            // tabId가 있으면 해당 탭, 없으면 현재 활성 탭; TabManager.init 전에는 activeTabId가 null일 수 있어 home으로 폴백
-            const resolvedTabId = tabId
-              || (window.TabManager.getDebugState && window.TabManager.getDebugState().activeTabId)
-              || 'home';
-            if (window.TabManager.showTabIframe) {
-              window.TabManager.showTabIframe(resolvedTabId);
-            }
-            setTimeout(() => {
-              if (window.TabManager.showTabIframe) {
-                window.TabManager.showTabIframe(resolvedTabId);
-              }
-            }, 50);
-            setTimeout(() => {
-              if (window.TabManager.showTabIframe) {
-                window.TabManager.showTabIframe(resolvedTabId);
-              } else if (window.TabManager.setActiveTab) {
-                window.TabManager.setActiveTab(resolvedTabId, { skipPageLoad: true });
-              }
-            }, 100);
-          }
-          if (window.TabManager?.saveTabsToDOM) {
-            window.TabManager.saveTabsToDOM();
+          const resolvedTabId = tabId
+            || (window.TabManager.getDebugState && window.TabManager.getDebugState().activeTabId)
+            || 'Dashboard';
+          if (window.TabManager.showTabIframe) {
+            window.TabManager.showTabIframe(resolvedTabId);
           }
         }
 
@@ -578,9 +597,6 @@ const Router = (function() {
         if (window.TabManager.setActiveTab) {
           window.TabManager.setActiveTab(tabId, { skipPageLoad: true });
         }
-        if (window.TabManager.showTabIframe) {
-          window.TabManager.showTabIframe(tabId);
-        }
         
         // 라우트 변경 완료 이벤트만 발행 (페이지 로드 없이)
         currentRoute = normalizedUrl;
@@ -605,21 +621,6 @@ const Router = (function() {
         to: normalizedUrl
       });
 
-      // routeChangeStart 이벤트에서 탭이 추가/활성화되므로, 약간의 지연 후 탭 ID 재확인
-      if (tabsEnabled) {
-        // routeChangeStart에서 탭이 추가/활성화되므로, 약간의 지연 후 활성 탭 ID 가져오기
-        setTimeout(() => {
-          const debugState = window.TabManager.getDebugState ? window.TabManager.getDebugState() : null;
-          if (debugState && debugState.activeTabId) {
-            tabId = debugState.activeTabId;
-            // 탭이 추가되었으면 즉시 iframe 표시
-            if (window.TabManager && window.TabManager.showTabIframe) {
-              window.TabManager.showTabIframe(tabId);
-            }
-          }
-        }, 10);
-      }
-      
       // 2. 페이지 로드 (탭이 없거나 로드되지 않은 경우에만)
       const result = await loadPage(normalizedUrl, {
         pushState,
@@ -861,19 +862,22 @@ const Router = (function() {
     
     if (iframe) {
       // URL은 항상 index로 고정, 내부 상태는 iframe src에서 가져오거나 기본값 사용
-      const requested = getRequestedRouteFromLocation();
-      const browserPath = window.location.pathname;
-      const browserPage = browserPath.split('/').pop() || '';
-      normalizedBrowserPage = requested || normalizeUrl(browserPage || 'main.html');
+      normalizedBrowserPage = resolveInitialShellRoute();
 
       // URL을 항상 index로 고정 (파라미터 없음)
       window.history.replaceState({ url: normalizedBrowserPage }, '', getShellUrlForRoute(normalizedBrowserPage));
 
       const iframeSrc = iframe.src || '';
       isInitialLoad = !iframeSrc || iframeSrc === 'about:blank' || iframeSrc === '';
-      
-      const iframePage = iframeSrc ? (iframeSrc.split('/').pop() || '') : '';
-      const normalizedIframePage = iframePage ? normalizeUrl(iframePage) : '';
+
+      let normalizedIframePage = '';
+      if (iframeSrc && iframeSrc !== 'about:blank') {
+        try {
+          normalizedIframePage = normalizeUrl(new URL(iframeSrc, window.location.origin).pathname);
+        } catch (e) {
+          normalizedIframePage = '';
+        }
+      }
       
       if (!iframeSrc || iframeSrc === 'about:blank' || iframeSrc === '' || 
           normalizedIframePage !== normalizedBrowserPage) {
@@ -900,47 +904,8 @@ const Router = (function() {
               previousRoute: null
             });
             
-            let retryCount = 0;
-            const maxRetries = 20;
-            function ensureMenuActiveState() {
-              if (window.SidebarManager && window.SidebarManager.updateMenuActiveState) {
-                if (window.SidebarManager.hasRenderedMenu && window.SidebarManager.hasRenderedMenu()) {
-                  window.SidebarManager.updateMenuActiveState(normalizedBrowserPage);
-                } else if (retryCount < maxRetries) {
-                  retryCount++;
-                  setTimeout(ensureMenuActiveState, 100);
-                } else {
-                  window.SidebarManager.updateMenuActiveState(normalizedBrowserPage);
-                }
-              } else if (retryCount < maxRetries) {
-                retryCount++;
-                setTimeout(ensureMenuActiveState, 100);
-              }
-            }
-            setTimeout(ensureMenuActiveState, 200);
-            // 드로어/탭 레이아웃이 한 프레임 뒤에야 잡히는 경우 본문 iframe 다시 표시
-            try {
-              if (window.TabManager && window.TabManager.showTabIframe) {
-                const st = window.TabManager.getDebugState && window.TabManager.getDebugState();
-                const tid = (st && st.activeTabId) || 'home';
-                requestAnimationFrame(function() {
-                  try {
-                    window.TabManager.showTabIframe(tid);
-                    setTimeout(function() {
-                      try {
-                        window.TabManager.showTabIframe(tid);
-                      } catch (e) {
-                        /* ignore */
-                      }
-                    }, 50);
-                  } catch (e) {
-                    /* ignore */
-                  }
-                });
-              }
-            } catch (e) {
-              /* ignore */
-            }
+            scheduleMenuActiveState(normalizedBrowserPage);
+            revealActiveTabIframeOnce();
           }).catch(err => {
             console.error('[Router] 초기 페이지 로드 실패:', err);
           });
@@ -984,24 +949,7 @@ const Router = (function() {
               previousRoute: null
             });
             
-            let retryCount = 0;
-            const maxRetries = 20;
-            function ensureMenuActiveState() {
-              if (window.SidebarManager && window.SidebarManager.updateMenuActiveState) {
-                if (window.SidebarManager.hasRenderedMenu && window.SidebarManager.hasRenderedMenu()) {
-                  window.SidebarManager.updateMenuActiveState(normalizedBrowserPage);
-                } else if (retryCount < maxRetries) {
-                  retryCount++;
-                  setTimeout(ensureMenuActiveState, 100);
-                } else {
-                  window.SidebarManager.updateMenuActiveState(normalizedBrowserPage);
-                }
-              } else if (retryCount < maxRetries) {
-                retryCount++;
-                setTimeout(ensureMenuActiveState, 100);
-              }
-            }
-            setTimeout(ensureMenuActiveState, 200);
+            scheduleMenuActiveState(normalizedBrowserPage, 300);
           }, 100);
         }
       }
@@ -1012,22 +960,17 @@ const Router = (function() {
       currentRoute
     });
     
-    // 초기 로드 시 탭이 표시되도록 보장
-    if (isInitialLoad && normalizedBrowserPage) {
+    // 초기 로드 시 탭이 표시되도록 보장 (Dashboard는 TabManager.init + routeChangeStart가 처리)
+    if (isInitialLoad && normalizedBrowserPage && !isHomeShellRoute(normalizedBrowserPage)) {
       setTimeout(() => {
-        // TabManager가 아직 초기화되지 않았을 수 있으므로 재시도
         function ensureTabsOnInitialLoad(retryCount = 0) {
           if (window.TabManager) {
-            // TabManager의 init 함수에서 상태를 복원하므로 여기서는 확인만 수행
             if (window.TabManager.isTabsEnabled && window.TabManager.isTabsEnabled()) {
-              // 탭이 활성화되어 있으면 탭 컨테이너를 보이도록 보장
               if (window.TabManager.ensureTabsBarVisible) {
                 window.TabManager.ensureTabsBarVisible();
               }
-              // 초기 페이지에 대한 탭이 없으면 추가
-              const currentPage = normalizedBrowserPage;
-              if (currentPage && window.TabManager.handlePageNavigation) {
-                window.TabManager.handlePageNavigation(currentPage);
+              if (window.TabManager.handlePageNavigation) {
+                window.TabManager.handlePageNavigation(normalizedBrowserPage);
               }
             } else {
               try {
@@ -1038,42 +981,22 @@ const Router = (function() {
                   if (window.TabManager.ensureTabsBarVisible) {
                     window.TabManager.ensureTabsBarVisible();
                   }
-                  const currentPage = normalizedBrowserPage;
-                  if (currentPage && window.TabManager.handlePageNavigation) {
-                    window.TabManager.handlePageNavigation(currentPage);
+                  if (window.TabManager.handlePageNavigation) {
+                    window.TabManager.handlePageNavigation(normalizedBrowserPage);
                   }
                 }
               } catch {}
             }
           } else if (retryCount < 20) {
-            // TabManager가 아직 로드되지 않았으면 재시도
             setTimeout(() => ensureTabsOnInitialLoad(retryCount + 1), 100);
           }
         }
         ensureTabsOnInitialLoad();
       }, 200);
     }
-    
-    if (isInitialLoad && normalizedBrowserPage === 'main.html') {
-      setTimeout(() => {
-        if (window.SidebarManager && window.SidebarManager.updateMenuActiveState) {
-          let retryCount = 0;
-          const maxRetries = 30;
-          function ensureInitialMenuState() {
-            if (window.SidebarManager.hasRenderedMenu && window.SidebarManager.hasRenderedMenu()) {
-              window.SidebarManager.updateMenuActiveState('main.html');
-            } else if (retryCount < maxRetries) {
-              retryCount++;
-              setTimeout(ensureInitialMenuState, 100);
-            } else {
-              if (window.SidebarManager.updateMenuActiveState) {
-                window.SidebarManager.updateMenuActiveState('main.html');
-              }
-            }
-          }
-          ensureInitialMenuState();
-        }
-      }, 300);
+
+    if (isInitialLoad && isHomeShellRoute(normalizedBrowserPage)) {
+      scheduleMenuActiveState(normalizedBrowserPage, 300);
     }
   }
 
@@ -1089,7 +1012,9 @@ const Router = (function() {
     normalizeUrl,
     getCurrentPage,
     getRequestedRouteFromLocation,
-    getShellUrlForRoute
+    getShellUrlForRoute,
+    resolveInitialShellRoute,
+    isHomeShellRoute
   };
 })();
 
@@ -1376,17 +1301,19 @@ window.Router = Router;
       const requested = window.Router && window.Router.getRequestedRouteFromLocation
         ? window.Router.getRequestedRouteFromLocation()
         : null;
-      const browserPath = window.location.pathname;
-      const browserPage = browserPath.split('/').pop() || '';
-      const norm = window.Router && window.Router.normalizeUrl
-        ? window.Router.normalizeUrl
-        : function (u) { return u; };
+      const resolveInitial = window.Router && window.Router.resolveInitialShellRoute
+        ? window.Router.resolveInitialShellRoute.bind(window.Router)
+        : function () {
+          const browserPath = window.location.pathname;
+          const norm = window.Router && window.Router.normalizeUrl
+            ? window.Router.normalizeUrl.bind(window.Router)
+            : function (u) { return u; };
+          return requested || norm(browserPath || 'main.html');
+        };
       const shellUrl = window.Router && window.Router.getShellUrlForRoute
         ? window.Router.getShellUrlForRoute
         : function () { return 'index.html'; };
-      const normalizedPage = requested || (browserPage === 'index.html' || browserPage === 'index' || browserPage === '' || !browserPage
-        ? 'main.html'
-        : norm(browserPage));
+      const normalizedPage = resolveInitial();
 
       try {
         window.history.replaceState({ url: normalizedPage }, '', shellUrl(normalizedPage));

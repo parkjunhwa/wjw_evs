@@ -63,22 +63,25 @@ const TabManager = (() => {
     // 모바일 해상도인지 확인
     const isMobile = () => window.innerWidth < 768;
 
-    /** [추가] 탭 ID 정규화 유틸리티 - 무한루프와 중복 생성의 핵심 원인 해결 */
+    /** [추가] 탭 ID 정규화 — Router.normalizeUrl 단일 진실 공급원 우선 */
+    const HOME_DASHBOARD_HREF = '/Home/Dashboard';
     const getTabId = (url) => {
         if (!url) return 'Dashboard';
 
-        // 쿼리 스트링, 해시, .html 확장자 제거
-        let path = url.split('?')[0].split('#')[0];
-        path = path.replace('.html', '').replace(/\/$/, '');
-
-        const lowerPath = path.toLowerCase();
-        // 메인/대시보드와 관련된 모든 경로는 'Dashboard'로 강제 통일
-        if (lowerPath === '/main/index' ||
-            lowerPath === '/home/index' ||
-            lowerPath === '/home/dashboard' ||
-            lowerPath === '') {
-            return 'Dashboard';
+        if (window.Router && typeof window.Router.normalizeUrl === 'function') {
+            const normalized = window.Router.normalizeUrl(url);
+            if (normalized === HOME_DASHBOARD_HREF || normalized === 'main.html') {
+                return 'Dashboard';
+            }
+            if (normalized.includes('/')) {
+                return normalized;
+            }
         }
+
+        let path = url.split('?')[0].split('#')[0].replace('.html', '').replace(/\/$/, '');
+        if (!path) return 'Dashboard';
+        const lowerPath = path.toLowerCase();
+        if (lowerPath === 'main' || lowerPath === '/home/dashboard') return 'Dashboard';
         return path;
     };
 
@@ -181,10 +184,16 @@ const TabManager = (() => {
         } else {
             html.removeAttribute('data-tabs-state');
         }
-        if (typeof window.ThemeManager !== 'undefined' && typeof window.ThemeManager.getColorTheme === 'function') {
-            const v = window.ThemeManager.getColorTheme();
-            if (v) window.ThemeManager.setColorTheme(v);
-        }
+    };
+
+    let _persistStorageRaf = null;
+    const persistTabsState = () => {
+        saveTabsToDOM();
+        if (_persistStorageRaf !== null) return;
+        _persistStorageRaf = requestAnimationFrame(() => {
+            _persistStorageRaf = null;
+            saveTabsToStorage();
+        });
     };
 
     const loadTabsFromStorage = () => {
@@ -589,6 +598,10 @@ const TabManager = (() => {
     }
 
     const createTabsUI = () => {
+        if (window.__tabsBarPrimed) {
+            updateTabsContainerVisibility();
+            return;
+        }
         cleanupTabsContainers();
         let box = document.getElementById('tabs-container');
         if (box) {
@@ -596,6 +609,7 @@ const TabManager = (() => {
             ensureTabsDisabledStatus(box);
             placeTabsContainer(box);
             updateTabsContainerVisibility();
+            window.__tabsBarPrimed = true;
             return;
         }
 
@@ -619,6 +633,7 @@ const TabManager = (() => {
             setupTabsToggle();
             updateTabsToggleButton();
             initTabsActionsDropdown();
+            window.__tabsBarPrimed = true;
         }
     };
 
@@ -632,7 +647,9 @@ const TabManager = (() => {
             return;
         }
 
-        cleanupTabsContainers();
+        if (!window.__tabsBarPrimed) {
+            cleanupTabsContainers();
+        }
         let box = document.getElementById('tabs-container');
         if (!box) {
             createTabsUI();
@@ -709,16 +726,12 @@ const TabManager = (() => {
 
                     if (isTabIframeLoaded(tab.id)) {
                         setActiveTab(tab.id, { skipPageLoad: true });
-                        showTabIframe(tab.id);
-                        // [탭이동] syncSidebarActiveState만 사용. routeChangeComplete 수동 발행 시
-                        // sidebar가 100ms 후 filename만 추출해 updateMenuActiveState를 재호출하며 active가 깜빡임.
                         syncSidebarActiveState(tab.id);
                         return;
                     }
 
                     setActiveTab(tab.id, { skipPageLoad: true });
                     if (!getTabIframe(tab.id)) createTabIframe(tab.id, tab.href);
-                    showTabIframe(tab.id);
 
                     if (window.Router && window.Router.navigate) {
                         window.Router.navigate(tab.href, { pushState: true, skipAnimation: true, tabId: tab.id });
@@ -951,12 +964,8 @@ const TabManager = (() => {
         ensureHomeTab();
         const exist = tabs.find(t => t.id === tab.id);
         if (exist) {
-            setActiveTab(tab.id, options);
             tabs = sortTabs(tabs);
-            renderTabs();
-            saveTabsToDOM();
-            saveTabsToStorage();
-            showTabIframe(tab.id);
+            setActiveTab(tab.id, options);
             return;
         }
 
@@ -979,6 +988,23 @@ const TabManager = (() => {
         }
     }
 
+    function ensureTabIframeSrc(tab) {
+        if (!tab || !tab.href) return;
+        const tabId = getTabId(tab.id);
+        const iframe = getTabIframe(tabId);
+        if (!iframe) return;
+        if (iframe.src && iframe.src !== 'about:blank' && iframe.src !== '') return;
+
+        let fullUrl = tab.href;
+        if (!fullUrl.startsWith('http') && !fullUrl.startsWith('//')) {
+            if (!fullUrl.startsWith('/')) {
+                const currentDir = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+                fullUrl = currentDir + fullUrl;
+            }
+        }
+        iframe.src = fullUrl;
+    }
+
     function setActiveTab(id, options = {}) {
         if (isMobile()) {
             // [RC4] 일시적 isMobile 판정은 런타임만 비활성화하고 localStorage에 영구 저장하지 않는다.
@@ -990,9 +1016,9 @@ const TabManager = (() => {
         }
 
         id = getTabId(id);
-        const { skipPageLoad = false } = options;
+        const { skipPageLoad = false, skipHistory = false } = options;
 
-        if (activeTabId && activeTabId !== id) {
+        if (!skipHistory && activeTabId && activeTabId !== id) {
             tabHistory = tabHistory.filter(x => x !== activeTabId);
             tabHistory.push(activeTabId);
         }
@@ -1015,8 +1041,7 @@ const TabManager = (() => {
         }
 
         renderTabs();
-        saveTabsToDOM();
-        saveTabsToStorage();
+        persistTabsState();
         afterLayout(() => scrollToActiveTab()); // [정리] setTimeout(100) → 레이아웃 후 rAF
     }
 
@@ -1044,80 +1069,55 @@ const TabManager = (() => {
         tabId = getTabId(tabId);
         if (tabId === 'Dashboard') return;
 
-        const wasActive = (activeTabId === tabId);
-        let nextTabId = null;
-        if (activeTabId === tabId) {
-            for (let i = tabHistory.length - 1; i >= 0; i--) {
-                const tid = tabHistory[i];
-                if (tid !== tabId && tabs.find(t => t.id === tid && t.id !== tabId)) {
-                    nextTabId = tid;
-                    break;
-                }
-            }
-            if (!nextTabId) {
-                const idx = tabs.findIndex(t => t.id === tabId);
-                if (idx > 0) nextTabId = tabs[idx - 1].id;
-                else if (idx === 0 && tabs.length > 1) nextTabId = tabs[1].id;
-            }
-            if (!nextTabId) nextTabId = 'Dashboard';
-        }
-        tabHistory = tabHistory.filter(id => id !== tabId);
-        tabs = tabs.filter(t => t.id !== tabId);
-        removeTabIframe(tabId);
-
-        ensureHomeTab();
-
-        if (tabs.length === 1 && tabs[0].id === 'Dashboard') {
-            const iframesToRemove = [];
-            tabIframes.forEach((iframe, id) => {
-                if (id !== 'Dashboard') iframesToRemove.push(id);
-            });
-            iframesToRemove.forEach(id => removeTabIframe(id));
-            showTabIframe('Dashboard');
-            setActiveTab('Dashboard');
-            renderTabs();
-        }
-
-        if (activeTabId === tabId) {
-            setActiveTab(nextTabId, { skipPageLoad: true });
-        }
-
-        tabs = sortTabs(tabs);
-        renderTabs();
-        saveTabsToDOM();
-        saveTabsToStorage();
-
-        // 활성 탭이 닫혀 이전 탭으로 이동한 경우 사이드 메뉴 active + iframe 동기화
-        if (wasActive) {
-            syncSidebarActiveState(undefined, { syncMenu: false });
-            const activeTab = tabs.find(t => t.id === activeTabId);
-            if (activeTab && window.Router && window.Router.navigate) {
-                const norm = window.Router.normalizeUrl ? window.Router.normalizeUrl.bind(window.Router) : (u) => u;
-                const targetRoute = norm(activeTab.href);
-                const currentRoute = window.Router.getCurrentRoute ? window.Router.getCurrentRoute() : null;
-                const defaultIframe = document.getElementById('main-content-iframe');
-                let iframePathMatches = false;
-                if (defaultIframe && defaultIframe.src && activeTabId === 'Dashboard') {
-                    try {
-                        iframePathMatches = norm(new URL(defaultIframe.src, window.location.origin).pathname) === targetRoute;
-                    } catch (e) { }
-                }
-                if (!isTabsEnabled || activeTabId === 'Dashboard') {
-                    if (norm(currentRoute) !== targetRoute || !iframePathMatches) {
-                        window.Router.navigate(activeTab.href, {
-                            pushState: true,
-                            skipAnimation: true,
-                            tabId: isTabsEnabled ? activeTabId : null
-                        });
-                    } else {
-                        syncSidebarActiveState(undefined, { syncMenu: true });
+        window.__tabManagerClosingTab = true;
+        try {
+            const wasActive = activeTabId === tabId;
+            let nextTabId = null;
+            if (wasActive) {
+                for (let i = tabHistory.length - 1; i >= 0; i--) {
+                    const tid = tabHistory[i];
+                    if (tid !== tabId && tabs.some(t => t.id === tid)) {
+                        nextTabId = tid;
+                        break;
                     }
-                } else {
-                    syncSidebarActiveState(undefined, { syncMenu: true });
+                }
+                if (!nextTabId) {
+                    const idx = tabs.findIndex(t => t.id === tabId);
+                    if (idx > 0) nextTabId = tabs[idx - 1].id;
+                    else if (idx >= 0 && tabs.length > 1) nextTabId = tabs[idx === 0 ? 1 : idx - 1].id;
+                }
+                if (!nextTabId) nextTabId = 'Dashboard';
+            }
+
+            tabHistory = tabHistory.filter(id => id !== tabId);
+            tabs = tabs.filter(t => t.id !== tabId);
+            removeTabIframe(tabId);
+            ensureHomeTab();
+
+            if (tabs.length === 1 && tabs[0].id === 'Dashboard') {
+                tabIframes.forEach((iframe, id) => {
+                    if (id !== 'Dashboard') removeTabIframe(id);
+                });
+            }
+
+            if (wasActive && nextTabId) {
+                const nextTab = tabs.find(t => t.id === nextTabId);
+                if (nextTab) {
+                    if (!getTabIframe(nextTabId)) createTabIframe(nextTabId, nextTab.href);
+                    ensureTabIframeSrc(nextTab);
+                    setActiveTab(nextTabId, { skipPageLoad: true, skipHistory: true });
+                    syncSidebarActiveState(nextTabId, { syncMenu: true });
                 }
             } else {
-                syncSidebarActiveState(undefined, { syncMenu: true });
+                tabs = sortTabs(tabs);
+                renderTabs();
+                persistTabsState();
             }
+        } finally {
+            window.__tabManagerClosingTabUntil = performance.now() + 400;
+            queueMicrotask(() => {
+                window.__tabManagerClosingTab = false;
+            });
         }
     }
 
@@ -1147,8 +1147,7 @@ const TabManager = (() => {
         showTabIframe('Dashboard');
         setActiveTab('Dashboard');
         renderTabs();
-        saveTabsToDOM();
-        saveTabsToStorage();
+        persistTabsState();
 
         if (!skipNavigation) {
             if (window.Router && window.Router.navigate) {
@@ -1168,8 +1167,7 @@ const TabManager = (() => {
         tabHistory = [];
         setActiveTab(keepTabId);
         renderTabs();
-        saveTabsToDOM();
-        saveTabsToStorage();
+        persistTabsState();
         if (window.Router && window.Router.navigate) {
             window.Router.navigate(keep.href, { pushState: true, skipAnimation: true });
         }
@@ -1263,8 +1261,7 @@ const TabManager = (() => {
             }
 
             renderTabs();
-            saveTabsToDOM();
-            saveTabsToStorage();
+            persistTabsState();
 
             if (activeTabId && activeTabId !== 'Dashboard') {
                 showTabIframe(activeTabId);
@@ -1507,7 +1504,27 @@ const TabManager = (() => {
         });
     }
 
-    // [수정] 전역 스코프에 이벤트리스너 등록 상태를 기록하여 
+    /** routeChangeStart 공용 — addTab/setActiveTab가 render·persist·iframe 표시까지 처리 */
+    function activateRouteTab(to) {
+        const tabId = getTabId(to);
+        if (tabId === 'Dashboard' && activeTabId === 'Dashboard' && getTabIframe('Dashboard')) {
+            showTabIframe('Dashboard');
+            return;
+        }
+        if (!document.getElementById('tabs-container')) createTabsUI();
+        updateTabsContainerVisibility();
+        updateDefaultIframePosition();
+
+        const existingTab = tabs.find(t => t.id === tabId);
+        if (!existingTab) {
+            addTab({ id: tabId, label: getPageLabel(to), href: to }, { skipPageLoad: true });
+        } else {
+            setActiveTab(tabId, { skipPageLoad: true });
+            if (!getTabIframe(tabId)) createTabIframe(tabId, to);
+        }
+    }
+
+    // [수정] 전역 스코프에 이벤트리스너 등록 상태를 기록하여
     // 파일이 두 번 로드되더라도 리스너가 중복되지 않도록 방어
     function setupRouterEventListeners() {
         if (window.__tabManagerRouterListenersSetup) return;
@@ -1515,6 +1532,16 @@ const TabManager = (() => {
         document.addEventListener('routeChangeStart', function (e) {
             const { to } = e.detail;
             if (!to) return;
+
+            // 탭 닫기 직후 스테일 routeChangeStart(Dashboard 등)가 이전 탭 활성 상태를 덮어쓰지 않도록
+            if (window.__tabManagerClosingTab) return;
+            if (window.__tabManagerClosingTabUntil && performance.now() < window.__tabManagerClosingTabUntil) {
+                const incomingId = getTabId(to);
+                if (activeTabId && activeTabId !== 'Dashboard' && incomingId === 'Dashboard') {
+                    const activeTab = tabs.find(t => t.id === activeTabId);
+                    if (activeTab && getTabIframe(activeTabId)) return;
+                }
+            }
 
             if (isMobile()) {
                 // [RC4] 일시적 isMobile 판정은 런타임만 비활성화하고 localStorage에 영구 저장하지 않는다.
@@ -1544,29 +1571,7 @@ const TabManager = (() => {
                 return;
             }
 
-            cleanupTabsContainers();
-            if (!document.getElementById('tabs-container')) createTabsUI();
-            updateTabsContainerVisibility();
-            updateDefaultIframePosition();
-
-            // [핵심] 여기서도 일관된 getTabId 사용!
-            const tabId = getTabId(to);
-            const existingTab = tabs.find(t => t.id === tabId);
-
-            if (!existingTab) {
-                const pageLabel = getPageLabel(to);
-                // [핵심] skipPageLoad를 true로 보내서 라우터 핑퐁 끊기
-                // [RC2] addTab()가 내부에서 setActiveTab→renderTabs·저장·iframe 표시를 모두 수행하므로
-                //       기존의 setTimeout 재렌더 블록(중복 렌더 + setTimeout)을 제거하고 표시만 idempotent하게 보장.
-                addTab({ id: tabId, label: pageLabel, href: to }, { skipPageLoad: true });
-                if (!getTabIframe(tabId)) createTabIframe(tabId, to);
-                showTabIframe(tabId);
-            } else {
-                // [RC2] setActiveTab()가 renderTabs·saveTabsToDOM·saveTabsToStorage를 이미 수행하므로 중복 호출 제거.
-                setActiveTab(tabId, { skipPageLoad: true });
-                if (!getTabIframe(tabId)) createTabIframe(tabId, to);
-                showTabIframe(tabId);
-            }
+            activateRouteTab(to);
         });
 
         document.addEventListener('routeChangeComplete', function (e) {
@@ -1574,7 +1579,6 @@ const TabManager = (() => {
             if (!route) return;
 
             if (isMobile()) {
-                // [RC4] 일시적 isMobile 판정은 런타임만 비활성화하고 localStorage에 영구 저장하지 않는다.
                 isTabsEnabled = false;
                 saveTabsToDOM();
                 updateTabsContainerVisibility();
@@ -1582,39 +1586,15 @@ const TabManager = (() => {
                 return;
             }
 
-            syncTabsState();
-
-            if (isMobile() || !isTabsEnabled) {
+            if (!isTabsEnabled) {
                 updateTabsContainerVisibility();
                 updateDefaultIframePosition();
-                showTabIframe('Dashboard');
                 return;
             }
 
-            if (isTabsEnabled) {
-                if (!document.getElementById('tabs-container')) createTabsUI();
-                updateTabsContainerVisibility();
-                renderTabs();
-
-                if (activeTabId && activeTabId !== 'Dashboard') {
-                    showTabIframe(activeTabId);
-                    setTimeout(() => {
-                        showTabIframe(activeTabId);
-                        if (!getTabIframe(activeTabId)) {
-                            const activeTab = tabs.find(t => t.id === activeTabId);
-                            if (activeTab) {
-                                createTabIframe(activeTabId, activeTab.href);
-                                showTabIframe(activeTabId);
-                            }
-                        }
-                    }, 100);
-                }
-                saveTabsToDOM();
-                saveTabsToStorage();
-            } else {
-                updateTabsContainerVisibility();
-                updateDefaultIframePosition();
-                saveTabsToDOM();
+            // routeChangeStart가 탭·render·persist 처리 — iframe 표시만 idempotent 보장
+            if (activeTabId) {
+                showTabIframe(activeTabId);
             }
         });
 
@@ -1769,35 +1749,10 @@ const TabManager = (() => {
         eventListenersSetup = true;
     }
 
-    // [수정] Router 역호출 차단 및 ID 일관화
     function handlePageNavigation(url) {
-        if (!isTabsEnabled) return;
+        if (!isTabsEnabled || url.includes('/Account/Login')) return;
         ensureHomeTab();
-
-        if (url.includes('/Account/Login')) return;
-
-        const tabId = getTabId(url);
-
-        if (tabId === 'Dashboard') {
-            setActiveTab('Dashboard');
-            renderTabs();
-            saveTabsToDOM();
-            saveTabsToStorage();
-            return;
-        }
-
-        const existingTab = tabs.find(t => t.id === tabId);
-
-        if (!existingTab) {
-            const pageLabel = getPageLabel(url);
-            addTab({ id: tabId, label: pageLabel, href: url }, { skipPageLoad: true });
-            if (!getTabIframe(tabId)) createTabIframe(tabId, url);
-            setActiveTab(tabId, { skipPageLoad: true });
-            showTabIframe(tabId);
-        } else {
-            setActiveTab(tabId, { skipPageLoad: true });
-            showTabIframe(tabId);
-        }
+        activateRouteTab(url);
     }
 
     return {
@@ -1926,8 +1881,7 @@ const TabManager = (() => {
                         if (iframe && iframe.style && id !== 'Dashboard') iframe.style.display = 'none';
                     });
                 }
-                saveTabsToDOM();
-                saveTabsToStorage();
+                persistTabsState();
                 renderTabs();
                 setupEventListeners();
 
@@ -1962,8 +1916,7 @@ const TabManager = (() => {
                                 tabs = [{ id: 'Dashboard', label: 'Dashboard', href: '/Home/Dashboard' }];
                                 activeTabId = 'Dashboard';
                                 ensureHomeTab();
-                                saveTabsToDOM();
-                                saveTabsToStorage();
+                                persistTabsState();
                                 renderTabs();
                             }
                             ensureActiveTabIframe();
@@ -1974,13 +1927,6 @@ const TabManager = (() => {
                     }
 
                     ensureTabsVisible();
-                    setTimeout(() => {
-                        if (isTabsEnabled) {
-                            updateTabsContainerVisibility();
-                            renderTabs();
-                            ensureActiveTabIframe();
-                        }
-                    }, 300);
                 }
 
                 setTimeout(() => {
@@ -2019,7 +1965,7 @@ const TabManager = (() => {
 
 window.TabManager = TabManager;
 
-// 탭 상태 즉시 적용
+// 탭 상태 즉시 적용 (data-tabs-enabled만 — DOM 골격은 createTabsUI 1회)
 (() => {
     try {
         const html = document.documentElement;
@@ -2032,27 +1978,6 @@ window.TabManager = TabManager;
             } catch {
                 html.setAttribute('data-tabs-enabled', 'true');
             }
-        }
-
-        let box = document.getElementById('tabs-container');
-        if (!box && window.TabManager && window.TabManager.init) {
-            setTimeout(() => {
-                box = document.getElementById('tabs-container');
-                if (box) {
-                    if (window.TabManager.ensureTabsBarStructure) window.TabManager.ensureTabsBarStructure();
-                    if (window.TabManager.updateTabsContainerVisibility) window.TabManager.updateTabsContainerVisibility();
-                    return;
-                }
-                if (window.TabManager && window.TabManager.createTabsUI) window.TabManager.createTabsUI();
-                box = document.getElementById('tabs-container');
-                if (box && window.TabManager && window.TabManager.updateTabsContainerVisibility) {
-                    window.TabManager.updateTabsContainerVisibility();
-                }
-            }, 100);
-        }
-        if (box && window.TabManager) {
-            if (window.TabManager.ensureTabsBarStructure) window.TabManager.ensureTabsBarStructure();
-            if (window.TabManager.updateTabsContainerVisibility) window.TabManager.updateTabsContainerVisibility();
         }
     } catch { }
 })();
